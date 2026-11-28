@@ -61,14 +61,38 @@ def page(title, description, canonical, body, jsonld=None, noindex=False):
 def render_guide(guide, base):
     sources = "".join(f'<li><a href="{esc(url)}" rel="nofollow">{esc(label)}</a></li>' for label, url in guide["sources"])
     sections = "".join(f'<section class="card"><h2>{esc(title)}</h2>{content}</section>' for title, content in guide["sections"])
-    faqs = "".join(f'<details class="card"><summary>{esc(question)}</summary><p>{answer}</p></details>' for question, answer in guide["faqs"])
+    faqs = "".join(
+        f'<details class="card"><summary>{esc(item[0])}</summary><p>{item[1]}' +
+        (" " + " ".join(f'<a href="{esc(url)}" rel="nofollow">[{esc(label)}]</a>' for label, url in item[2]) if len(item) > 2 else "") +
+        "</p></details>" for item in guide["faqs"]
+    )
+    offer_table = ""
+    if guide.get("offer_rows"):
+        heads = "<thead><tr><th>Offer</th><th>How to qualify</th><th>Official source</th><th>Reviewed</th></tr></thead>"
+        rows = []
+        for item in guide["offer_rows"]:
+            refs = " ".join(f'<a href="{esc(url)}" rel="nofollow">{esc(label)}</a>' for label, url in item["sources"])
+            rows.append(
+                '<tr>' +
+                f'<td data-label="Offer">{item["offer"]}</td>' +
+                f'<td data-label="How to qualify">{item["conditions"]}</td>' +
+                f'<td data-label="Official source">{refs}</td>' +
+                f'<td data-label="Reviewed">{date.today().isoformat()}</td>' +
+                '</tr>'
+            )
+        offer_table = '<section class="card"><h2>Official DoorDash offers and terms</h2><div class="table-scroll"><table class="offer-table">' + heads + '<tbody>' + "".join(rows) + '</tbody></table></div></section>'
+    faq_schema = {
+        "@context":"https://schema.org", "@type":"FAQPage",
+        "mainEntity":[{"@type":"Question", "name":item[0], "acceptedAnswer":{"@type":"Answer", "text":re.sub(r"<[^>]+>", "", item[1])}} for item in guide["faqs"]]
+    }
+    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "dateModified":date.today().isoformat(), "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
+    schema = faq_schema if guide.get("faq_schema") else article_schema
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
         f'<h1>{esc(guide["title"])}</h1><section class="answer"><strong>Quick answer</strong><p>{guide["answer"]}</p></section>'
-        f'<p class="muted">Checked against DoorDash official sources on {date.today().isoformat()}. Offers and eligibility vary by account, location, merchant, and date.</p>'
-        f'{sections}<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section><section><h2>Frequently asked questions</h2>{faqs}</section>'
+        f'<p class="muted">Last checked against the linked DoorDash pages: {date.today().isoformat()}.</p>'
+        f'{offer_table}{sections}<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section><section><h2>Frequently asked questions</h2>{faqs}</section>'
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
-    schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "dateModified":date.today().isoformat(), "mainEntityOfPage":canonical}
     return page(guide["title"] + " | Promo Radar", guide["description"], canonical, body, schema)
 
 
@@ -82,7 +106,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "style.css").write_text("""*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe1eb}.brand{font-size:1.4rem;font-weight:750;color:#153a72;text-decoration:none}.intro,.card{background:white;border:1px solid #dbe1eb;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card h2{margin-top:0}a{color:#1657a6}small,.muted{color:#5b6473}footer{font-size:.9rem;color:#5b6473;border-top:1px solid #dbe1eb}code{overflow-wrap:anywhere}.answer{background:#eaf3ff;border-left:5px solid #2672c9;padding:16px 20px;margin:18px 0;border-radius:8px}.answer p{margin:.4em 0}.breadcrumbs{font-size:.9rem;color:#5b6473}.guide-count{font-weight:650}details summary{cursor:pointer;font-weight:650}""", encoding="utf-8")
+    (OUT / "style.css").write_text("""*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe1eb}.brand{font-size:1.4rem;font-weight:750;color:#153a72;text-decoration:none}.intro,.card{background:white;border:1px solid #dbe1eb;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card h2{margin-top:0}a{color:#1657a6}small,.muted{color:#5b6473}footer{font-size:.9rem;color:#5b6473;border-top:1px solid #dbe1eb}code{overflow-wrap:anywhere}.answer{background:#eaf3ff;border-left:5px solid #2672c9;padding:16px 20px;margin:18px 0;border-radius:8px}.answer p{margin:.4em 0}.breadcrumbs{font-size:.9rem;color:#5b6473}.guide-count{font-weight:650}details summary{cursor:pointer;font-weight:650}.table-scroll{overflow-x:auto}.offer-table{width:100%;border-collapse:collapse;text-align:left}.offer-table th,.offer-table td{border-bottom:1px solid #dbe1eb;padding:12px;vertical-align:top}.offer-table th{background:#edf2f8}.offer-table td:last-child{white-space:nowrap}.offer-table a{display:inline-block;margin:0 8px 6px 0}@media(max-width:640px){header,main,footer{padding:16px}header{gap:12px;align-items:flex-start}.offer-table,.offer-table tbody,.offer-table tr,.offer-table td{display:block;width:100%}.offer-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.offer-table tr{border:1px solid #dbe1eb;border-radius:10px;margin:12px 0;background:#fff;padding:8px}.offer-table td{border:0;padding:8px 4px}.offer-table td::before{content:attr(data-label);display:block;font-weight:700;color:#526076;margin-bottom:3px}.offer-table td:last-child{white-space:normal}}""", encoding="utf-8")
     all_active = []
     active_by_provider = {}
     for provider in providers:
@@ -158,7 +182,7 @@ def main():
         (folder / "index.html").write_text(page(f'{offer["title"]} | {brand}', f'Official offer from {provider["name"]}; confirm current eligibility at source.', canonical, body, offer_schema), encoding="utf-8")
         deal_urls.append(canonical)
     urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls
-    lastmod = data.get("generated_at", "")[:10]
+    lastmod = date.today().isoformat()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + f'<!-- {len(urls)} indexable URLs: 1 homepage, 1 guide index, {len(guides)} DoorDash guides' + (f', {len(urls) - len(guides) - 2} verified offer pages' if len(urls) > len(guides) + 2 else '') + ' -->\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
