@@ -1,0 +1,144 @@
+# ILANG: build reads .ilang/site.ilang and data/offers.json to render a static, source-linked website.
+# BOUNDARY: only real source data is rendered; absent price/expiry values remain absent.
+"""Build Promo Radar's static pages with the Python standard library."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).parent
+CONFIG = ROOT / ".ilang" / "site.ilang"
+DATA = ROOT / "data" / "offers.json"
+OUT = ROOT / "site"
+
+
+def config():
+    text = CONFIG.read_text(encoding="utf-8")
+    brand = re.search(r"brand:\s*([^,]+)", text)
+    base = re.search(r"base_url:\s*([^}\s]+)", text)
+    in_module, providers = False, []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("::MODULE{PROVIDERS"):
+            in_module = True
+            continue
+        if in_module and line.startswith("::MODULE{"):
+            break
+        if in_module and line and not line.startswith("::"):
+            parts = [part.strip() for part in line.split("|", 3)]
+            if len(parts) == 4:
+                providers.append(dict(zip(("slug", "name", "url", "source_url"), parts)))
+    return (brand.group(1).strip() if brand else "Promo Radar", base.group(1) if base else ""), providers
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def safe_slug(value):
+    return re.sub(r"[^a-z0-9-]+", "-", value.lower()).strip("-") or "offer"
+
+
+def page(title, description, canonical, body, jsonld=None, noindex=False):
+    schema = ""
+    if jsonld:
+        schema = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow">'
+    return f'''<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{esc(canonical)}">
+{robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
+<meta name="twitter:card" content="summary"><link rel="stylesheet" href="/style.css">{schema}</head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p></footer></body></html>'''
+
+
+def main():
+    (brand, base), providers = config()
+    base = base.rstrip("/")
+    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"providers": []}
+    rows = {row["provider"]: row for row in data.get("providers", [])}
+    # This directory is wholly generated. Clearing it prevents pages for removed
+    # or expired offers from surviving a later build as stale, unlinked files.
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "style.css").write_text("""*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.55 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe1eb}.brand{font-size:1.4rem;font-weight:750;color:#153a72;text-decoration:none}.intro,.card{background:white;border:1px solid #dbe1eb;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card h2{margin-top:0}a{color:#1657a6}small,.muted{color:#5b6473}footer{font-size:.9rem;color:#5b6473;border-top:1px solid #dbe1eb}code{overflow-wrap:anywhere}""", encoding="utf-8")
+    all_active = []
+    active_by_provider = {}
+    for provider in providers:
+        entry = rows.get(provider["slug"], {})
+        offers = []
+        for offer in entry.get("offers", []):
+            until = offer.get("valid_until", "")
+            try:
+                if until and date.fromisoformat(until[:10]) < date.today():
+                    continue
+            except ValueError:
+                pass
+            offers.append(offer)
+        all_active.extend((provider, offer) for offer in offers)
+        active_by_provider[provider["slug"]] = offers
+        source = provider["source_url"] or provider["url"]
+        if offers:
+            content = "".join(f'<article class="card"><h2>{esc(o["title"])}</h2>' + (f'<p>Price: {esc(o["price"])} {esc(o.get("currency", ""))}</p>' if o.get("price") else "") + (f'<p>Valid until: {esc(o["valid_until"])}</p>' if o.get("valid_until") else "") + f'<p><a href="{esc(o["offer_url"])}" rel="nofollow">View official offer</a></p><small>Source checked: {esc(o["fetched_at"])}</small></article>' for o in offers)
+            schema_offers = []
+            for offer in offers:
+                schema_offer = {"@type": "Offer", "name": offer["title"], "url": offer["offer_url"]}
+                if offer.get("price") and offer.get("currency"):
+                    schema_offer["price"] = offer["price"]
+                    schema_offer["priceCurrency"] = offer["currency"]
+                if offer.get("valid_until"):
+                    schema_offer["priceValidUntil"] = offer["valid_until"]
+                if offer.get("availability"):
+                    schema_offer["availability"] = offer["availability"]
+                schema_offers.append(schema_offer)
+            jsonld = {"@context": "https://schema.org", "@type": "Service", "name": provider["name"], "url": f'{base}/{provider["slug"]}/', "offers": schema_offers}
+            body = f'<h1>{esc(provider["name"])} official offers</h1><p>Offers explicitly listed in the brand source linked below.</p>{content}<p><a href="{esc(source)}">Open official source</a></p>'
+        else:
+            jsonld = None
+            body = f'<h1>{esc(provider["name"])} official offers</h1><section class="intro"><p>No current offer was verified from an official source by this update.</p><p><a href="{esc(source)}">Check {esc(provider["name"])} directly</a></p><p class="muted">This page does not claim that a coupon or discount is available.</p></section>'
+        (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
+        (OUT / provider["slug"] / "index.html").write_text(page(f'{provider["name"]} Official Offers | Promo Radar', f'Official {provider["name"]} offer source and currently verified offers.', f'{base}/{provider["slug"]}/', body, jsonld, noindex=not offers), encoding="utf-8")
+
+    cards = "".join(f'<article class="card"><h2><a href="/{p["slug"]}/">{esc(p["name"])}</a></h2><p>{len(active_by_provider.get(p["slug"], []))} verified offer(s)</p></article>' for p in providers)
+    home_body = f'<section class="intro"><h1>{esc(brand)}</h1><p>Official offer links and offer details we can verify directly from brand sources. We do not publish guessed coupon codes or prices.</p></section><section class="grid">{cards}</section>'
+    (OUT / "index.html").write_text(page(f'{brand} | Official Brand Offers', 'Find source-linked offers from official brand pages.', base + "/", home_body, {"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i,"url":f'{base}/{p["slug"]}/',"name":p["name"]} for i,p in enumerate(providers,1)]}), encoding="utf-8")
+    (OUT / "compare" ).mkdir(exist_ok=True)
+    compare = '<h1>Compare verified offers</h1><p>Only offer information present in an official source is shown.</p>'
+    if all_active:
+        compare += '<ul>' + ''.join(f'<li>{esc(p["name"])}: <a href="{esc(o["offer_url"])}">{esc(o["title"])}</a></li>' for p,o in all_active) + '</ul>'
+    else:
+        compare += '<p>No explicit offers were extracted in the latest update.</p>'
+    (OUT / "compare" / "index.html").write_text(page(f'Compare Official Offers | {brand}', 'Compare only source-verified official offers.', f'{base}/compare/', compare, {"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i,"url":o["offer_url"],"name":o["title"]} for i,(_,o) in enumerate(all_active,1)]} if all_active else None, noindex=not all_active), encoding="utf-8")
+    deal_urls = []
+    for i,(provider, offer) in enumerate(all_active,1):
+        slug = safe_slug(offer["title"])
+        folder = OUT / "deals" / provider["slug"] / slug
+        folder.mkdir(parents=True, exist_ok=True)
+        canonical = f'{base}/deals/{provider["slug"]}/{slug}/'
+        offer_schema = {"@context":"https://schema.org","@type":"Offer","name":offer["title"],"url":offer["offer_url"]}
+        if offer.get("price") and offer.get("currency"):
+            offer_schema["price"] = offer["price"]
+            offer_schema["priceCurrency"] = offer["currency"]
+        if offer.get("valid_until"):
+            offer_schema["priceValidUntil"] = offer["valid_until"]
+        if offer.get("availability"):
+            offer_schema["availability"] = offer["availability"]
+        body = f'<h1>{esc(offer["title"])}</h1><p>Brand: <a href="/{provider["slug"]}/">{esc(provider["name"])}</a></p>' + (f'<p>Price: {esc(offer["price"])} {esc(offer.get("currency", ""))}</p>' if offer.get("price") else "") + (f'<p>Valid until: {esc(offer["valid_until"])}</p>' if offer.get("valid_until") else "") + f'<p><a href="{esc(offer["offer_url"])}">Check the official offer and terms</a></p><small>Source checked: {esc(offer["fetched_at"])}</small>'
+        (folder / "index.html").write_text(page(f'{offer["title"]} | {brand}', f'Official offer from {provider["name"]}; confirm current eligibility at source.', canonical, body, offer_schema), encoding="utf-8")
+        deal_urls.append(canonical)
+    urls = [base + "/"] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls
+    lastmod = data.get("generated_at", "")[:10]
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
+    (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
+    print(f"Built {len(urls)} indexable URLs; generated {len(all_active)} offers")
+
+
+if __name__ == "__main__":
+    main()

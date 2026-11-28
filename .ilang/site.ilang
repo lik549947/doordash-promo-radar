@@ -1,0 +1,20 @@
+ILANG
+TYPE:config PROJECT:Promo Radar LANG:en-US
+::STATE{@SITE, brand:Promo Radar, niche:US retail and food official offers, base_url:https://promo-radar.pages.dev}
+::MODULE{PROVIDERS|title:Official provider pages}
+doordash | DoorDash | https://www.doordash.com/ | https://www.doordash.com/promos/
+ubereats | Uber Eats | https://www.ubereats.com/ | 
+subway | Subway | https://www.subway.com/ | 
+dominos | Domino's | https://www.dominos.com/ | 
+home-depot | The Home Depot | https://www.homedepot.com/ | https://www.homedepot.com/c/Savings_Center
+target | Target | https://www.target.com/ | https://www.target.com/c/weekly-deals/-/N-4xw74
+walgreens | Walgreens | https://www.walgreens.com/ | 
+amazon | Amazon | https://www.amazon.com/ | 
+::MODULE{FIELDS|title:Offer fields}
+title price currency offer_url valid_until source_url fetched_at
+::RULE{source_url is blank => do not scrape that provider and show no verified current offers}
+::RULE{only parse explicit offer data from official source pages; never invent codes, prices, or expiry dates}
+::RULE{expired valid_until => omit the offer from published pages}
+::BOUNDARY{never:invent offers prices coupon codes affiliate commissions|scope:permanent}
+::RULE{affiliate_url is blank => link directly to official offer or provider page}
+::STATE{@UPDATE, schedule:6-hour attempt via GitHub Actions, timezone:UTC}

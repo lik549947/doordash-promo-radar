@@ -1,0 +1,40 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import build
+
+
+class ConfigDrivesSiteTest(unittest.TestCase):
+    def test_provider_rename_changes_generated_pages(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            config = root / "site.ilang"
+            config.write_text(
+                """ILANG
+TYPE:config PROJECT:Fixture LANG:en-US
+::STATE{@SITE, brand:Fixture Brand, base_url:https://fixture.example}
+::MODULE{PROVIDERS|title:Providers}
+fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/offers/
+""",
+                encoding="utf-8",
+            )
+            data = root / "offers.json"
+            data.write_text(json.dumps({"generated_at": "2026-11-28T00:00:00+00:00", "providers": []}), encoding="utf-8")
+            output = root / "site"
+
+            with patch.object(build, "CONFIG", config), patch.object(build, "DATA", data), patch.object(build, "OUT", output):
+                build.main()
+
+            provider_page = (output / "fixture" / "index.html").read_text(encoding="utf-8")
+            home_page = (output / "index.html").read_text(encoding="utf-8")
+            sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("Fixture Provider official offers", provider_page)
+            self.assertIn("Fixture Provider", home_page)
+            self.assertEqual(sitemap.count("<loc>"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

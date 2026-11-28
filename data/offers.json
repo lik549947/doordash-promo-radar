@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-11-28T06:48:02+00:00",
+  "providers": [
+    {
+      "provider": "doordash",
+      "status": "disallowed_by_robots",
+      "offers": []
+    },
+    {
+      "provider": "ubereats",
+      "status": "no_official_source_configured",
+      "offers": []
+    },
+    {
+      "provider": "subway",
+      "status": "no_official_source_configured",
+      "offers": []
+    },
+    {
+      "provider": "dominos",
+      "status": "no_official_source_configured",
+      "offers": []
+    },
+    {
+      "provider": "home-depot",
+      "status": "disallowed_by_robots",
+      "offers": []
+    },
+    {
+      "provider": "target",
+      "status": "no_explicit_offer_jsonld",
+      "offers": []
+    },
+    {
+      "provider": "walgreens",
+      "status": "no_official_source_configured",
+      "offers": []
+    },
+    {
+      "provider": "amazon",
+      "status": "no_official_source_configured",
+      "offers": []
+    }
+  ]
+}
