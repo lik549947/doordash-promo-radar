@@ -118,7 +118,7 @@
       },
       {
         "offer": "$0 delivery fee on a first DoorDash order for new customers.",
-        "conditions": "The public page describes this for new customers who sign up. The terms page separately lists a first-month $0 delivery offer for first-time users: orders over $10, a 30-day period after the first order, and availability exclusions. Check the offer in your own account for the terms that apply.",
+        "conditions": "The public page describes this for new customers who sign up. The terms page separately lists a first-month $0 delivery offer for first-time users: orders over $10 excluding taxes and fees, valid for 30 days after the first order, and possibly unavailable in Arizona, Georgia, Indiana, North Carolina, Pennsylvania, or Texas; it is not available in Quebec. Check your account for the terms that apply.",
         "sources": [
           [
             "DoorDash Promos",
