@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://promo-radar.pages.dev/sitemap.xml
+Sitemap: https://doordash-promo-radar.pages.dev/sitemap.xml
