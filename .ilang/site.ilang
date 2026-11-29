@@ -1,6 +1,6 @@
 ILANG
 TYPE:config PROJECT:Promo Radar LANG:en-US
-::STATE{@SITE, brand:Promo Radar, niche:US retail and food official offers, base_url:https://doordash-promo-radar.pages.dev}
+::STATE{@SITE, brand:Promo Radar, niche:US retail and food official offers, domain:officialofferlinks.com, base_url:https://officialofferlinks.com}
 ::MODULE{PROVIDERS|title:Official provider pages}
 doordash | DoorDash | https://www.doordash.com/ | https://www.doordash.com/promos/
 ubereats | Uber Eats | https://www.ubereats.com/ | 
