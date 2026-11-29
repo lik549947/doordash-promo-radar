@@ -55,7 +55,7 @@ def page(title, description, canonical, body, jsonld=None, noindex=False):
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{esc(canonical)}">
 {robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
-<meta name="twitter:card" content="summary"><link rel="stylesheet" href="/style.css">{schema}</head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p></footer></body></html>'''
+<meta name="twitter:card" content="summary"><meta name="google-site-verification" content="lFFA4NkEXxT8a9Qo1vXSj5MNmavE_8VyOF--YLMY-Ns"><link rel="stylesheet" href="/style.css">{schema}</head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p></footer></body></html>'''
 
 
 def render_guide(guide, base):
