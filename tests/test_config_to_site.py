@@ -25,7 +25,12 @@ fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/
             data.write_text(json.dumps({"generated_at": "2026-11-28T00:00:00+00:00", "providers": []}), encoding="utf-8")
             output = root / "site"
 
-            with patch.object(build, "CONFIG", config), patch.object(build, "DATA", data), patch.object(build, "OUT", output):
+            with (
+                patch.object(build, "CONFIG", config),
+                patch.object(build, "DATA", data),
+                patch.object(build, "GUIDES", root / "guides.json"),
+                patch.object(build, "OUT", output),
+            ):
                 build.main()
 
             provider_page = (output / "fixture" / "index.html").read_text(encoding="utf-8")
@@ -33,7 +38,10 @@ fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/
             sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("Fixture Provider official offers", provider_page)
             self.assertIn("Fixture Provider", home_page)
-            self.assertEqual(sitemap.count("<loc>"), 1)
+            self.assertEqual(sitemap.count("<loc>"), 5)
+            self.assertNotIn("<loc>https://fixture.example/fixture/</loc>", sitemap)
+            for slug in ("about", "privacy-policy", "contact"):
+                self.assertIn(f"<loc>https://fixture.example/{slug}/</loc>", sitemap)
 
 
 if __name__ == "__main__":

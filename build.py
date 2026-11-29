@@ -55,7 +55,7 @@ def page(title, description, canonical, body, jsonld=None, noindex=False):
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{esc(canonical)}">
 {robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
-<meta name="twitter:card" content="summary"><meta name="google-site-verification" content="lFFA4NkEXxT8a9Qo1vXSj5MNmavE_8VyOF--YLMY-Ns"><link rel="stylesheet" href="/style.css">{schema}</head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p></footer></body></html>'''
+<meta name="twitter:card" content="summary"><meta name="google-site-verification" content="lFFA4NkEXxT8a9Qo1vXSj5MNmavE_8VyOF--YLMY-Ns"><link rel="stylesheet" href="/style.css">{schema}</head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p><p>This site will display third-party ads, and some links may be affiliate links that earn us a commission if you make a purchase.</p><nav aria-label="Site information"><a href="/about/">About</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/contact/">Contact</a></nav></footer></body></html>'''
 
 
 def render_guide(guide, base):
@@ -181,9 +181,39 @@ def main():
         body = f'<h1>{esc(offer["title"])}</h1><p>Brand: <a href="/{provider["slug"]}/">{esc(provider["name"])}</a></p>' + (f'<p>Price: {esc(offer["price"])} {esc(offer.get("currency", ""))}</p>' if offer.get("price") else "") + (f'<p>Valid until: {esc(offer["valid_until"])}</p>' if offer.get("valid_until") else "") + f'<p><a href="{esc(offer["offer_url"])}">Check the official offer and terms</a></p><small>Source checked: {esc(offer["fetched_at"])}</small>'
         (folder / "index.html").write_text(page(f'{offer["title"]} | {brand}', f'Official offer from {provider["name"]}; confirm current eligibility at source.', canonical, body, offer_schema), encoding="utf-8")
         deal_urls.append(canonical)
-    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls
+    info_pages = (
+        (
+            "about", "About", "How Promo Radar finds and maintains official offer links.",
+            """<p>Promo Radar is an independent guide to offers from U.S. brands. We link to official sources and publish practical guides for finding offers and checking eligibility. Confirm current terms with the brand before you order.</p>
+<p>The site owner maintains Promo Radar and its guides. <a href="/contact/">Contact the site owner</a> to report an outdated link or suggest a correction.</p>""",
+        ),
+        (
+            "privacy-policy", "Privacy Policy", "How Promo Radar handles email, cookies, advertising, and affiliate links.",
+            """<h2>Advertising and cookies</h2>
+<p>This site will display third-party ads. Third-party advertising services may use cookies or similar technologies to deliver ads, measure their performance, and personalize them. You can manage or clear cookies in your browser settings.</p>
+<h2>Affiliate links</h2>
+<p>Promo Radar uses affiliate links where an approved program link is available. When you make a qualifying purchase through an affiliate link, we may earn a commission. The retailer or affiliate network may use cookies to attribute the purchase. External sites handle your information under their own privacy policies.</p>
+<h2>Email</h2>
+<p>If you email us, we use your email address and the information you share to respond. For privacy questions, <a href="/contact/">contact the site owner</a>.</p>""",
+        ),
+        (
+            "contact", "Contact", "Contact the Promo Radar site owner about links, corrections, or privacy.",
+            """<p>For broken offer links, corrections, or privacy questions, email the Promo Radar site owner at <a href="mailto:like60946@gmail.com">like60946@gmail.com</a>.</p>
+<p>If you are reporting a problem with a guide or link, include the Promo Radar page address and a short description.</p>""",
+        ),
+    )
+    info_urls = []
+    for slug, title, description, content in info_pages:
+        canonical = f"{base}/{slug}/"
+        body = f'<section class="intro"><h1>{title}</h1>{content}</section>'
+        folder = OUT / slug
+        folder.mkdir()
+        (folder / "index.html").write_text(page(f"{title} | {brand}", description, canonical, body), encoding="utf-8")
+        info_urls.append(canonical)
+
+    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
     lastmod = date.today().isoformat()
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + f'<!-- {len(urls)} indexable URLs: 1 homepage, 1 guide index, {len(guides)} DoorDash guides' + (f', {len(urls) - len(guides) - 2} verified offer pages' if len(urls) > len(guides) + 2 else '') + ' -->\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
     print(f"Built {len(urls)} indexable URLs ({len(guides)} DoorDash guides); generated {len(all_active)} offers")
