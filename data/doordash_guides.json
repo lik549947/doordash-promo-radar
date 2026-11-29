@@ -633,5 +633,42 @@
         "https://help.doordash.com/en-us/consumers/article/terms-and-conditions-for-promotional-offers-and-credits-at-doordash"
       ]
     ]
+  },
+  {
+    "slug": "doordash-discount-code-vs-lower-total",
+    "title": "Which DoorDash discount code gives you the lower total?",
+    "description": "Compare a DoorDash discount code with a delivery-fee offer using the final checkout total.",
+    "answer": "Compare the final checkout totals for the same cart and delivery address. A delivery-fee offer can save more when it removes a larger charge. Check both totals before placing your order.",
+    "sections": [
+      [
+        "Compare two offers at checkout",
+        "<ol><li>Keep the items, address, delivery option and tip fixed.</li><li>Apply the first eligible offer and record the final total.</li><li>Remove it and apply the second offer. Use the updated fees and taxes shown.</li><li>Choose the lower total.</li></ol>"
+      ],
+      [
+        "Worked example for the same cart",
+        "<p>These amounts are hypothetical.</p><dl><dt>Item discount</dt><dd>$20 items − $3 discount + $4.50 delivery + $5 other charges = <strong>$26.50</strong>.</dd><dt>Delivery-fee offer</dt><dd>$20 items + $0 delivery + $5 other charges = <strong>$25.00</strong>.</dd></dl><p>The delivery-fee offer saves $1.50 more in this example.</p>"
+      ],
+      [
+        "Check the cost of adding an item",
+        "<p>If your original total is $25 and an extra $4 item unlocks a $3 discount, your total rises to $26 when other charges stay fixed. If fees or taxes change, use the displayed checkout total.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does a $0 delivery fee remove the service fee?",
+        "Check each fee line. Service fees, taxes and tips can still apply.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash promotions",
+        "https://www.doordash.com/promos/"
+      ],
+      [
+        "DoorDash offer terms",
+        "https://help.doordash.com/en-us/consumers/article/terms-and-conditions-for-promotional-offers-and-credits-at-doordash"
+      ]
+    ]
   }
 ]
