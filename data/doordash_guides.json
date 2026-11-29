@@ -670,5 +670,38 @@
         "https://help.doordash.com/en-us/consumers/article/terms-and-conditions-for-promotional-offers-and-credits-at-doordash"
       ]
     ]
+  },
+  {
+    "slug": "doordash-coupon-code-vs-gift-card",
+    "title": "DoorDash Coupon Code or Gift Card PIN? Where Each Goes",
+    "description": "Find the correct DoorDash redemption field and check whether your code applied a discount or added account credit.",
+    "answer": "Enter a DoorDash coupon code in the promo field at checkout. Redeem a gift card PIN through Gift Cards in your account or through the separate gift card option at checkout. A coupon reduces the price of an eligible order, while a gift card adds account credit.",
+    "sections": [
+      [
+        "Identify the code before you enter it",
+        "<dl><dt>Offer email or merchant promotion</dt><dd>Check the order terms and use the promo field.</dd><dt>Gift card email or physical card</dt><dd>Find the PIN and use the gift card redemption screen.</dd><dt>Credit already in your account</dt><dd>Check the payment summary for applied credit. There is no PIN to enter again.</dd></dl>"
+      ],
+      [
+        "Check which checkout line changed",
+        "<p>In an illustrative cart with a $30 total, a $5 coupon lowers the order total to $25 if all fees and taxes stay the same. A $5 gift card credit leaves the $30 order total intact and reduces the amount due on your other payment method to $25. Both examples show $25 due on that payment method. To tell them apart, look for a promotion in the total breakdown or credit in the payment summary.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Where can I confirm a gift card was redeemed?",
+        "Open your payment settings and check your DoorDash credit balance. If you redeemed the card already, check the balance before entering the PIN again.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash gift card instructions",
+        "https://help.doordash.com/consumers/s/article/doordash-gift-cards"
+      ],
+      [
+        "DoorDash promo and discount FAQ",
+        "https://help.doordash.com/en-us/business/article/issue-applying-promo"
+      ]
+    ]
   }
 ]
