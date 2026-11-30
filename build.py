@@ -201,7 +201,7 @@ def main():
         (
             "about", "About", "How Promo Radar finds and maintains official offer links.",
             """<p>Promo Radar is an independent guide to offers from U.S. brands. We link to official sources and publish practical guides for finding offers and checking eligibility. Confirm current terms with the brand before you order.</p>
-<p>The site owner maintains Promo Radar and its guides. <a href="/contact/">Contact the site owner</a> to report an outdated link or suggest a correction.</p>""",
+<p>Promo Radar is maintained by independent editors. <a href="/contact/">Contact the site owner</a> to report an outdated link or suggest a correction.</p>""",
         ),
         (
             "privacy-policy", "Privacy Policy", "How Promo Radar handles email, cookies, advertising, and affiliate links.",
