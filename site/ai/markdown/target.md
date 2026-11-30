@@ -1,7 +1,11 @@
 # Target official offers
 
-No current offer was verified from an official source by this update.
+## How to check a Target offer
 
-[Check Target directly](https://www.target.com/c/weekly-deals/-/N-4xw74)
+[Target Top Deals](https://www.target.com/c/weekly-deals/-/N-4xw74). Browse Top Deals, Target Circle offers and the Weekly Ad.
 
-This page does not claim that a coupon or discount is available.
+Official source checked 2026-11-30.
+
+- Select your store and open Top Deals or the Weekly Ad.
+- For a Circle offer, sign in and follow the offer instructions. Verify that the exact item, size and fulfillment method qualify.
+- Confirm the offer appears in your order summary before paying.

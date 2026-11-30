@@ -1,0 +1,87 @@
+{
+  "checked": "2026-11-30",
+  "brands": {
+    "doordash": {
+      "label": "DoorDash Promos",
+      "url": "https://www.doordash.com/promos/",
+      "summary": "Enter your delivery address to find offers available nearby.",
+      "steps": [
+        "Sign in and enter your delivery address on DoorDash Promos.",
+        "Check whether the offer is restricted to a first order, selected merchants or a minimum subtotal.",
+        "Apply it before placing the order and confirm the discount in the checkout breakdown."
+      ],
+      "guide": "doordash-promo-code"
+    },
+    "ubereats": {
+      "label": "Uber Eats savings",
+      "url": "https://about.ubereats.com/us/en/c/savings/",
+      "summary": "Find restaurant deals and account-specific promotions.",
+      "steps": [
+        "Sign in with your delivery address and check the offers shown for your account and restaurant.",
+        "Check the promotion terms and add an eligible code or offer before placing the order.",
+        "Confirm the discount and remaining delivery or service fees in checkout."
+      ]
+    },
+    "subway": {
+      "label": "Subway Deals & Promotions",
+      "url": "https://www.subway.com/en-us",
+      "summary": "Find Deals & Promotions on the U.S. ordering page.",
+      "steps": [
+        "Open Deals & Promotions and read the terms for the offer you want.",
+        "Choose your restaurant and confirm it participates. Check whether online or app ordering is required.",
+        "Build the eligible order and confirm the discounted total before paying."
+      ]
+    },
+    "dominos": {
+      "label": "Domino’s Pizza Coupons",
+      "url": "https://www.dominos.com/en/pages/order/coupon",
+      "summary": "Start with national coupons or choose a store for local coupons.",
+      "steps": [
+        "Select delivery or carryout, then choose the store that will fulfill the order.",
+        "Compare national and local coupons. Read the item-count, size, topping and service restrictions.",
+        "Check the total after adding any upgrades, delivery charges and taxes."
+      ]
+    },
+    "home-depot": {
+      "label": "The Home Depot Savings Center",
+      "url": "https://www.homedepot.com/c/Savings_Center",
+      "summary": "Browse savings by department or open Daily Deals.",
+      "steps": [
+        "Select your store, then open Daily Deals or the relevant category in the Savings Center.",
+        "Open the exact item and variant. Check whether the deal applies to shipping or pickup at your store.",
+        "Review the availability, applied discount and final total before placing the order."
+      ]
+    },
+    "target": {
+      "label": "Target Top Deals",
+      "url": "https://www.target.com/c/weekly-deals/-/N-4xw74",
+      "summary": "Browse Top Deals, Target Circle offers and the Weekly Ad.",
+      "steps": [
+        "Select your store and open Top Deals or the Weekly Ad.",
+        "For a Circle offer, sign in and follow the offer instructions. Verify that the exact item, size and fulfillment method qualify.",
+        "Confirm the offer appears in your order summary before paying."
+      ]
+    },
+    "walgreens": {
+      "label": "Walgreens Weekly Ad and coupons",
+      "url": "https://www.walgreens.com/offers/offers.jsp?enhancedDWA=true&op=weeklyad",
+      "summary": "Check coupons and store-specific promotions.",
+      "steps": [
+        "Set your ZIP code or preferred store and find the relevant offer.",
+        "Read the coupon details. Check whether it is online-only, requires myWalgreens, or has quantity limits.",
+        "Clip an eligible coupon when prompted, or enter an online promo code in the cart. Confirm the discount before paying."
+      ],
+      "reference": "https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp"
+    },
+    "amazon": {
+      "label": "Amazon's guide to Today's Deals",
+      "url": "https://www.aboutamazon.com/news/retail/best-amazon-shopping-tips",
+      "summary": "Browse deal categories and check the exact listing for eligibility.",
+      "steps": [
+        "Open Today’s Deals or use the Today’s Deals section in the Amazon Shopping app.",
+        "Check the exact product variant and any Prime requirement. Lightning Deals can end when the allocated stock is gone.",
+        "Verify that the price and any coupon you selected are reflected in the order summary."
+      ]
+    }
+  }
+}

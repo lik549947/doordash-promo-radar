@@ -1,7 +1,11 @@
 # The Home Depot official offers
 
-No current offer was verified from an official source by this update.
+## How to check a The Home Depot offer
 
-[Check The Home Depot directly](https://www.homedepot.com/c/Savings_Center)
+[The Home Depot Savings Center](https://www.homedepot.com/c/Savings_Center). Browse savings by department or open Daily Deals.
 
-This page does not claim that a coupon or discount is available.
+Official source checked 2026-11-30.
+
+- Select your store, then open Daily Deals or the relevant category in the Savings Center.
+- Open the exact item and variant. Check whether the deal applies to shipping or pickup at your store.
+- Review the availability, applied discount and final total before placing the order.

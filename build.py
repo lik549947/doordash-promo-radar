@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from agent_resources import publish_agent_resources
+from homepage import brand_guide, homepage, read_brand_guides
 
 import html
 import json
@@ -125,6 +126,20 @@ def main():
     (OUT / "style.css").write_text("""*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe1eb}.brand{font-size:1.4rem;font-weight:750;color:#153a72;text-decoration:none}.intro,.card{background:white;border:1px solid #dbe1eb;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card h2{margin-top:0}a{color:#1657a6}small,.muted{color:#5b6473}footer{font-size:.9rem;color:#5b6473;border-top:1px solid #dbe1eb}code{overflow-wrap:anywhere}.answer{background:#eaf3ff;border-left:5px solid #2672c9;padding:16px 20px;margin:18px 0;border-radius:8px}.answer p{margin:.4em 0}.breadcrumbs{font-size:.9rem;color:#5b6473}.guide-count{font-weight:650}details summary{cursor:pointer;font-weight:650}.table-scroll{overflow-x:auto}.offer-table{width:100%;border-collapse:collapse;text-align:left}.offer-table th,.offer-table td{border-bottom:1px solid #dbe1eb;padding:12px;vertical-align:top}.offer-table th{background:#edf2f8}.offer-table td:last-child{white-space:nowrap}.offer-table a{display:inline-block;margin:0 8px 6px 0}@media(max-width:640px){header,main,footer{padding:16px}header{display:block}header span{display:block;margin-top:4px;overflow-wrap:anywhere}.offer-table,.offer-table tbody,.offer-table tr,.offer-table td{display:block;width:100%}.offer-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.offer-table tr{border:1px solid #dbe1eb;border-radius:10px;margin:12px 0;background:#fff;padding:8px}.offer-table td{border:0;padding:8px 4px;overflow-wrap:anywhere}.offer-table td::before{content:attr(data-label);display:block;font-weight:700;color:#526076;margin-bottom:3px}.offer-table td:last-child{white-space:normal}}""", encoding="utf-8")
     with (OUT / "style.css").open("a", encoding="utf-8") as css:
         css.write("\n.guide-art{margin:18px 0 0}.guide-art img{display:block;width:100%;max-width:720px;height:auto;border-radius:10px}\n")
+    with (OUT / "style.css").open("a", encoding="utf-8") as css:
+        css.write("""
+.home-intro h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
+.home-intro h2{font-size:1.15rem;margin:12px 0 3px}
+.home-intro p{margin:7px 0;line-height:1.45}
+.featured-guides{list-style:none;padding:0;margin:5px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px}
+.featured-guides a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;background:#eaf3ff;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.brand-source h3,.brand-source p{margin:0 0 8px}
+@media(max-width:640px){.home-intro{padding:14px}.featured-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+""")
+
+    brand_config = read_brand_guides(ROOT / "data" / "brand_offer_guides.json")
+    brand_sources = brand_config["brands"]
+    checked = brand_config["checked"]
     all_active = []
     active_by_provider = {}
     for provider in providers:
@@ -159,6 +174,11 @@ def main():
         else:
             jsonld = None
             body = f'<h1>{esc(provider["name"])} official offers</h1><section class="intro"><p>No current offer was verified from an official source by this update.</p><p><a href="{esc(source)}">Check {esc(provider["name"])} directly</a></p><p class="muted">This page does not claim that a coupon or discount is available.</p></section>'
+        guide = brand_sources.get(provider["slug"])
+        if guide:
+            if not offers:
+                body = f'<h1>{esc(provider["name"])} official offers</h1>'
+            body += brand_guide(provider["name"], guide, checked)
         (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
         (OUT / provider["slug"] / "index.html").write_text(page(f'{provider["name"]} Official Offers | Promo Radar', f'Official {provider["name"]} offer source and currently verified offers.', f'{base}/{provider["slug"]}/', body, jsonld, noindex=not offers), encoding="utf-8")
 
@@ -172,9 +192,17 @@ def main():
         folder = OUT / guide["slug"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
-    cards = "".join(f'<article class="card"><h2><a href="/{p["slug"]}/">{esc(p["name"])}</a></h2><p>{len(active_by_provider.get(p["slug"], []))} verified offer(s)</p></article>' for p in providers)
-    home_body = f'<section class="intro"><h1>{esc(brand)}</h1><p>Official offer links and offer details we can verify directly from brand sources. We do not publish guessed coupon codes or prices.</p><p><a href="/doordash-promo-guides/">Explore {guide_count} DoorDash promo guides</a></p></section><section class="grid">{cards}</section>'
-    (OUT / "index.html").write_text(page(f'{brand} | Official Brand Offers', 'Find source-linked offers from official brand pages.', base + "/", home_body, {"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i,"url":f'{base}/{p["slug"]}/',"name":p["name"]} for i,p in enumerate(providers,1)]}), encoding="utf-8")
+    home_body = homepage(brand, guides, providers, brand_sources, checked)
+    listed = [p for p in providers if p["slug"] in brand_sources]
+    (OUT / "index.html").write_text(page(
+        f"{brand} | Official Offers and Promo Guides",
+        "Find official brand offers and check eligibility and checkout totals with source-linked Promo Radar guides.",
+        base + "/", home_body, {"@context": "https://schema.org", "@type": "ItemList",
+                                 "itemListElement": [
+                                     {"@type": "ListItem", "position": i,
+                                      "url": f'{base}/{p["slug"]}/', "name": p["name"]}
+                                     for i, p in enumerate(listed, 1)]}), encoding="utf-8")
+
     (OUT / "compare" ).mkdir(exist_ok=True)
     compare = '<h1>Compare verified offers</h1><p>Only offer information present in an official source is shown.</p>'
     if all_active:

@@ -1,7 +1,11 @@
 # DoorDash official offers
 
-No current offer was verified from an official source by this update.
+## How to check a DoorDash offer
 
-[Check DoorDash directly](https://www.doordash.com/promos/)
+[DoorDash Promos](https://www.doordash.com/promos/). Enter your delivery address to find offers available nearby.
 
-This page does not claim that a coupon or discount is available.
+Official source checked 2026-11-30.
+
+- Sign in and enter your delivery address on DoorDash Promos.
+- Check whether the offer is restricted to a first order, selected merchants or a minimum subtotal.
+- Apply it before placing the order and confirm the discount in the checkout breakdown.

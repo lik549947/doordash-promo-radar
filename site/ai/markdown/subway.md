@@ -1,7 +1,11 @@
 # Subway official offers
 
-No current offer was verified from an official source by this update.
+## How to check a Subway offer
 
-[Check Subway directly](https://www.subway.com/)
+[Subway Deals & Promotions](https://www.subway.com/en-us). Find Deals & Promotions on the U.S. ordering page.
 
-This page does not claim that a coupon or discount is available.
+Official source checked 2026-11-30.
+
+- Open Deals & Promotions and read the terms for the offer you want.
+- Choose your restaurant and confirm it participates. Check whether online or app ordering is required.
+- Build the eligible order and confirm the discounted total before paying.

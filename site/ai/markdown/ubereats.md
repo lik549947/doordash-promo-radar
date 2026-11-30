@@ -1,7 +1,11 @@
 # Uber Eats official offers
 
-No current offer was verified from an official source by this update.
+## How to check a Uber Eats offer
 
-[Check Uber Eats directly](https://www.ubereats.com/)
+[Uber Eats savings](https://about.ubereats.com/us/en/c/savings/). Find restaurant deals and account-specific promotions.
 
-This page does not claim that a coupon or discount is available.
+Official source checked 2026-11-30.
+
+- Sign in with your delivery address and check the offers shown for your account and restaurant.
+- Check the promotion terms and add an eligible code or offer before placing the order.
+- Confirm the discount and remaining delivery or service fees in checkout.
