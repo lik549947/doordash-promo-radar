@@ -1,6 +1,6 @@
 # DoorDash official offers
 
-## How to check a DoorDash offer
+## How to check DoorDash offers
 
 [DoorDash Promos](https://www.doordash.com/promos/). Enter your delivery address to find offers available nearby.
 

@@ -1,6 +1,6 @@
 # Subway official offers
 
-## How to check a Subway offer
+## How to check Subway offers
 
 [Subway Deals & Promotions](https://www.subway.com/en-us). Find Deals & Promotions on the U.S. ordering page.
 

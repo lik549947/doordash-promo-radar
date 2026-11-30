@@ -1,6 +1,6 @@
 # Uber Eats official offers
 
-## How to check a Uber Eats offer
+## How to check Uber Eats offers
 
 [Uber Eats savings](https://about.ubereats.com/us/en/c/savings/). Find restaurant deals and account-specific promotions.
 

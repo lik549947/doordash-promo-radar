@@ -1,6 +1,6 @@
 # Domino's official offers
 
-## How to check a Domino's offer
+## How to check Domino's offers
 
 [Domino’s Pizza Coupons](https://www.dominos.com/en/pages/order/coupon). Start with national coupons or choose a store for local coupons.
 

@@ -1,6 +1,6 @@
 # Walgreens official offers
 
-## How to check a Walgreens offer
+## How to check Walgreens offers
 
 [Walgreens Weekly Ad and coupons](https://www.walgreens.com/offers/offers.jsp?enhancedDWA=true&op=weeklyad). Check coupons and store-specific promotions. [Official shopping help](https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp).
 

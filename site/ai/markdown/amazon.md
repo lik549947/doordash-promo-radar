@@ -1,6 +1,6 @@
 # Amazon official offers
 
-## How to check a Amazon offer
+## How to check Amazon offers
 
 [Amazon's guide to Today's Deals](https://www.aboutamazon.com/news/retail/best-amazon-shopping-tips). Browse deal categories and check the exact listing for eligibility.
 

@@ -1,6 +1,6 @@
 # The Home Depot official offers
 
-## How to check a The Home Depot offer
+## How to check The Home Depot offers
 
 [The Home Depot Savings Center](https://www.homedepot.com/c/Savings_Center). Browse savings by department or open Daily Deals.
 

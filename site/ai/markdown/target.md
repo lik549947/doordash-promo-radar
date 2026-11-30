@@ -1,6 +1,6 @@
 # Target official offers
 
-## How to check a Target offer
+## How to check Target offers
 
 [Target Top Deals](https://www.target.com/c/weekly-deals/-/N-4xw74). Browse Top Deals, Target Circle offers and the Weekly Ad.
 

@@ -21,7 +21,7 @@ def brand_guide(name, entry, checked):
         if entry.get("reference") else ""
     )
     return (
-        f'<section class="intro"><h2>How to check a {escape(name)} offer</h2>'
+        f'<section class="intro"><h2>How to check {escape(name)} offers</h2>'
         f'<p>{source_link(entry)}. {escape(entry["summary"])}{reference}</p>'
         f'<p>Official source checked {checked_date(checked)}.</p><ol>{steps}</ol></section>'
     )
@@ -31,8 +31,8 @@ FEATURED = (
     ("doordash-promo-code", "Find a promo code"),
     ("doordash-promo-code-existing-users", "Existing-user offers"),
     ("doordash-first-order-promo", "First-order offers"),
-    ("doordash-free-delivery-promo", "Free delivery and fees"),
-    ("doordash-promo-code-not-working", "Fix a rejected code"),
+    ("doordash-free-delivery-promo", "Free delivery &amp; fees"),
+    ("doordash-promo-code-not-working", "Rejected code"),
     ("doordash-coupon-code-vs-gift-card", "Coupon or gift card?"),
 )
 
@@ -61,7 +61,7 @@ def homepage(brand, guides, providers, sources, checked):
         cards.append(
             f'<article class="card brand-source"><h3>{name}</h3><p>{escape(entry["summary"])}</p>'
             f'<p>{source_link(entry)} <span class="muted">· Checked {checked_date(checked)}</span></p>'
-            f'<p><a href="/{path}/">How to check a {name} offer</a></p></article>'
+            f'<p><a href="/{path}/">How to check {name} offers</a></p></article>'
         )
     date_note = f' Official sources checked {checked_date(checked)}.' if checked else ""
     brand_section = (
@@ -70,10 +70,10 @@ def homepage(brand, guides, providers, sources, checked):
     )
     return (
         f'<section class="intro home-intro"><h1>{escape(brand)}</h1>'
-        '<p>Find official offers and learn how to tell which ones apply to your order. '
-        f'Our guides link to brand sources. We do not publish guessed coupon codes or prices.{date_note}</p>'
+        '<p>Find official offers and check which ones apply to your order. '
+        f'Guides cite brand sources. We never guess codes or prices.{date_note}</p>'
         '<h2>Check an offer before you pay</h2>'
-        '<p>Open the official offer. Check expiry, location, account eligibility and minimum spend. '
-        'Apply it and confirm the discount in your checkout total.</p>'
+        '<p>Check the official terms for expiry, location, eligibility and minimum spend. '
+        'Apply the offer and verify your checkout total.</p>'
         f'{topics}</section>{brand_section}'
     )
