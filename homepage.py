@@ -63,6 +63,10 @@ def homepage(brand, guides, providers, sources, checked):
             f'<p>{source_link(entry)} <span class="muted">· Checked {checked_date(checked)}</span></p>'
             f'<p><a href="/{path}/">How to check {name} offers</a></p></article>'
         )
+    latest = "".join(
+        f'<p><a href="/{escape(g["slug"])}/">{escape(g["home_anchor"])}</a> — {escape(g["title"])}</p>'
+        for g in guides if g.get("home_anchor")
+    )
     date_note = f' Official sources checked {checked_date(checked)}.' if checked else ""
     brand_section = (
         '<section aria-labelledby="brand-heading"><h2 id="brand-heading">Official offers by brand</h2>'
@@ -75,5 +79,5 @@ def homepage(brand, guides, providers, sources, checked):
         '<h2>Check an offer before you pay</h2>'
         '<p>Check the official terms for expiry, location, eligibility and minimum spend. '
         'Apply the offer and verify your checkout total.</p>'
-        f'{topics}</section>{brand_section}'
+        f'{topics}</section>{latest}{brand_section}'
     )

@@ -15,7 +15,9 @@ Check the official terms for expiry, location, eligibility and minimum spend. Ap
 - [Rejected code](https://officialofferlinks.com/doordash-promo-code-not-working/)
 - [Coupon or gift card?](https://officialofferlinks.com/doordash-coupon-code-vs-gift-card/)
 
-[Browse all 13 guides](https://officialofferlinks.com/doordash-promo-guides/)
+[Browse all 14 guides](https://officialofferlinks.com/doordash-promo-guides/)
+
+[doordash promo code](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/) — DoorDash Promo Code vs. Auto-Applied Offer: What to Check
 
 ## Official offers by brand
 

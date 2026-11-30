@@ -2,7 +2,9 @@
 
 Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.
 
-13 topic guides
+14 topic guides
+
+[doordash promo code](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/) — DoorDash Promo Code vs. Auto-Applied Offer: What to Check
 
 ## [DoorDash Promo Code: Official Offers and How to Claim Them](https://officialofferlinks.com/doordash-promo-code/)
 
@@ -55,3 +57,7 @@ Compare a DoorDash discount code with a delivery-fee offer using the final check
 ## [DoorDash Coupon Code or Gift Card PIN? Where Each Goes](https://officialofferlinks.com/doordash-coupon-code-vs-gift-card/)
 
 Find the correct DoorDash redemption field and check whether your code applied a discount or added account credit.
+
+## [DoorDash Promo Code vs. Auto-Applied Offer: What to Check](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/)
+
+Find out whether an automatic DoorDash offer conflicts with your promo code, and check which discount remains before you place the order.
