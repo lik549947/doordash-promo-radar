@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://officialofferlinks.com/api/agent",
+      "service-desc": [
+        {
+          "href": "https://officialofferlinks.com/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://officialofferlinks.com/ai/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

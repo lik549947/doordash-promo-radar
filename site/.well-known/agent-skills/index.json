@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "site-lookup",
+      "type": "skill-md",
+      "description": "Search and read Promo Radar public offer guides",
+      "url": "https://officialofferlinks.com/ai/skills/site-lookup/SKILL.md",
+      "digest": "sha256:99f88dba6009cd2fb4e50125b415541340bf1119992a6fa520c55fe5271bd677"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+::ILANG
+[TYPE:public-service-index][SITE:Promo Radar]
+::STATE{@API, url:https://officialofferlinks.com/openapi.json}
+::STATE{@MCP, url:https://officialofferlinks.com/mcp}
+::STATE{@SKILL, url:https://officialofferlinks.com/ai/skills/site-lookup/SKILL.md}
+::FACT{key:access|value:public read-only}

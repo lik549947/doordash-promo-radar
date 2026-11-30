@@ -1,0 +1,6 @@
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/ai/*
+  Access-Control-Allow-Origin: *
+/openapi.json
+  Access-Control-Allow-Origin: *

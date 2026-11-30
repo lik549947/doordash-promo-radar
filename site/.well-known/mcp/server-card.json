@@ -1,0 +1,15 @@
+{
+  "serverInfo": {
+    "name": "promo-radar-guide-lookup",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://officialofferlinks.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  }
+}

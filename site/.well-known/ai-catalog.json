@@ -1,0 +1,19 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Promo Radar",
+    "identifier": "did:web:officialofferlinks.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:officialofferlinks.com:server:site-lookup",
+      "displayName": "Promo Radar guide lookup",
+      "type": "application/mcp-server-card+json",
+      "url": "https://officialofferlinks.com/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "How do I check a DoorDash first-order offer?",
+        "Can I use a DoorDash gift card with a coupon?"
+      ]
+    }
+  ]
+}
