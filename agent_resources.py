@@ -64,6 +64,7 @@ def publish_agent_resources(out, base, brand, guides):
     runtime = Path(__file__).parent / "agent-runtime"
     write("ai/browser-tools.js", (runtime / "browser-tools.js").read_text(encoding="utf-8-sig"))
     (out / "_worker.js").write_bytes((runtime / "worker.bundle.mjs").read_bytes())
+    write(".assetsignore", "_worker.js\n")
     write("_headers", "/.well-known/*\n  Access-Control-Allow-Origin: *\n/ai/*\n  Access-Control-Allow-Origin: *\n/openapi.json\n  Access-Control-Allow-Origin: *\n")
 
     guide_index = []
