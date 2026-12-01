@@ -32,6 +32,7 @@ fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/
                 patch.object(build, "OUT", output),
                 patch.object(build, "MIN_INDEXABLE_PAGES", 8),
                 patch.object(build, "add_body_links"),
+                patch.object(build, "validate_homepage"),
             ):
                 build.main()
 

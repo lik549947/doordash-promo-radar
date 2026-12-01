@@ -151,6 +151,29 @@ def add_body_links(base, urls):
         page_path.write_bytes(html.replace(b"</main>", addition + b"</main>"))
 
 
+def validate_homepage():
+    homepage_html = (OUT / "index.html").read_text(encoding="utf-8")
+    main = re.search(r"<main>(.*?)</main>", homepage_html, re.S)
+    related = main and re.search(r"<section\b[^>]*\bdata-body-links\b[^>]*>(.*?)</section>", main[1], re.S)
+    if not related:
+        raise RuntimeError("Homepage is missing the related reading section")
+
+    required = {
+        "/doordash-late-delivery/": None,
+        "/doordash-cancel-order-refund/": None,
+        "/doordash-missing-item-refund/": None,
+        "/about/": "how Promo Radar checks offers",
+    }
+    links = dict(re.findall(r'<a href="([^"]+)">([^<]+)</a>', related[1]))
+    for path, anchor in required.items():
+        if path not in links or (anchor and links[path] != anchor):
+            raise RuntimeError(f"Homepage is missing the required body link: {path}")
+
+    text = html.unescape(re.sub(r"<[^>]+>", " ", main[1]))
+    if re.search(r"\b\d[\d,]*\s+(?:(?:door[dD]ash|topic|promo|published)\s+){0,3}(?:guides|articles|posts)\b", text, re.I):
+        raise RuntimeError("Homepage copy must not state a guide count")
+
+
 def validate_publication(base, urls, canonical_map):
     def page_exists(path):
         return (OUT / path.strip("/") / "index.html").is_file()
@@ -335,6 +358,7 @@ def main():
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
+    validate_homepage()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")

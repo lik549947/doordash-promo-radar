@@ -3,6 +3,7 @@
   "name": "doordash-promo-radar",
   "main": "agent-runtime/canonical-worker.mjs",
   "compatibility_date": "2026-11-27",
+  "build": { "command": "python build.py" },
   "assets": {
     "directory": "site",
     "binding": "ASSETS",
