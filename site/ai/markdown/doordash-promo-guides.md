@@ -2,7 +2,7 @@
 
 Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.
 
-18 topic guides
+19 topic guides
 
 [doordash promo code](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/) — DoorDash Promo Code vs. Auto-Applied Offer: What to Check
 
@@ -77,3 +77,7 @@ Find a missing Chase Sapphire Reserve grocery promo on DoorDash by checking the 
 ## [What Changed in Your DoorDash Grocery Discount After a Substitution?](https://officialofferlinks.com/doordash-grocery-discount-after-item-substitution/)
 
 Compare your original DoorDash grocery checkout with the final receipt to separate a replacement price change from a change in your discount.
+
+## [DoorDash Referral Credit Not Received? What Each Friend Should Check](https://officialofferlinks.com/doordash-referral-credit-not-received/)
+
+Check a missing DoorDash referral credit from both accounts, verify the invitation and first order, and know what to bring to support.
