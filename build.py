@@ -21,6 +21,7 @@ DATA = ROOT / "data" / "offers.json"
 GUIDES = ROOT / "data" / "doordash_guides.json"
 GUIDE_ART = ROOT / "guide_art"
 OUT = ROOT / "site"
+MIN_INDEXABLE_PAGES = 23
 
 
 def config():
@@ -127,6 +128,25 @@ def render_guide(guide, base):
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
     return page(guide["title"] + " | Promo Radar", guide["description"], canonical, body, schema)
+
+
+def validate_publication(base, urls, canonical_map):
+    def page_exists(path):
+        return (OUT / path.strip("/") / "index.html").is_file()
+
+    for source, destination in canonical_map.items():
+        if destination in canonical_map or not page_exists(destination):
+            raise RuntimeError(f"Redirect destination has no generated page: {source} -> {destination}")
+        if base + destination not in urls:
+            raise RuntimeError(f"Redirect destination is absent from sitemap: {destination}")
+
+    for url in urls:
+        path = url.removeprefix(base)
+        if not path.startswith("/") or not page_exists(path):
+            raise RuntimeError(f"Sitemap URL has no generated page: {url}")
+
+    if len(set(urls)) < MIN_INDEXABLE_PAGES:
+        raise RuntimeError(f"Sitemap has {len(set(urls))} pages; at least {MIN_INDEXABLE_PAGES} required")
 
 
 def main():
@@ -293,6 +313,7 @@ def main():
             if canonical_url not in urls:
                 urls.append(canonical_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
+    validate_publication(base, urls, canonical_map)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")

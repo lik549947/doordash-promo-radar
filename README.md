@@ -36,3 +36,12 @@ The recovered article HTML is retained in `preserved-guides/`. Verify the
 three redirects, target responses, sitemap and live asset inventory before
 and after routing traffic. Use the live Worker and asset inventory as the
 release baseline when a checkout is behind production.
+
+Run `./publish.ps1` from a clean checkout of `origin/main` with Wrangler
+authenticated to Cloudflare. It runs the same mandatory checks as
+`python build.py` before uploading the candidate Worker version. Use
+`./publish.ps1 -Mode deploy` for a direct release with the same checks.
+The build fails if the sitemap has fewer than 23 distinct page URLs,
+any sitemap URL has no generated HTML, or any canonical-map destination
+has no generated and indexed page. Inspect the uploaded preview before
+routing a candidate into production.
