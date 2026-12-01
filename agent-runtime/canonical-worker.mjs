@@ -1,14 +1,29 @@
 import canonicalMap from "../canonical-map.json";
 import worker from "./worker.bundle.mjs";
 
+const googleTag = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-WVNVBJ3N7Q"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-WVNVBJ3N7Q', {allow_google_signals: false, allow_ad_personalization_signals: false});
+</script>`;
+
 export default {
-  fetch(request, env, context) {
+  async fetch(request, env, context) {
     const url = new URL(request.url);
     const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
     const destination = Object.hasOwn(canonicalMap, path) && canonicalMap[path];
     if (destination) {
       return Response.redirect(new URL(destination, "https://officialofferlinks.com"), 301);
     }
-    return worker.fetch(request, env, context);
+    const response = await worker.fetch(request, env, context);
+    if (url.hostname !== "officialofferlinks.com" || request.method !== "GET" ||
+        response.status !== 200 || !response.headers.get("Content-Type")?.includes("text/html")) {
+      return response;
+    }
+    return new HTMLRewriter().on("head", {
+      element(head) { head.prepend(googleTag, {html: true}); },
+    }).transform(response);
   },
 };
