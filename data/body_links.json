@@ -1,0 +1,194 @@
+[
+  {
+    "source": "/",
+    "target": "/about/",
+    "anchor": "how Promo Radar checks offers",
+    "sentence": "Read {link} to see how we choose our sources."
+  },
+  {
+    "source": "/",
+    "target": "/privacy-policy/",
+    "anchor": "Promo Radar’s privacy policy",
+    "sentence": "For details on how the site handles data, read {link}."
+  },
+  {
+    "source": "/",
+    "target": "/doordash-late-delivery/",
+    "anchor": "what to check when a DoorDash order is late",
+    "sentence": "If your order is still on the way, see {link}."
+  },
+  {
+    "source": "/",
+    "target": "/doordash-cancel-order-refund/",
+    "anchor": "how to check a canceled DoorDash order refund",
+    "sentence": "If the order was canceled, see {link}."
+  },
+  {
+    "source": "/",
+    "target": "/doordash-missing-item-refund/",
+    "anchor": "what to check for a missing DoorDash item",
+    "sentence": "If part of your order never arrived, see {link}."
+  },
+  {
+    "source": "/about/",
+    "target": "/",
+    "anchor": "Promo Radar’s official-offer directory",
+    "sentence": "Start with {link} to browse brands and find DoorDash guides."
+  },
+  {
+    "source": "/contact/",
+    "target": "/about/",
+    "anchor": "how Promo Radar evaluates sources",
+    "sentence": "Before flagging an offer, you can review {link}."
+  },
+  {
+    "source": "/contact/",
+    "target": "/privacy-policy/",
+    "anchor": "how Promo Radar handles contact emails",
+    "sentence": "See {link} before sending details about an order."
+  },
+  {
+    "source": "/doordash-missing-item-refund/",
+    "target": "/doordash-late-delivery/",
+    "anchor": "the late delivery guide",
+    "sentence": "If the whole delivery is still on the way, start with {link}."
+  },
+  {
+    "source": "/doordash-late-delivery/",
+    "target": "/doordash-cancel-order-refund/",
+    "anchor": "the canceled order refund guide",
+    "sentence": "If the order status changes to canceled, see {link}."
+  },
+  {
+    "source": "/doordash-cancel-order-refund/",
+    "target": "/doordash-missing-item-refund/",
+    "anchor": "the missing item refund guide",
+    "sentence": "If the order arrived with items missing, see {link}."
+  },
+  {
+    "source": "/doordash-promo-code/",
+    "target": "/doordash-promo-guides/",
+    "anchor": "DoorDash guides by checkout problem",
+    "sentence": "Browse {link} to find the guide for your order."
+  },
+  {
+    "source": "/doordash-promo-guides/",
+    "target": "/",
+    "anchor": "the main directory of official offers",
+    "sentence": "For offers from other brands, return to {link}."
+  },
+  {
+    "source": "/doordash-promo-code-existing-users/",
+    "target": "/doordash-promo-code/",
+    "anchor": "the guide to official DoorDash offers",
+    "sentence": "For the official offers page and how to check eligibility, use {link}."
+  },
+  {
+    "source": "/doordash-first-order-promo/",
+    "target": "/doordash-promo-code-existing-users/",
+    "anchor": "DoorDash offers for existing customers",
+    "sentence": "If you’ve ordered before, check {link}."
+  },
+  {
+    "source": "/doordash-referral-credit-not-received/",
+    "target": "/doordash-first-order-promo/",
+    "anchor": "DoorDash first-order eligibility",
+    "sentence": "For a separate welcome offer that did not come from an invitation, review {link}."
+  },
+  {
+    "source": "/doordash-discount-code-vs-lower-total/",
+    "target": "/doordash-free-delivery-promo/",
+    "anchor": "what a DoorDash free-delivery offer covers",
+    "sentence": "When comparing totals, check {link} and which fees can remain."
+  },
+  {
+    "source": "/doordash-codes-expiration-time-zone/",
+    "target": "/doordash-promo-code-not-working/",
+    "anchor": "the checkout checklist for a rejected DoorDash code",
+    "sentence": "If the deadline hasn’t passed, try {link}."
+  },
+  {
+    "source": "/doordash-student-promo/",
+    "target": "/doordash-dashpass-promo/",
+    "anchor": "standard DashPass offers and benefits",
+    "sentence": "For offers available without student verification, review {link}."
+  },
+  {
+    "source": "/doordash-dashpass-promo/",
+    "target": "/doordash-student-promo/",
+    "anchor": "how DoorDash verifies Student DashPass eligibility",
+    "sentence": "If you’re enrolled in school, see {link}."
+  },
+  {
+    "source": "/doordash-grocery-discount-after-item-substitution/",
+    "target": "/doordash-grocery-promo/",
+    "anchor": "how to check DoorDash grocery offer eligibility",
+    "sentence": "Before your next grocery order, review {link}."
+  },
+  {
+    "source": "/doordash-free-delivery-promo/",
+    "target": "/doordash-pickup-promo/",
+    "anchor": "how to check DoorDash pickup offers",
+    "sentence": "If you’re considering collecting the order, see {link}."
+  },
+  {
+    "source": "/doordash-promo-code-auto-offer-conflict/",
+    "target": "/doordash-promo-no-code/",
+    "anchor": "DoorDash discounts that don’t require a code",
+    "sentence": "If the promotion appears automatically, see {link} for other offers to check."
+  },
+  {
+    "source": "/doordash-promo-code-not-working/",
+    "target": "/doordash-promo-minimum-order/",
+    "anchor": "what counts toward a DoorDash promo minimum",
+    "sentence": "If checkout flags the order amount, check {link}."
+  },
+  {
+    "source": "/doordash-promo-no-code/",
+    "target": "/doordash-discount-code-vs-lower-total/",
+    "anchor": "how to compare final DoorDash checkout totals",
+    "sentence": "If you have two eligible deals, use {link} to see which costs less."
+  },
+  {
+    "source": "/doordash-promo-code/",
+    "target": "/doordash-coupon-code-vs-gift-card/",
+    "anchor": "where to enter a DoorDash gift card PIN",
+    "sentence": "If the number came on a gift card, check {link}."
+  },
+  {
+    "source": "/doordash-coupon-code-vs-gift-card/",
+    "target": "/doordash-promo-code-auto-offer-conflict/",
+    "anchor": "what to do when a code replaces an automatic DoorDash offer",
+    "sentence": "If the number is a promo code and another discount is already applied, see {link}."
+  },
+  {
+    "source": "/doordash-grocery-promo/",
+    "target": "/doordash-challenge-reward-missing/",
+    "anchor": "how to find a missing DoorDash challenge reward",
+    "sentence": "If the deal required multiple orders and the reward is missing, see {link}."
+  },
+  {
+    "source": "/doordash-promo-code-not-working/",
+    "target": "/doordash-codes-expiration-time-zone/",
+    "anchor": "how to check a DoorDash code’s deadline in your time zone",
+    "sentence": "If the code may have expired, check {link}."
+  },
+  {
+    "source": "/doordash-dashpass-promo/",
+    "target": "/doordash-chase-grocery-credit-not-showing/",
+    "anchor": "why the Chase grocery offer may be missing in DoorDash",
+    "sentence": "If you use DashPass through Chase Sapphire Reserve, see {link}."
+  },
+  {
+    "source": "/doordash-grocery-promo/",
+    "target": "/doordash-grocery-discount-after-item-substitution/",
+    "anchor": "how to compare your grocery receipt after a substitution",
+    "sentence": "If a replacement changes your order total, see {link}."
+  },
+  {
+    "source": "/doordash-first-order-promo/",
+    "target": "/doordash-referral-credit-not-received/",
+    "anchor": "what both friends can check when a DoorDash referral credit is missing",
+    "sentence": "If you signed up through an invitation and the reward is absent, see {link}."
+  }
+]

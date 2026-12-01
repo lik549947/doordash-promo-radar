@@ -130,6 +130,27 @@ def render_guide(guide, base):
     return page(guide["title"] + " | Promo Radar", guide["description"], canonical, body, schema)
 
 
+def add_body_links(base, urls):
+    manifest = ROOT / "data" / "body_links.json"
+    public_paths = {url.removeprefix(base) for url in urls}
+    paragraphs_by_source = {}
+    for entry in json.loads(manifest.read_text(encoding="utf-8")):
+        source, target = entry["source"], entry["target"]
+        if source == target or not {source, target} <= public_paths:
+            raise RuntimeError(f"Invalid body link: {source} -> {target}")
+        link = f'<a href="{esc(target)}">{esc(entry["anchor"])}</a>'
+        sentence = esc(entry["sentence"]).replace("{link}", link)
+        paragraphs_by_source.setdefault(source, []).append(f"<p>{sentence}</p>")
+
+    for source, paragraphs in paragraphs_by_source.items():
+        page_path = OUT / source.strip("/") / "index.html"
+        html = page_path.read_bytes()
+        addition = ('<section aria-label="Related reading" data-body-links>' + "".join(paragraphs) + "</section>").encode("utf-8")
+        if html.count(b"</main>") != 1:
+            raise RuntimeError(f"Expected one main element for body links: {source}")
+        page_path.write_bytes(html.replace(b"</main>", addition + b"</main>"))
+
+
 def validate_publication(base, urls, canonical_map):
     def page_exists(path):
         return (OUT / path.strip("/") / "index.html").is_file()
@@ -314,6 +335,7 @@ def main():
                 urls.append(canonical_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
+    add_body_links(base, urls)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
