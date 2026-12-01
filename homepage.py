@@ -43,7 +43,7 @@ def homepage(brand, guides, providers, sources, checked):
     topics = (
         f'<nav aria-labelledby="guide-heading"><h2 id="guide-heading">DoorDash guides</h2>'
         f'<ul class="featured-guides">{links}</ul>'
-        f'<p class="all-guides"><a href="/doordash-promo-guides/">Browse all {len(guides)} guides</a></p></nav>'
+        '<p class="all-guides"><a href="/doordash-promo-guides/">Browse all DoorDash guides</a></p></nav>'
         if links else ""
     )
     cards = []
