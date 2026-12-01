@@ -1,0 +1,36 @@
+name: Deploy Promo Radar production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promo-radar-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tests and build guarded site
+        run: |
+          python -m unittest discover -s tests
+          python build.py
+      - name: Confirm this is still the latest main commit
+        run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - name: Deploy Workers production
+        run: npm exec --yes --package=wrangler@4.168.0 -- wrangler deploy --message "origin/main $GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 19e8d4f29b1a785c22278ed6d80f77f5
