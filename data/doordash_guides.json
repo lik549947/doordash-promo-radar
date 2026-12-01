@@ -804,5 +804,49 @@
     ],
     "checked_at": "2026-11-30",
     "home_anchor": "doordash promo code"
+  },
+  {
+    "slug": "doordash-challenge-reward-missing",
+    "title": "DoorDash Challenge Reward Missing? Check Your Promo Wallet",
+    "description": "Find where a DoorDash challenge reward got stuck, reconcile qualifying orders, and check when the discount appears in the promo wallet.",
+    "answer": "Open the original challenge in your DoorDash account and match its qualifying rules against your completed orders. If you met the requirements, check the reward notice and the promo wallet at checkout. The challenge deadline and the reward’s redemption deadline are separate.",
+    "sections": [
+      [
+        "Find where the reward got stuck",
+        "<ol><li><strong>Invitation.</strong> Match the email or app notice to the account you used to order. Save the challenge name and its dates so you can distinguish it from a different offer.</li><li><strong>Order count.</strong> Make a row for each order with its ID, completion date, status and whether it fits the offer. Mark unclear rows separately so a checkout receipt does not become proof that an order counted.</li><li><strong>Reward availability.</strong> Record the date you finished and the date the reward first appeared as two separate fields. If the second field is blank, check the original notice and the promo wallet before calculating an expiry date.</li><li><strong>Redemption.</strong> If the reward appears but will not apply, compare the cart with the reward terms. Record the merchant, eligible subtotal and any competing offer before contacting support.</li></ol>"
+      ],
+      [
+        "Work through one example",
+        "<p>Suppose your history shows eight entries and one was refunded. Under DoorDash’s published eight-order challenge, that leaves at most seven qualifying orders. Check each of the other seven for eligibility. Keep the refunded order in your worksheet and mark it excluded, so the discrepancy is visible when you compare your list with the app.</p><p>If you contact support, give the challenge name, the expected count, the count you see, and the order IDs responsible for the difference. If the count is correct, give the date of the completion notice and say whether the wallet is empty or the reward appears but will not apply.</p>"
+      ],
+      [
+        "Check the window for that specific reward",
+        "<p>DoorDash’s published single-reward challenge gives 15 days from availability to use the discount. In its midpoint-and-final example, the midpoint reward has a 30-day window and the final reward has a 15-day window. Open the matching offer in your own account before relying on either example.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Where do I apply an available reward?",
+        "For the published challenges linked below, select the reward from the promo wallet at checkout and verify that the discount appears before placing the order."
+      ],
+      [
+        "Does a refunded order count?",
+        "DoorDash’s eight-order challenge expressly excludes refunded, canceled and otherwise invalidated orders. Check the terms of the specific challenge in your account."
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash eight-order challenge terms",
+        "https://help.doordash.com/en-us/consumers/article/challenge-place-8-orders-earn-25-off"
+      ],
+      [
+        "DoorDash single-reward challenge terms",
+        "https://help.doordash.com/en-us/consumers/article/challenge-get-20-off-one-order"
+      ],
+      [
+        "DoorDash midpoint-and-final challenge terms",
+        "https://help.doordash.com/en-us/consumers/article/challenge-get-20-off-one-order-plus-20-off-at-midpoint"
+      ]
+    ]
   }
 ]
