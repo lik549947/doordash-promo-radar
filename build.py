@@ -103,11 +103,16 @@ def render_guide(guide, base):
     article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "dateModified":date.today().isoformat(), "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
     schema = faq_schema if guide.get("faq_schema") else article_schema
     video = ""
-    if guide["slug"] == "doordash-promo-code":
-        video_title = esc("DoorDash Promo Code: Official Offers and How to Claim Them")
+    video_info = {
+        "doordash-promo-code": ("B6ZA4qoNP7s", "DoorDash Promo Code: Official Offers and How to Claim Them"),
+        "doordash-promo-code-existing-users": ("2ISyMDaWqcE", "DoorDash Promo Code for Existing Users: How to Find Eligible Offers"),
+    }.get(guide["slug"])
+    if video_info:
+        video_id, title = video_info
+        video_title = esc(title)
         video = (
             '<figure style="margin:1em 0">'
-            '<iframe src="https://www.youtube.com/embed/B6ZA4qoNP7s" '
+            f'<iframe src="https://www.youtube.com/embed/{video_id}" '
             f'title="{video_title}" loading="lazy" '
             'style="display:block;width:100%;aspect-ratio:16/9;border:0" '
             'referrerpolicy="strict-origin-when-cross-origin" '
