@@ -2,7 +2,7 @@
 
 Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.
 
-14 topic guides
+16 topic guides
 
 [doordash promo code](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/) — DoorDash Promo Code vs. Auto-Applied Offer: What to Check
 
@@ -61,3 +61,11 @@ Find the correct DoorDash redemption field and check whether your code applied a
 ## [DoorDash Promo Code vs. Auto-Applied Offer: What to Check](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/)
 
 Find out whether an automatic DoorDash offer conflicts with your promo code, and check which discount remains before you place the order.
+
+## [DoorDash Challenge Reward Missing? Check Your Promo Wallet](https://officialofferlinks.com/doordash-challenge-reward-missing/)
+
+Find where a DoorDash challenge reward got stuck, reconcile qualifying orders, and check when the discount appears in the promo wallet.
+
+## [When Do DoorDash Codes Expire in Your Time Zone?](https://officialofferlinks.com/doordash-codes-expiration-time-zone/)
+
+Find the deadline for a DoorDash code, convert Pacific time to your local date and time, and confirm the discount at checkout.
