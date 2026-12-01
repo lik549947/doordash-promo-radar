@@ -2,7 +2,7 @@
 
 Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.
 
-16 topic guides
+17 topic guides
 
 [doordash promo code](https://officialofferlinks.com/doordash-promo-code-auto-offer-conflict/) — DoorDash Promo Code vs. Auto-Applied Offer: What to Check
 
@@ -69,3 +69,7 @@ Find where a DoorDash challenge reward got stuck, reconcile qualifying orders, a
 ## [When Do DoorDash Codes Expire in Your Time Zone?](https://officialofferlinks.com/doordash-codes-expiration-time-zone/)
 
 Find the deadline for a DoorDash code, convert Pacific time to your local date and time, and confirm the discount at checkout.
+
+## [DoorDash Chase Grocery Credit Not Showing? Check These Three Things](https://officialofferlinks.com/doordash-chase-grocery-credit-not-showing/)
+
+Find a missing Chase Sapphire Reserve grocery promo on DoorDash by checking the promo selector, the DashPass enrollment card, and the cart.

@@ -881,5 +881,47 @@
         "https://www.doordash.com/promos/"
       ]
     ]
+  },
+  {
+    "slug": "doordash-chase-grocery-credit-not-showing",
+    "title": "DoorDash Chase Grocery Credit Not Showing? Check These Three Things",
+    "description": "Find a missing Chase Sapphire Reserve grocery promo on DoorDash by checking the promo selector, the DashPass enrollment card, and the cart.",
+    "answer": "If DoorDash shows only your general Chase promo, an older app can hide the grocery option. <strong>1.</strong> Update and reopen the app, then open the checkout promo selector. <strong>2.</strong> Select the card that activated DashPass. <strong>3.</strong> Check a qualifying non-restaurant cart and confirm you have a grocery promo left this month.",
+    "sections": [
+      [
+        "1. See whether checkout is hiding the grocery option",
+        "<p>Keep your cart and payment method unchanged. Update DoorDash, restart it and reopen checkout. Open the promotion selector before accepting the general Chase promo. DoorDash says older app versions may show only the highest-value eligible promo. If the grocery option appears after the update, select it and verify the discount on the order preview. If it stays missing, leave the order unsubmitted and check the payment method next. <a href=\"https://help.doordash.com/en-us/consumers/article/chase-partnership\">DoorDash: Chase promo selection and app versions</a>.</p>"
+      ],
+      [
+        "2. Check which card activated DashPass",
+        "<p>Confirm that DashPass is active in this DoorDash account, then compare the saved card鈥檚 last four digits to the card you used to enroll. With the same cart open, select that card directly in DoorDash and reopen the promotion selector. Chase requires the enrollment card at checkout, and DoorDash excludes third-party payment wallets for this program. If you cannot confirm which card activated membership, ask DoorDash support to check the enrollment before redeeming a different promo. <a href=\"https://www.chase.com/digital/resources/terms-of-use/csr-doordash.html\">Chase: enrollment card requirement</a> 路 <a href=\"https://help.doordash.com/en-us/consumers/article/chase-partnership\">DoorDash: payment methods and support</a>.</p>"
+      ],
+      [
+        "3. Separate cart eligibility from monthly usage",
+        "<p>With the account and card fixed, open a cart from a different eligible non-restaurant merchant and check whether the grocery option appears there. Chase limits the offer to qualifying non-restaurant orders and allows merchant exclusions. If neither cart shows it, look at completed orders for this calendar month and count only redemptions of the grocery promo. Chase makes two available per calendar month for this card, one per qualifying order, and unused offers do not carry over. If neither redemption appears and the eligible cart still shows no option, contact DoorDash support with the merchant, screenshot of the promo selector and the card鈥檚 last four digits. Include the order numbers if a previous redemption looks wrong. <a href=\"https://www.chase.com/digital/resources/terms-of-use/csr-doordash.html\">Chase: eligible orders and monthly redemption rules</a> 路 <a href=\"https://help.doordash.com/en-us/consumers/article/chase-partnership\">DoorDash: Chase support steps</a>.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does the general Chase promo showing mean my grocery promos are gone?",
+        "Check the selector on the updated app before using it. DoorDash says older versions may show only the highest-value eligible promo.",
+        [
+          [
+            "DoorDash Chase help",
+            "https://help.doordash.com/en-us/consumers/article/chase-partnership"
+          ]
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Chase Sapphire Reserve DoorDash terms",
+        "https://www.chase.com/digital/resources/terms-of-use/csr-doordash.html"
+      ],
+      [
+        "DoorDash DashPass for Chase cardmembers",
+        "https://help.doordash.com/en-us/consumers/article/chase-partnership"
+      ]
+    ]
   }
 ]
