@@ -318,6 +318,8 @@ def main():
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
     publish_agent_resources(OUT, base, brand, guides)
+    for archive in (ROOT / "preserved-guides").glob("*.md"):
+        shutil.copyfile(archive, OUT / "ai" / "markdown" / archive.name)
     print(f"Built {len(urls)} indexable URLs ({len(guides)} DoorDash guides); generated {len(all_active)} offers")
 
 
