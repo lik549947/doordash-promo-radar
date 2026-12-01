@@ -1,0 +1,5 @@
+{
+  "/doordash-late-delivery-report/": "/doordash-late-delivery/",
+  "/doordash-canceled-order-refund/": "/doordash-cancel-order-refund/",
+  "/doordash-missed-delivery-refund/": "/doordash-missing-item-refund/"
+}

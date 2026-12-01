@@ -38,7 +38,21 @@ fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/
             sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("Fixture Provider official offers", provider_page)
             self.assertIn("Fixture Provider", home_page)
-            self.assertEqual(sitemap.count("<loc>"), 5)
+            self.assertEqual(sitemap.count("<loc>"), 8)
+            for path in (
+                "doordash-late-delivery",
+                "doordash-cancel-order-refund",
+                "doordash-missing-item-refund",
+            ):
+                self.assertIn(f"<loc>https://fixture.example/{path}/</loc>", sitemap)
+                self.assertTrue((output / path / "index.html").is_file())
+            for path in (
+                "doordash-late-delivery-report",
+                "doordash-canceled-order-refund",
+                "doordash-missed-delivery-refund",
+            ):
+                self.assertNotIn(f"<loc>https://fixture.example/{path}/</loc>", sitemap)
+                self.assertFalse((output / path / "index.html").exists())
             self.assertNotIn("<loc>https://fixture.example/fixture/</loc>", sitemap)
             for slug in ("about", "privacy-policy", "contact"):
                 self.assertIn(f"<loc>https://fixture.example/{slug}/</loc>", sitemap)

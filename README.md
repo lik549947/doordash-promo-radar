@@ -26,3 +26,13 @@ Build output directory: `site`
 ## Project configuration
 
 Site rules use the I-Lang protocol, described at [ilang.ai](https://ilang.ai), in `.ilang/site.ilang`.
+
+## Production releases
+
+Read `canonical-map.json` before every deployment. Keep each mapped source
+out of the page generator and sitemap. Use the configured Worker entry to
+return a permanent 301 directly to its destination, dropping any query string.
+The recovered article HTML is retained in `preserved-guides/`. Verify the
+three redirects, target responses, sitemap and live asset inventory before
+and after routing traffic. Use the live Worker and asset inventory as the
+release baseline when a checkout is behind production.

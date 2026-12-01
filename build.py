@@ -201,6 +201,8 @@ def main():
         (OUT / provider["slug"] / "index.html").write_text(page(f'{provider["name"]} Official Offers | Promo Radar', f'Official {provider["name"]} offer source and currently verified offers.', f'{base}/{provider["slug"]}/', body, jsonld, noindex=not offers), encoding="utf-8")
 
     guides = json.loads(GUIDES.read_text(encoding="utf-8")) if GUIDES.exists() else []
+    canonical_map = json.loads((ROOT / "canonical-map.json").read_text(encoding="utf-8"))
+    guides = [guide for guide in guides if f'/{guide["slug"]}/' not in canonical_map]
     guide_count = len(guides)
     guide_cards = "".join(f'<article class="card"><h2><a href="/{g["slug"]}/">{esc(g["title"])}</a></h2><p>{esc(g["description"])}</p></article>' for g in guides)
     guide_links = "".join(
@@ -281,6 +283,16 @@ def main():
 
     urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
     lastmod = date.today().isoformat()
+    for canonical_path in dict.fromkeys(canonical_map.values()):
+        archive = ROOT / "preserved-guides" / canonical_path.strip("/") / "index.html"
+        if archive.is_file():
+            target = OUT / canonical_path.strip("/") / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(archive, target)
+            canonical_url = base + canonical_path
+            if canonical_url not in urls:
+                urls.append(canonical_url)
+    urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
