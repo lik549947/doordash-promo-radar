@@ -1025,6 +1025,41 @@
         "DoorDash DoubleDash FAQ",
         "https://help.doordash.com/en-us/consumers/article/doubledash"
       ]
+    ],
+    "illustrations": [
+      "First order: Confirm the original order; Second cart: Find its own discount line; Before payment: Check discount and fee separately"
+    ]
+  },
+  {
+    "slug": "doordash-promo-code-store-location",
+    "title": "Why a DoorDash Promo Disappears When You Switch Store Locations",
+    "description": "Compare two locations of the same restaurant without ordering to see whether the DoorDash promo follows the store, the cart, or another condition.",
+    "answer": "A DoorDash promo can disappear when you switch branches because the new location or cart may not meet that offer’s terms. Keep your address, order type and items the same. Then compare the offer details and discount line in each branch’s checkout before placing either order.",
+    "sections": [
+      [
+        "Compare two branches without placing an order",
+        "<ol><li>Open the offer at the branch where it appears. Note the store address, offer name, eligible items and any minimum listed in the terms. Save the checkout summary before payment.</li><li>Open the other branch with the same delivery address or pickup mode and rebuild the same basket, including sizes and add-ons. Record the item subtotal and discount line separately. If an item is unavailable, note that the basket changed too.</li><li>Return to the first branch and check again. If the first branch still shows the discount and the second does not, compare the branch addresses and offer terms. If both now show no discount, check the offer window and your account eligibility before attributing the change to the branch.</li></ol>"
+      ],
+      [
+        "Read the difference before you pay",
+        "<p>If the two item subtotals differ, compare each one against the offer’s stated minimum. A cheaper branch can miss that minimum even when the products match. If both carts meet the applicable terms but only one shows the discount, use the order summary to decide which cart to submit. That comparison narrows the cause, while the offer details or DoorDash support can confirm location eligibility.</p><p>DoorDash says eligibility depends on the specific offer and account. Its terms also say that a one-time-use offer applies to charges on an order from a single merchant location. That does not establish that every branch is eligible, or that every promo is limited to one named branch.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does seeing the same restaurant name mean the same DoorDash promo applies?",
+        "Check the store address and the offer details for that location. Compare the two final checkout previews before paying, even when the restaurant name is identical.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash terms for promotional offers and credits",
+        "https://help.doordash.com/en-us/consumers/article/terms-and-conditions-for-promotional-offers-and-credits-at-doordash"
+      ]
+    ],
+    "illustrations": [
+      "Branch A: Record address and discount; Branch B: Rebuild the same basket; Branch A again: Recheck the original discount"
     ]
   }
 ]

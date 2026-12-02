@@ -216,7 +216,7 @@ def main():
 .featured-guides{list-style:none;padding:0;margin:5px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px}
 .featured-guides a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;background:#eaf3ff;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
 .brand-source h3,.brand-source p{margin:0 0 8px}
-@media(max-width:640px){.home-intro{padding:14px}.featured-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){main>h1{font-size:clamp(1.65rem,6vw,2rem);line-height:1.18;text-wrap:balance}.home-intro{padding:14px}.featured-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
 """)
 
     brand_config = read_brand_guides(ROOT / "data" / "brand_offer_guides.json")
