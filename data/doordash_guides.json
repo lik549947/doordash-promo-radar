@@ -997,5 +997,34 @@
         "https://help.doordash.com/en-us/consumers/article/how-do-i-receive-a-receipt-for-my-order"
       ]
     ]
+  },
+  {
+    "slug": "doordash-doubledash-discount-second-order",
+    "title": "Where to Check a DoubleDash Discount on Your Second Order",
+    "description": "Find the correct checkout for a DoubleDash add-on and verify whether a discount applies before submitting it.",
+    "answer": "Check the second cart after your first order is submitted. DoorDash says an eligible promotion can apply to a post-checkout DoubleDash cart, while promotions do not currently apply to pre-checkout add-ons. Check the second cart’s discount line before submitting it.",
+    "sections": [
+      [
+        "Identify which cart you are in",
+        "<p>If the first order has no confirmation yet, you are still in pre-checkout. If you already have a confirmation and opened the DoubleDash add-on from the active order, you are in post-checkout. DoorDash checks eligibility at checkout, and the offer and merchant can change what qualifies. An invitation to add a store is only the starting point.</p>"
+      ],
+      [
+        "Check the second cart before you confirm",
+        "<ol><li>Open the active first order and confirm the add-on is associated with it. Keep that order confirmation open separately so you can tell which total belongs to which cart.</li><li>Open the second cart and look for a discount on that checkout summary. Check the merchant and offer terms against the second cart, even if an offer appeared on the first one.</li><li>Read the second cart from the subtotal to the amount due. Check the discount and delivery fee separately. If the discount is absent, use the displayed total to decide whether to submit the add-on.</li></ol><p>If the first order says a discount applied but the second cart shows none, those two screens describe different charges. Record the second cart discount as absent instead of subtracting the first-order discount from its total.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does the second store’s delivery fee tell me whether a discount applied?",
+        "Check the separate discount line. DoorDash lists the second-store delivery fee separately and says other fees may still apply.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash DoubleDash FAQ",
+        "https://help.doordash.com/en-us/consumers/article/doubledash"
+      ]
+    ]
   }
 ]
