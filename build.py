@@ -272,7 +272,13 @@ def main():
         f'<p><a href="/{esc(g["slug"])}/">{esc(g["home_anchor"])}</a> — {esc(g["title"])}</p>'
         for g in guides if g.get("home_anchor")
     )
-    hub_body = f'<h1>DoorDash promo code guides</h1><section class="intro"><p>Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.</p><p class="guide-count">All DoorDash guides</p>{guide_links}</section><section class="grid">{guide_cards}</section>'
+    order_help = (
+        '<section><h2>Orders and refunds</h2><ul>'
+        '<li><a href="/doordash-cancel-order-refund/">Refunds after canceling a DoorDash order</a></li>'
+        '<li><a href="/doordash-late-delivery/">How to report a late DoorDash delivery</a></li>'
+        '</ul></section>'
+    )
+    hub_body = f'<h1>DoorDash promo code guides</h1><section class="intro"><p>Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.</p><p class="guide-count">All DoorDash guides</p>{guide_links}</section>{order_help}<section class="grid">{guide_cards}</section>'
     (OUT / "doordash-promo-guides").mkdir(parents=True, exist_ok=True)
     (OUT / "doordash-promo-guides" / "index.html").write_text(page(f'DoorDash Promo Code Guides | {brand}', 'Practical guides to DoorDash promo codes, first orders, delivery fees, grocery, pickup, and DashPass.', f'{base}/doordash-promo-guides/', hub_body), encoding="utf-8")
     for guide in guides:
