@@ -1061,5 +1061,37 @@
     "illustrations": [
       "Branch A: Record address and discount; Branch B: Rebuild the same basket; Branch A again: Recheck the original discount"
     ]
+  },
+  {
+    "slug": "doordash-dashpass-pickup-free-item-full-price",
+    "title": "Why Your DashPass Pickup Free Item Still Shows Full Price",
+    "description": "Check the Boston DashPass pickup offer and compare the standard item with paid customizations before placing your order.",
+    "answer": "For the Boston DashPass pickup free-item promotion, check the discount line at checkout. DoorDash says it discounts the eligible item in its standard size and preparation automatically. Paid extras can remain. If the discount line is missing, try the standard item alone and check the offer in your account before paying.",
+    "sections": [
+      [
+        "Run a checkout check with the standard item",
+        "<ol><li>Open the offer from your DoorDash account. Note the exact item, branch and dates, and keep that offer detail available while you check the cart.</li><li>Set the order to pickup. Build a test cart with one eligible item in the standard configuration. Open checkout without placing the order. Record the item line, the promotion line and the amount due separately.</li><li>Now add your preferred customization and reopen checkout. If the original promotion line still appears and only a customization adds a charge, the standard item can still be covered. If the promotion disappears, restore the standard item and check again. Use the final checkout total to decide whether to order.</li></ol>"
+      ],
+      [
+        "When the standard item gets no discount",
+        "<p>Confirm that the offer appears in your active DashPass account and that you chose the participating branch during the dates shown for that offer. DoorDash limits Boston pickup offers to selected members and available stock at participating locations. Another promotion can also conflict unless DoorDash permits combining them.</p><p>If you still see no discount, keep the offer details, store address and checkout summary together. Those screens show what you checked if you contact support before ordering.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need to add another item to unlock this pickup offer?",
+        "DoorDash lists no minimum subtotal for this specific Boston promotion. A cart with the qualifying standard item lets you test the discount on its own before adding anything else.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash DashPass Pickup Free Item Promotion terms",
+        "https://help.doordash.com/en-us/consumers/article/pickup-free-item-promotion-terms"
+      ]
+    ],
+    "illustrations": [
+      "Checkout comparison: record the standard item and promotion, then add a customization and compare both lines again."
+    ]
   }
 ]
