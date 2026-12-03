@@ -345,6 +345,23 @@ def main():
         info_urls.append(canonical)
 
     urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
+    refund_source = GUIDES.with_name("dashpass-pickup-refund.json")
+    if refund_source.is_file():
+        article = json.loads(refund_source.read_text(encoding="utf-8"))
+        slug = article["slug"]
+        title = article["title"]
+        canonical = f"{base}/{slug}/"
+        first, *remaining = article["paragraphs"]
+        paragraphs = "".join(f"<p>{esc(text)}</p>" for text in remaining)
+        body = (f'<h1>{esc(title)}</h1><article>'
+                f'<p class="answer">{esc(first)}</p>{paragraphs}</article>')
+        folder = OUT / slug
+        folder.mkdir()
+        (folder / "index.html").write_text(
+            page(title, article["description"], canonical, body), encoding="utf-8"
+        )
+        urls.append(canonical)
+
     lastmod = date.today().isoformat()
     for canonical_path in dict.fromkeys(canonical_map.values()):
         archive = ROOT / "preserved-guides" / canonical_path.strip("/") / "index.html"

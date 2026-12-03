@@ -1,0 +1,11 @@
+{
+  "slug": "dashpass-pickup-refund-not-received",
+  "title": "dashpass pickup refund not received",
+  "description": "Check a missing DashPass pickup refund against your DoorDash receipt, credit balance, and original payment method.",
+  "paragraphs": [
+    "If your DashPass pickup refund hasn’t arrived, open the order receipt and refund email first. Look for an issue date and amount, then check the original payment method and your DoorDash credit balance separately.",
+    "A credit in the app leaves two possibilities open: it could be the resolution for the order, or it could sit alongside a separate card refund. The balance alone cannot tell you which. Ask support to identify the amount sent to each destination and the issue date for each entry.",
+    "If you used a redeemed gift card, start with the amount of DoorDash credit actually spent on that order. Compare it with the credit restored for that order, rather than with the gift card’s original value. For missing items on a discounted order, check what you paid after the promotion before comparing the offered refund with the items’ menu prices. Ask separately whether any promotional value was restored.",
+    "If DoorDash confirmed a card refund, check whether the original charge is pending or posted. A pending charge can disappear without a separate refund entry. Once a charge has posted, DoorDash gives a window of 3–10 business days from the refund issue date, depending on the bank."
+  ]
+}
