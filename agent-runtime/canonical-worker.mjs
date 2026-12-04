@@ -17,6 +17,10 @@ export default {
     if (destination) {
       return Response.redirect(new URL(destination, "https://officialofferlinks.com"), 301);
     }
+    if (url.pathname === "/doordash-promo-code-existing-users/code-comparison.html") {
+      const assetUrl = new URL("code-comparison/", url);
+      request = new Request(assetUrl, request);
+    }
     const response = await worker.fetch(request, env, context);
     if (url.hostname !== "officialofferlinks.com" || request.method !== "GET" ||
         response.status !== 200 || !response.headers.get("Content-Type")?.includes("text/html")) {
