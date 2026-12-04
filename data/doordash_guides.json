@@ -215,49 +215,42 @@
     "slug": "doordash-first-order-promo",
     "title": "DoorDash First Order Promo: Eligibility and Checkout",
     "description": "How to check DoorDash first order offers, new customer eligibility, minimums, and extra fees.",
-    "answer": "A first order promotion is available only when DoorDash displays an eligible offer for your account and location. Check its minimum subtotal, discount cap, delivery conditions, and deadline; then confirm the discount in checkout. A first order deal may reduce the item subtotal or delivery fee while leaving other charges.",
+    "answer": "DoorDash does not publish a universal U.S. first-order promo code on its official offers page. Sign in, set your delivery address and open the welcome offer shown for your account. Enter a code only if the offer gives you one. Check the discount or delivery fee in the final order review before paying.",
     "sections": [
       [
-        "Verify the offer before building your cart",
-        "<p>Visit <a href='https://www.doordash.com/promos/'>DoorDash Promos</a> and enter the delivery address you plan to use. DoorDash describes its offers as location dependent. If an offer is limited to new customers, check that your account qualifies under the official terms rather than assuming a newly created account counts as new.</p><p>The terms can consider whether identifying details or a payment card have been used on a prior order or linked to an existing or inactive account. Offers can also require a minimum subtotal, an eligible merchant, or delivery rather than pickup.</p>"
+        "DoorDash first-order promo code: check one change at a time",
+        "<p>Start with the address on the order you actually want, then save the welcome offer before opening a restaurant. If the offer disappears when you switch stores, restore the first store and leave the address alone. If it disappears after an address change, restore the first address and leave the store alone if it is still available. A discount that comes back after you undo one change gives support a specific condition to check.</p><p>If the discount survives in the cart but vanishes in the final review, save both totals and the offer details before you contact support. Open DoorDash Help while signed in and show the two screens. Ask which condition changed before placing the order. When you compare two offers, write down the store location as well as the store name so a branch change does not look like a price change. If restoring the first address changes which stores are listed, record the two store locations before comparing checkout totals.</p>"
       ],
       [
-        "Compare the checkout total",
-        "<p>For a first order deal, separate the promised discount from the remaining charges. A $0 delivery fee does not necessarily mean a free order: service fees, small order fees, tax, and tip may still apply. A percent off offer may have a maximum discount and generally applies only to the subtotal if its terms say so.</p><ol><li>Check the eligible order type and store.</li><li>Meet the qualifying subtotal using eligible items.</li><li>Apply or select the offer in checkout.</li><li>Confirm the discount line and total before you place the order.</li></ol>"
+        "DoorDash first-order discount and free delivery: compare the same basket",
+        "<p>The U.S. welcome page advertises a $0 first-order delivery fee. For $15, $20 and $25 baskets, a delivery-fee waiver alone leaves the item subtotal at $15, $20 and $25. The savings equal the delivery fee shown for that same basket without the offer.</p><p>A separate DoorDash offer for selected DashPass accounts illustrates a subtotal discount: 50% up to $12 on the first qualifying order of that promotion. The same baskets would be $7.50, $10 and $13 before fees, tax and tip. The subtotal savings are $7.50, $10 and $12 respectively. This example requires the offer in your account. Calculate the card charge by adding the displayed delivery and service fees, any other fees, tax and tip to the discounted subtotal. Compare that number with the same cart without an offer; the checkout lines determine the actual savings.</p>"
       ],
       [
-        "If no first order deal appears",
-        "<p>DoorDash may not have a first order offer for every location or account at the moment. Check the official page again later, or review any account specific offer in checkout. Avoid relying on expired promotions or codes that do not identify current official terms.</p><p>When the offer should apply but does not, save a screenshot of the offer and checkout conditions and ask DoorDash support to review it.</p>"
+        "DoorDash welcome offer verification log",
+        "<div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Offer verification log\"><table class=\"offer-table\"><thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Official terms checked</th><th scope=\"col\">What the terms say</th><th scope=\"col\">New account checkout</th><th scope=\"col\">Existing account checkout</th></tr></thead><tbody><tr><th scope=\"row\">2026-12-04</th><td>U.S. DoorDash Promos</td><td>Advertises $0 first-order delivery fee for new customers. Universal code and minimum subtotal not stated on that page.</td><td>Not tested</td><td>Not tested</td></tr><tr><th scope=\"row\">2026-12-04</th><td>Selected DashPass multi-order offer</td><td>First qualifying subtotal discounted 50% up to $12. Offer must appear in the account. Public code not stated.</td><td>Not tested</td><td>Not tested</td></tr></tbody></table></div>"
       ]
     ],
-    "faqs": [
-      [
-        "Does first order mean first order at a restaurant?",
-        "The promotion terms determine the qualifying customer and order. A new customer offer can be account based, so read the exact offer rather than assuming a new merchant qualifies."
-      ],
-      [
-        "Does a free delivery promotion remove all fees?",
-        "No. DoorDash’s terms say other fees, taxes, and gratuity may still apply."
-      ],
-      [
-        "Can I use a new customer offer on pickup?",
-        "Only if the offer allows pickup. Some offers exclude pickup, so check the offer details before ordering."
-      ]
-    ],
+    "faqs": [],
     "sources": [
       [
-        "DoorDash Promos",
-        "https://www.doordash.com/promos/"
+        "U.S. DoorDash Promos",
+        "https://www.doordash.com/en-US/promos/"
       ],
       [
-        "Promotional Offers and Credits Terms",
+        "DoorDash promotional offer terms",
         "https://help.doordash.com/en-us/consumers/article/terms-and-conditions-for-promotional-offers-and-credits-at-doordash"
+      ],
+      [
+        "Selected DashPass offer terms",
+        "https://help.doordash.com/en-us/consumers/article/enjoy-50-off-first-order-30-off-second-order"
       ]
     ],
     "illustrations": [
       "First delivery at a doorstep with a welcome coupon",
       "A new customer checking first-order eligibility"
-    ]
+    ],
+    "page_title": "DoorDash New User Promo Code: U.S. First-Order Offers",
+    "comparison_file": "code-comparison.html"
   },
   {
     "slug": "doordash-free-delivery-promo",
