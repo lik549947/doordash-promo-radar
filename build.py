@@ -360,7 +360,10 @@ def main():
         first, *remaining = article["paragraphs"]
         paragraphs = "".join(f"<p>{esc(text)}</p>" for text in remaining)
         body = (f'<h1>{esc(title)}</h1><article>'
-                f'<p class="answer">{esc(first)}</p>{paragraphs}</article>')
+                f'<p class="answer">{esc(first)}</p>{paragraphs}'
+                '<figure class="guide-art"><img src="/guide-art/dashpass-pickup-refund-not-received-1.webp" '
+                'alt="Check the receipt for the refund amount and date, then check your card and DoorDash credit balance separately." '
+                'width="960" height="640" loading="lazy"></figure></article>')
         folder = OUT / slug
         folder.mkdir()
         (folder / "index.html").write_text(
