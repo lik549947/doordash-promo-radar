@@ -1093,5 +1093,37 @@
     "illustrations": [
       "Checkout comparison: record the standard item and promotion, then add a customization and compare both lines again."
     ]
+  },
+  {
+    "slug": "doordash-dashpass-pickup-credit-not-showing",
+    "title": "DashPass Pickup Credit Not Showing? Check Where It Went",
+    "description": "Trace your DoorDash pickup credit from the cart to your account balance and the next checkout.",
+    "answer": "Check whether your pickup cart showed a credit to earn and whether the order is marked complete. Then open Account → Payment. If you already placed another order, check its checkout record too: DoorDash says the credit is added after completion and automatically applies to the next order.",
+    "sections": [
+      [
+        "Match the credit across three screens",
+        "<ol><li>Before submitting an eligible pickup order, save the expected credit shown in the cart. If it is missing, check for the DashPass Pickup Benefit in the promo selector and see whether another discount is already applied.</li><li>Once the order says complete, check Account → Payment. Record the expected amount from the first screen next to the balance you now see. If you already had credit, compare the change in the balance rather than treating the entire balance as the new reward.</li><li>If you ordered again before checking the balance, look for credit applied to that next order. A smaller balance after another purchase leaves open the possibility that the reward arrived and was spent.</li></ol>"
+      ],
+      [
+        "When to ask support to trace the credit",
+        "<p>DoorDash says credit is deposited when the order is marked complete, and that can take up to an hour in some cases. If the cart showed an expected credit but you cannot account for it in the balance or on the next order, ask support to check credit issuance for the pickup order number. Include the expected amount, the order status and whether you placed another order afterward.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Can I use an existing credit and still enter a promo code?",
+        "DoorDash distinguishes spending existing credit from earning new pickup credit. Its terms allow available credit as a payment method alongside a promo code, while another promotion on the pickup order can prevent you from earning new credit.",
+        []
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash DashPass Pickup Benefit terms",
+        "https://help.doordash.com/en-us/consumers/article/dashpass-pickup-benefit-terms"
+      ]
+    ],
+    "illustrations": [
+      "Check expected pickup credit in the cart, available credit under Account and Payment, and credit applied to the next order."
+    ]
   }
 ]
