@@ -182,35 +182,18 @@
     "slug": "doordash-promo-code-existing-users",
     "title": "DoorDash Promo Code for Existing Users",
     "description": "How returning DoorDash customers can find account eligible promotions and avoid new customer code traps.",
-    "answer": "Returning customers should check the Offers and Promos shown after signing into their own DoorDash account. A code labeled for new customers is not a reliable fit for an existing account; DoorDash’s terms define new customer eligibility and can disqualify accounts linked to prior orders.",
+    "answer": "Yes, existing customers can use a DoorDash promo code when their account and order qualify. Open the offer on your signed-in account, apply it at checkout and look for the discount before you place the order. The two codes below are documented for selected DashPass recipients, and their current redemption status is unverified.",
     "sections": [
       [
-        "Check your own account first",
-        "<p>Open the official <a href='https://www.doordash.com/promos/'>Promos page</a> after signing in and use your delivery address. Look for offers already displayed for your account, merchant deals on the store page, and rewards or credits listed at checkout. These are more useful than generic code lists because the terms can depend on the account and location.</p><p>Read whether an offer is for all customers, selected customers, new customers, or DashPass members. Do not assume an old email offer remains active: its expiration date and eligibility terms control.</p>"
+        "Check a DoorDash promo code for existing users",
+        "<p>A code that works in someone else's cart tells you nothing about the offer attached to yours. Keep your cart and address fixed when comparing a code from an email with an offer already visible at checkout. If the code disappears after you change stores, switch back before you decide the offer expired. Save the offer details and checkout error together so support can compare the account and order against the same promotion.</p>"
       ],
       [
-        "Why new customer discounts may reject",
-        "<p>DoorDash’s official terms say offers for new customers or subscribers can exclude a person when DoorDash has records connecting identifiers such as name, email, phone number, or payment card to a prior order or account. Creating another account does not guarantee eligibility and can conflict with the offer terms.</p><p>If you are an existing customer, use offers explicitly available in your account or described as open to your customer group. Do not change account details to try to bypass new customer restrictions.</p>"
-      ],
-      [
-        "Make the order qualify",
-        "<p>Before applying a returning customer offer, verify the participating merchant, eligible items, order type, minimum subtotal, start and end time, and whether the discount is capped. Minimums usually refer to the item subtotal before taxes and fees when the offer says so.</p><p>Apply the offer during checkout and check the final total. If the offer is missing, compare the order against each condition and contact DoorDash support from the signed in app if everything matches.</p>"
+        "Compare what you would pay",
+        "<p>For an eligible cart, DoorDash documents 30% off the subtotal, capped at $6 per order, for <code>YOURDP30</code> and <code>DPGIFT30</code>. A $15 subtotal becomes $10.50, a $20 subtotal becomes $14, and a $25 subtotal becomes $19. Those figures exclude fees, tax and tip. Of these examples, $15 costs the least, and $20 is the smallest subtotal that reaches the full discount cap. The public terms do not specify a minimum subtotal. <a href=\"https://help.doordash.com/en-us/consumers/article/save-30-off-2-orders-with-dashpass\">YOURDP30 terms</a> · <a href=\"https://help.doordash.com/en-us/consumers/article/save-30-off-3-orders-with-dashpass\">DPGIFT30 terms</a></p>"
       ]
     ],
-    "faqs": [
-      [
-        "Are there always codes for existing customers?",
-        "No. DoorDash availability changes by account and market. We only report an offer when an official source verifies it."
-      ],
-      [
-        "Can a first order code work on a second account?",
-        "The official terms reserve new customer offers for eligible new customers and may disqualify identifiers tied to a prior order or account."
-      ],
-      [
-        "Where do returning customer offers appear?",
-        "Check the official Promos page, merchant pages, and the promotion or wallet area in checkout while signed in."
-      ]
-    ],
+    "faqs": [],
     "sources": [
       [
         "DoorDash Promos",
@@ -224,7 +207,9 @@
     "illustrations": [
       "Signed-in profile with a personalized coupon",
       "Two offer cards with different eligibility indicators"
-    ]
+    ],
+    "page_title": "DoorDash Promo Codes for Existing Users",
+    "comparison_file": "code-comparison.html"
   },
   {
     "slug": "doordash-first-order-promo",

@@ -64,6 +64,11 @@ def page(title, description, canonical, body, jsonld=None, noindex=False):
 
 
 def render_guide(guide, base):
+    title = guide.get("page_title", guide["title"])
+    comparison = ""
+    if guide.get("comparison_file"):
+        comparison = (f'<p><a href="./{esc(guide["comparison_file"])}">'
+                      'Open the printable code comparison</a></p>')
     sources = "".join(f'<li><a href="{esc(url)}" rel="nofollow">{esc(label)}</a></li>' for label, url in guide["sources"])
     figures = []
     for index, description in enumerate(guide.get("illustrations", []), start=1):
@@ -120,14 +125,17 @@ def render_guide(guide, base):
             'allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
             f'<figcaption>{video_title}</figcaption></figure>'
         )
+    faq_section = (
+        f'<section><h2>Frequently asked questions</h2>{faqs}</section>' if faqs else ""
+    )
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
-        f'<h1>{esc(guide["title"])}</h1><section class="answer"><strong>Quick answer</strong><p>{guide["answer"]}</p></section>'
-        f'{video}'
+        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong><p>{guide["answer"]}</p></section>'
+        f'{comparison}{video}'
         f'<p class="muted">Last checked against the linked DoorDash pages: {date.today().isoformat()}.</p>'
-        f'{offer_table}{sections}<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section><section><h2>Frequently asked questions</h2>{faqs}</section>'
+        f'{offer_table}{sections}<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>{faq_section}'
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
-    return page(guide["title"] + " | Promo Radar", guide["description"], canonical, body, schema)
+    return page(title + " | Promo Radar", guide["description"], canonical, body, schema)
 
 
 def add_body_links(base, urls):
@@ -285,6 +293,8 @@ def main():
         folder = OUT / guide["slug"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
+        if filename := guide.get("comparison_file"):
+            shutil.copyfile(ROOT / "guide_downloads" / guide["slug"] / filename, folder / filename)
     home_body = homepage(brand, guides, providers, brand_sources, checked)
     listed = [p for p in providers if p["slug"] in brand_sources]
     (OUT / "index.html").write_text(page(
