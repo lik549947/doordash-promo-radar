@@ -180,10 +180,14 @@
   },
   {
     "slug": "doordash-promo-code-existing-users",
-    "title": "DoorDash Promo Code for Existing Users",
+    "title": "DoorDash Promo Codes for Existing Users: Check Your Account Offers",
     "description": "How returning DoorDash customers can find account eligible promotions and avoid new customer code traps.",
-    "answer": "Yes, existing customers can use a DoorDash promo code when their account and order qualify. Open the offer on your signed-in account, apply it at checkout and look for the discount before you place the order. The two codes below are documented for selected DashPass recipients, and their current redemption status is unverified.",
+    "answer": "Existing users can redeem an offer that DoorDash made available to their account and that matches their order. A first-order promotion is a separate offer with its own eligibility. Yes, existing customers can use a DoorDash promo code when their account and order qualify. Open the offer on your signed-in account, apply it at checkout and look for the discount before you place the order. The two codes below are documented for selected DashPass recipients, and their current redemption status is unverified.",
     "sections": [
+      [
+        "Which listing applies to your account?",
+        "<p>Open the offer details before copying a code. If a listing includes both welcome and returning-customer offers, carry the date and conditions from the exact offer you selected. A published code name can outlast the redemption window shown in the original offer. If DoorDash does not display eligibility for your account, leave the code unverified.</p>"
+      ],
       [
         "Check a DoorDash promo code for existing users",
         "<p>A code that works in someone else's cart tells you nothing about the offer attached to yours. Keep your cart and address fixed when comparing a code from an email with an offer already visible at checkout. If the code disappears after you change stores, switch back before you decide the offer expired. Save the offer details and checkout error together so support can compare the account and order against the same promotion.</p>"
@@ -306,10 +310,14 @@
   },
   {
     "slug": "doordash-promo-code-not-working",
-    "title": "DoorDash Promo Code Not Working? A Checkout Checklist",
+    "title": "DoorDash Promo Code Not Working? Fix an Unusual Activity Error",
     "description": "Diagnose DoorDash promo code errors by checking account, date, merchant, order subtotal, and exclusions.",
-    "answer": "When a DoorDash code fails, check its expiration, eligible account, merchant, order type, minimum subtotal, required items, and one use or stacking limits. Correct the cart, reapply it at checkout, and confirm the discount before submitting the order.",
+    "answer": "If checkout says unusual activity and will not apply the promotion, review the offer conditions on that order. If they match and the warning stays, keep the order unsubmitted and contact DoorDash Support. When a DoorDash code fails, check its expiration, eligible account, merchant, order type, minimum subtotal, required items, and one use or stacking limits. Correct the cart, reapply it at checkout, and confirm the discount before submitting the order.",
     "sections": [
+      [
+        "What this warning establishes",
+        "<p>The checkout warning identifies the rejected promotion. The public help article does not identify what triggered your account's warning. Save the exact message beside the original offer before contacting Support. Keep the cart unsubmitted if the price depends on the discount: DoorDash’s published promotion terms say offers cannot be applied after the order is placed.</p>"
+      ],
       [
         "Check the conditions in this order",
         "<ol><li><strong>Account:</strong> Is the offer for new customers, selected users, or DashPass members?</li><li><strong>Date:</strong> Is the promotion still within its stated window and time zone?</li><li><strong>Merchant and order type:</strong> Does it cover this store and delivery or pickup?</li><li><strong>Minimum:</strong> Does the eligible item subtotal meet the threshold before fees and tax?</li><li><strong>Items:</strong> Did you add the required product and remove excluded items?</li><li><strong>Use limits:</strong> Has the code already been redeemed, or is another promo applied?</li></ol><p>DoorDash’s help guidance says checkout can indicate which promotion condition has not been met. Tap the message and compare it with the offer’s terms.</p>"
