@@ -69,6 +69,9 @@ def render_guide(guide, base):
     if guide.get("comparison_file"):
         comparison = (f'<p><a href="./{esc(guide["comparison_file"])}">'
                       'Open the printable code comparison</a></p>')
+    if guide.get("comparison_file", "").endswith(".csv"):
+        comparison = (f'<p><a href="./{esc(guide["comparison_file"])}" download>'
+                      'Download the DoorDash deals comparison (CSV)</a></p>')
     sources = "".join(f'<li><a href="{esc(url)}" rel="nofollow">{esc(label)}</a></li>' for label, url in guide["sources"])
     figures = []
     for index, description in enumerate(guide.get("illustrations", []), start=1):

@@ -1103,5 +1103,61 @@
     "illustrations": [
       "Check expected pickup credit in the cart, available credit under Account and Payment, and credit applied to the next order."
     ]
+  },
+  {
+    "slug": "doordash-deals",
+    "title": "DoorDash Deals: Compare Codes, Store Offers, and Card Benefits",
+    "description": "Compare U.S. DoorDash deals by checkout trigger, exclusions, stacking rules and deadlines. Download the source-linked offer comparison.",
+    "answer": "Start with DashPass offers you can claim in the app and store discounts that apply automatically to eligible orders. Use the comparison below to see which deal fits your checkout and when it can fail.",
+    "comparison_file": "doordash-deals-comparison.csv",
+    "sections": [
+      [
+        "Offer comparison",
+        "<div class=\"table-scroll\"><table class=\"offer-table\"><thead><tr><th scope=\"col\">Deal</th><th scope=\"col\">Activation</th><th scope=\"col\">Key restriction</th></tr></thead><tbody><tr><td>LITMAS</td><td>Enter code</td><td>Eligible tree delivery</td></tr><tr><td>Holiday Haul</td><td>Claim in app</td><td>Daily availability</td></tr><tr><td>Boston Subway</td><td>Automatic at checkout</td><td>Participating pickup location</td></tr><tr><td>Sapphire Preferred</td><td>Select card-linked offer</td><td>Monthly</td></tr><tr><td>Freedom</td><td>Select card-linked offer</td><td>Quarterly</td></tr><tr><td>Sapphire Reserve</td><td>Select card-linked offer</td><td>Separate orders</td></tr></tbody></table></div>"
+      ],
+      [
+        "Manual promo code",
+        "<h3>LITMAS — Christmas tree delivery</h3><p>Enter LITMAS on a delivery order containing a Christmas tree from a participating location. The order needs a $60 eligible subtotal before taxes and fees. The code takes 20% off that subtotal up to $20. DoorDash excludes pickup and orders containing alcohol and limits redemption to once per person. The advertised end date is December 7, 2026, subject to stock. The public campaign entry leaves the exact cutoff, time zone, DashPass requirement, and stacking rule unspecified.</p><p>The tree code has a cap as well as a floor. At the published minimum, the subtotal discount works out to $12 ($60 × 20%). At a $100 qualifying subtotal, the same rate reaches the $20 cap ($100 × 20%). Adding eligible items beyond that point does not increase this code’s dollar discount. These are calculations from the terms, before taxes and fees.</p><p>Checked December 5, 2026. <a href=\"https://about.doordash.com/en-us/news/doordash-holiday-deals-decor-hosting\">DoorDash terms</a>.</p>"
+      ],
+      [
+        "No-code offers — app claim and automatic checkout",
+        "<h3>DashPass Holiday Haul</h3><p>Open Holiday Haul in the DoorDash app and claim the day’s perk from your DashPass account. The campaign has daily unlocks from December 1 through December 6, 2026. Claim the perk on its unlock day. Limited perks can be fully claimed. Minimums, eligible stores, order types, and redemption deadlines depend on the perk shown in your account.</p><p>The campaign calendar and your perk’s deadline answer different questions. Use the calendar to decide whether you can still claim the surprise, then open the claimed perk to see whether your order can still redeem it. If the campaign is visible but that perk is fully claimed, changing your order subtotal will not create another claim.</p><p>Checked December 5, 2026. <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-holiday-haul-faqs\">DoorDash terms</a>.</p><h3>Subway cookie pickup — Boston</h3><p>Selected active DashPass members can receive a standard Chocolate Chip Cookie automatically at checkout on a DoorDash pickup order from a participating Boston-area Subway. There is no minimum subtotal. Delivery and walk-in purchases are excluded. Add-ons and upgrades are regular price. DoorDash bars other offers unless it expressly allows a combination. The published deadline is December 20, 2026, at 11:59 p.m. local time, subject to each store’s daily supply.</p><p>A missing cookie discount at one branch could reflect that branch’s stock even while the offer is still visible in your account. If you choose another location, verify participating status and the offer line for that branch. The posted local deadline sets the latest possible redemption time and the individual store can stop honoring it sooner when its supply is gone.</p><p>Checked December 5, 2026. <a href=\"https://help.doordash.com/en-us/consumers/article/pickup-free-item-promotion-terms\">DoorDash terms</a>.</p>"
+      ],
+      [
+        "Card-linked offers",
+        "<h3>Chase Sapphire Preferred</h3><p>Chase lists a $10 monthly promotion on one qualifying non-restaurant DoorDash order for eligible U.S. members with active DashPass linked to their Sapphire Preferred card. Select the offer at checkout and pay with the card used to enroll. Gift cards are excluded and merchant exclusions may apply. The benefit applies to the subtotal. The promotion clause gives no fixed order minimum.</p><p>Chase allows other order-level promotions with this benefit. The other offer can still have its own restrictions. An unused monthly promotion ends with the calendar month without rolling over, and the exact cutoff time and zone are unspecified in the promotion clause. Any portion left after a redemption on a smaller eligible subtotal is forfeited.</p><p>Checked December 5, 2026. <a href=\"https://www.chase.com/digital/resources/terms-of-use/sapphire-doordash.html\">Chase terms</a>.</p><h3>Chase Freedom</h3><p>The Freedom benefit offers $10 on one qualifying non-restaurant DoorDash order per calendar quarter for eligible U.S. cardholders with their linked DashPass active. Use the enrollment card and select the promotion at checkout. The clause gives no fixed order minimum. Gift cards are excluded, and alcohol restrictions vary by state. Chase permits combining this discount with other order-level promotions.</p><p>Track Freedom by quarter when you compare it with Sapphire Preferred. Redeeming Freedom this month does not mean a fresh benefit appears next month. An unused offer expires at the end of its calendar quarter. The section does not publish an exact reset time or zone for the DoorDash promotion.</p><p>Checked December 5, 2026. <a href=\"https://www.chase.com/digital/resources/terms-of-use/freedom-doordash.html?language=en_US\">Chase terms</a>.</p><h3>Chase Sapphire Reserve</h3><p>Chase lists two $10 monthly non-restaurant promotions for an eligible Reserve account with active linked DashPass in the U.S. Select the offer on a qualifying order and pay with the linked enrollment card. Gift cards are excluded and merchant or alcohol exclusions may apply. The promotion clause gives no fixed order minimum.</p><p>Chase requires the two $10 promotions to go on separate orders, even though the same terms permit stacking with other order-level promotions. A single non-restaurant checkout should therefore be evaluated against a single $10 Reserve promotion. Unused offers expire at calendar month-end. Chase does not specify a cutoff hour or time zone for these promotions.</p><p>Checked December 5, 2026. <a href=\"https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve?iCELL=6227\">Chase terms</a>.</p>"
+      ],
+      [
+        "Diagnose a missing discount",
+        "<p>This is a checkout checklist derived from the offer terms.</p><ol><li>Start by identifying the activation method. A typed code needs the manual code field, a Holiday Haul perk needs a claim, and a card benefit needs a wallet selection and the enrollment card. Find the offer in its proper place before changing the cart.</li><li>Next check what the deal attaches to. For a cookie, verify the standard item, pickup mode, and that location’s offer. For a tree, verify delivery, a participating merchant, the tree itself, and the eligible subtotal. For a Chase non-restaurant benefit, check the order category and the payment card.</li><li>Then check the reason it may have ended. Holiday Haul can run out of claims, individual pickup stores can run out of the promoted item, and a Chase benefit can expire with its calendar period. Preserve the checkout and offer screens if the stated conditions are met and the discount is still missing. Use DoorDash support to verify availability before ordering.</li></ol>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "DoorDash holiday campaign",
+        "https://about.doordash.com/en-us/news/doordash-holiday-deals-decor-hosting"
+      ],
+      [
+        "DoorDash Holiday Haul FAQ",
+        "https://help.doordash.com/en-us/consumers/article/dashpass-holiday-haul-faqs"
+      ],
+      [
+        "DoorDash Boston pickup terms",
+        "https://help.doordash.com/en-us/consumers/article/pickup-free-item-promotion-terms"
+      ],
+      [
+        "Chase Sapphire Preferred terms",
+        "https://www.chase.com/digital/resources/terms-of-use/sapphire-doordash.html"
+      ],
+      [
+        "Chase Freedom terms",
+        "https://www.chase.com/digital/resources/terms-of-use/freedom-doordash.html?language=en_US"
+      ],
+      [
+        "Chase Sapphire Reserve terms",
+        "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve?iCELL=6227"
+      ]
+    ]
   }
 ]
