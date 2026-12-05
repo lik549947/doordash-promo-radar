@@ -51,14 +51,14 @@ def safe_slug(value):
     return re.sub(r"[^a-z0-9-]+", "-", value.lower()).strip("-") or "offer"
 
 
-def page(title, description, canonical, body, jsonld=None, noindex=False):
+def page(title, description, canonical, body, jsonld=None, noindex=False, *, meta_description=None):
     schema = ""
     if jsonld:
         schema = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow">'
     return f'''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{esc(canonical)}">
+<title>{esc(title)}</title><meta name="description" content="{esc(meta_description if meta_description is not None else description)}"><link rel="canonical" href="{esc(canonical)}">
 {robots}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
 <meta name="twitter:card" content="summary"><meta name="google-site-verification" content="lFFA4NkEXxT8a9Qo1vXSj5MNmavE_8VyOF--YLMY-Ns"><link rel="stylesheet" href="/style.css">{schema}<script type="module" src="/ai/browser-tools.js"></script></head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p><p>This site will display third-party ads, and some links may be affiliate links that earn us a commission if you make a purchase.</p><nav aria-label="Site information"><a href="/about/">About</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/contact/">Contact</a></nav></footer></body></html>'''
 
@@ -160,7 +160,8 @@ def render_guide(guide, base):
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
     return page(guide.get("seo_title", title + " | Promo Radar"),
-                guide.get("seo_description", guide["description"]), canonical, body, schema)
+                guide.get("seo_description", guide["description"]), canonical, body, schema,
+                meta_description=guide.get("meta_description"))
 
 
 def add_body_links(base, urls):
