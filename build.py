@@ -159,7 +159,8 @@ def render_guide(guide, base):
         f'{offer_table}{sections}{source_section}{faq_section}'
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
-    return page(title + " | Promo Radar", guide["description"], canonical, body, schema)
+    return page(guide.get("seo_title", title + " | Promo Radar"),
+                guide.get("seo_description", guide["description"]), canonical, body, schema)
 
 
 def add_body_links(base, urls):
