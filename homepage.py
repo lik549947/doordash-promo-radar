@@ -28,7 +28,9 @@ def brand_guide(name, entry, checked):
 
 
 FEATURED = (
+    ("doordash-discount-code", "Current DoorDash discounts"),
     ("doordash-promo-code", "Find a promo code"),
+    ("doordash-deals", "Compare DoorDash deals"),
     ("doordash-promo-code-existing-users", "Existing-user offers"),
     ("doordash-first-order-promo", "First-order offers"),
     ("doordash-free-delivery-promo", "Free delivery &amp; fees"),
@@ -76,8 +78,9 @@ def homepage(brand, guides, providers, sources, checked):
         f'<section class="intro home-intro"><h1>{escape(brand)}</h1>'
         '<p>Find official offers and check which ones apply to your order. '
         f'Guides cite brand sources. We never guess codes or prices.{date_note}</p>'
+        f'{topics}'
         '<h2>Check an offer before you pay</h2>'
         '<p>Check the official terms for expiry, location, eligibility and minimum spend. '
         'Apply the offer and verify your checkout total.</p>'
-        f'{topics}</section>{latest}{brand_section}'
+        f'</section>{latest}{brand_section}'
     )

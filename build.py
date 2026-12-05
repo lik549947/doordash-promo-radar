@@ -69,8 +69,10 @@ def render_guide(guide, base):
     if guide.get("comparison_file"):
         comparison = (f'<p><a href="./{esc(guide["comparison_file"])}">'
                       'Open the printable code comparison</a></p>')
+    comparison_download = ""
     if guide.get("comparison_file", "").endswith(".csv"):
-        comparison = (f'<p><a href="./{esc(guide["comparison_file"])}" download>'
+        comparison = ""
+        comparison_download = (f'<p><a class="download-button" href="./{esc(guide["comparison_file"])}" download>'
                       'Download the DoorDash deals comparison (CSV)</a></p>')
     sources = "".join(f'<li><a href="{esc(url)}" rel="nofollow">{esc(label)}</a></li>' for label, url in guide["sources"])
     figures = []
@@ -81,7 +83,8 @@ def render_guide(guide, base):
             f'alt="{esc(description)}" width="960" height="640" loading="lazy"></figure>'
         )
     sections = "".join(
-        f'<section class="card"><h2>{esc(title)}</h2>{content}'
+        f'<section class="card"><h2>{esc(title)}</h2>'
+        f'{comparison_download if index == 0 else ""}{content}'
         f'{figures[index] if index < len(figures) else ""}</section>'
         for index, (title, content) in enumerate(guide["sections"])
     ) + "".join(figures[len(guide["sections"]):])
@@ -134,9 +137,23 @@ def render_guide(guide, base):
     answer_list = ""
     if guide.get("answer_list"):
         answer_list = "<ul>" + "".join(f"<li>{item}</li>" for item in guide["answer_list"]) + "</ul>"
+    answer_note = f'<p>{guide["answer"]}</p>'
+    if guide["slug"] == "doordash-discount-code":
+        offer_labels = (
+            ("40% off one order", "Selected new DashPass members"),
+            ("40% off up to three orders", "Eligible annual signup through the cart"),
+            ("$12 Meal Box", "No code; participating restaurants"),
+            ("Student DashPass", "Student verification required"),
+        )
+        summary = "".join(f'<li><strong>{label}</strong><small>{condition}</small></li>'
+                          for label, condition in offer_labels)
+        answer_list = (f'<ul class="offer-overview">{summary}</ul>'
+                       f'<details class="offer-details"><summary>See eligibility, deadlines and sources</summary>'
+                       f'{answer_list}{answer_note}</details>')
+        answer_note = ""
     source_section = f'<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>' if sources else ""
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
-        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}<p>{guide["answer"]}</p></section>'
+        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}</section>'
         f'{comparison}{video}'
         f'<p class="muted">Last checked against the linked DoorDash pages: {date.today().isoformat()}.</p>'
         f'{offer_table}{sections}{source_section}{faq_section}'
@@ -228,6 +245,12 @@ def main():
 .home-intro h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
 .home-intro h2{font-size:1.15rem;margin:12px 0 3px}
 .home-intro p{margin:7px 0;line-height:1.45}
+.offer-overview{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.offer-overview li{padding:8px 10px;background:#fff;border:1px solid #dbe1eb;border-radius:8px;line-height:1.35}
+.offer-overview small{display:block;margin-top:3px}
+.offer-details summary{min-height:44px;padding:10px 0;color:#1657a6}
+.download-button{display:inline-flex;align-items:center;min-height:44px;background:#1657a6;color:white;font-weight:650;padding:8px 14px;border-radius:8px;text-decoration:none}
+.download-button:hover,.download-button:focus-visible{text-decoration:underline}
 .featured-guides{list-style:none;padding:0;margin:5px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px}
 .featured-guides a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;background:#eaf3ff;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
 .brand-source h3,.brand-source p{margin:0 0 8px}
