@@ -1,5 +1,4 @@
 {
-  "checked": "2026-11-30",
   "brands": {
     "doordash": {
       "label": "DoorDash Promos",
@@ -10,7 +9,8 @@
         "Check whether the offer is restricted to a first order, selected merchants or a minimum subtotal.",
         "Apply it before placing the order and confirm the discount in the checkout breakdown."
       ],
-      "guide": "doordash-promo-code"
+      "guide": "doordash-promo-code",
+      "checked": "2026-12-05"
     },
     "ubereats": {
       "label": "Uber Eats savings",
@@ -20,7 +20,8 @@
         "Sign in with your delivery address and check the offers shown for your account and restaurant.",
         "Check the promotion terms and add an eligible code or offer before placing the order.",
         "Confirm the discount and remaining delivery or service fees in checkout."
-      ]
+      ],
+      "checked": "2026-12-05"
     },
     "subway": {
       "label": "Subway Deals & Promotions",
@@ -30,17 +31,19 @@
         "Open Deals & Promotions and read the terms for the offer you want.",
         "Choose your restaurant and confirm it participates. Check whether online or app ordering is required.",
         "Build the eligible order and confirm the discounted total before paying."
-      ]
+      ],
+      "checked": "2026-12-05"
     },
     "dominos": {
       "label": "Domino’s Pizza Coupons",
-      "url": "https://www.dominos.com/en/pages/order/coupon",
+      "url": "https://www.dominos.com/deals",
       "summary": "Start with national coupons or choose a store for local coupons.",
       "steps": [
         "Select delivery or carryout, then choose the store that will fulfill the order.",
         "Compare national and local coupons. Read the item-count, size, topping and service restrictions.",
         "Check the total after adding any upgrades, delivery charges and taxes."
-      ]
+      ],
+      "checked": "2026-12-05"
     },
     "home-depot": {
       "label": "The Home Depot Savings Center",
@@ -50,7 +53,8 @@
         "Select your store, then open Daily Deals or the relevant category in the Savings Center.",
         "Open the exact item and variant. Check whether the deal applies to shipping or pickup at your store.",
         "Review the availability, applied discount and final total before placing the order."
-      ]
+      ],
+      "checked": "2026-12-05"
     },
     "target": {
       "label": "Target Top Deals",
@@ -60,7 +64,8 @@
         "Select your store and open Top Deals or the Weekly Ad.",
         "For a Circle offer, sign in and follow the offer instructions. Verify that the exact item, size and fulfillment method qualify.",
         "Confirm the offer appears in your order summary before paying."
-      ]
+      ],
+      "checked": "2026-12-05"
     },
     "walgreens": {
       "label": "Walgreens Weekly Ad and coupons",
@@ -71,7 +76,8 @@
         "Read the coupon details. Check whether it is online-only, requires myWalgreens, or has quantity limits.",
         "Clip an eligible coupon when prompted, or enter an online promo code in the cart. Confirm the discount before paying."
       ],
-      "reference": "https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp"
+      "reference": "https://www.walgreens.com/topic/help/shophelp/promotions_help.jsp",
+      "checked": "2026-12-05"
     },
     "amazon": {
       "label": "Amazon's guide to Today's Deals",
@@ -81,7 +87,8 @@
         "Open Today’s Deals or use the Today’s Deals section in the Amazon Shopping app.",
         "Check the exact product variant and any Prime requirement. Lightning Deals can end when the allocated stock is gone.",
         "Verify that the price and any coupon you selected are reflected in the order summary."
-      ]
+      ],
+      "checked": "2026-12-05"
     }
   }
 }

@@ -261,7 +261,6 @@ def main():
 
     brand_config = read_brand_guides(ROOT / "data" / "brand_offer_guides.json")
     brand_sources = brand_config["brands"]
-    checked = brand_config["checked"]
     all_active = []
     active_by_provider = {}
     for provider in providers:
@@ -300,7 +299,7 @@ def main():
         if guide:
             if not offers:
                 body = f'<h1>{esc(provider["name"])} official offers</h1>'
-            body += brand_guide(provider["name"], guide, checked)
+            body += brand_guide(provider["name"], guide)
         (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
         (OUT / provider["slug"] / "index.html").write_text(page(f'{provider["name"]} Official Offers | Promo Radar', f'Official {provider["name"]} offer source and currently verified offers.', f'{base}/{provider["slug"]}/', body, jsonld, noindex=not offers), encoding="utf-8")
 
@@ -327,7 +326,7 @@ def main():
         (folder / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
         if filename := guide.get("comparison_file"):
             shutil.copyfile(ROOT / "guide_downloads" / guide["slug"] / filename, folder / filename)
-    home_body = homepage(brand, guides, providers, brand_sources, checked)
+    home_body = homepage(brand, guides, providers, brand_sources)
     listed = [p for p in providers if p["slug"] in brand_sources]
     (OUT / "index.html").write_text(page(
         f"{brand} | Official Offers and Promo Guides",
