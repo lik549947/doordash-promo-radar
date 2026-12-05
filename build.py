@@ -131,11 +131,15 @@ def render_guide(guide, base):
     faq_section = (
         f'<section><h2>Frequently asked questions</h2>{faqs}</section>' if faqs else ""
     )
+    answer_list = ""
+    if guide.get("answer_list"):
+        answer_list = "<ul>" + "".join(f"<li>{item}</li>" for item in guide["answer_list"]) + "</ul>"
+    source_section = f'<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>' if sources else ""
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
-        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong><p>{guide["answer"]}</p></section>'
+        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}<p>{guide["answer"]}</p></section>'
         f'{comparison}{video}'
         f'<p class="muted">Last checked against the linked DoorDash pages: {date.today().isoformat()}.</p>'
-        f'{offer_table}{sections}<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>{faq_section}'
+        f'{offer_table}{sections}{source_section}{faq_section}'
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
     return page(title + " | Promo Radar", guide["description"], canonical, body, schema)

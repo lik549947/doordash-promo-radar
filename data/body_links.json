@@ -190,5 +190,17 @@
     "target": "/doordash-referral-credit-not-received/",
     "anchor": "what both friends can check when a DoorDash referral credit is missing",
     "sentence": "If you signed up through an invitation and the reward is absent, see {link}."
+  },
+  {
+    "source": "/doordash-deals/",
+    "target": "/doordash-discount-code/",
+    "anchor": "current DoorDash discount code offers",
+    "sentence": "For signup offers and fixed-price alternatives, see {link}."
+  },
+  {
+    "source": "/doordash-promo-code/",
+    "target": "/doordash-discount-code/",
+    "anchor": "DoorDash discount codes and eligibility",
+    "sentence": "For the targeted DashPass offers and their order-by-order limits, see {link}."
   }
 ]
