@@ -6,7 +6,7 @@
 
 DoorDash's help article maps a cancellation to one of four outcomes. You get a **full refund** only when the restaurant has not confirmed the order and no Dasher has been assigned. The two mixed states — confirmed without a Dasher, or unconfirmed with a Dasher — are listed as **partial refund**. Once the restaurant has confirmed and a Dasher is assigned, the article lists **no refund**. It qualifies the table to orders that are not late, and says refund or credit decisions are at DoorDash's sole discretion under the Consumer Terms.
 
-Last checked against the linked DoorDash pages: 2026-12-01.
+Public sources checked: 2026-12-01. No checkout test recorded.
 
 ## The four cases DoorDash publishes
 

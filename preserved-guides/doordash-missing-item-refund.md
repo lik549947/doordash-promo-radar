@@ -6,7 +6,7 @@
 
 Open the order, tap **Help**, then **Order Issues → Missing or incorrect items**. DoorDash says the self-help flow offers the same resolution set a representative can give — a **credit, refund, or redelivery** of the affected items where available — so the ticket route matters more than the wording of your complaint. Clear photos and the receipt are what the review is built on.
 
-Last checked against the linked DoorDash pages: 2026-12-01.
+Public sources checked: 2026-12-01. No checkout test recorded.
 
 ## Missing is not the same as incorrect
 

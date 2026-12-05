@@ -93,18 +93,26 @@ def render_guide(guide, base):
         (" " + " ".join(f'<a href="{esc(url)}" rel="nofollow">[{esc(label)}]</a>' for label, url in item[2]) if len(item) > 2 else "") +
         "</p></details>" for item in guide["faqs"]
     )
+    checked = guide.get("checked_at")
+    checkout = guide.get("checkout_verified_at")
+    source_review = (f'Public sources checked: <time datetime="{esc(checked)}">{esc(checked)}</time>.'
+                     if checked else "Public-source review date not recorded.")
+    checkout_review = (f' Checkout verified: <time datetime="{esc(checkout)}">{esc(checkout)}</time>.'
+                       if checkout else " No checkout test recorded.")
+    review_note = f'<p class="muted">{source_review}{checkout_review}</p>'
     offer_table = ""
     if guide.get("offer_rows"):
-        heads = "<thead><tr><th>Offer</th><th>How to qualify</th><th>Official source</th><th>Reviewed</th></tr></thead>"
+        heads = "<thead><tr><th>Offer</th><th>How to qualify</th><th>Official source</th><th>Source checked</th></tr></thead>"
         rows = []
         for item in guide["offer_rows"]:
             refs = " ".join(f'<a href="{esc(url)}" rel="nofollow">{esc(label)}</a>' for label, url in item["sources"])
+            row_checked = item.get("checked_at")
             rows.append(
                 '<tr>' +
                 f'<td data-label="Offer">{item["offer"]}</td>' +
                 f'<td data-label="How to qualify">{item["conditions"]}</td>' +
                 f'<td data-label="Official source">{refs}</td>' +
-                f'<td data-label="Reviewed">{date.today().isoformat()}</td>' +
+                f'<td data-label="Source checked">{esc(row_checked) if row_checked else "Not recorded"}</td>' +
                 '</tr>'
             )
         offer_table = '<section class="card"><h2>Official DoorDash offers and terms</h2><div class="table-scroll"><table class="offer-table">' + heads + '<tbody>' + "".join(rows) + '</tbody></table></div></section>'
@@ -112,7 +120,7 @@ def render_guide(guide, base):
         "@context":"https://schema.org", "@type":"FAQPage",
         "mainEntity":[{"@type":"Question", "name":item[0], "acceptedAnswer":{"@type":"Answer", "text":re.sub(r"<[^>]+>", "", item[1])}} for item in guide["faqs"]]
     }
-    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "dateModified":date.today().isoformat(), "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
+    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
     schema = faq_schema if guide.get("faq_schema") else article_schema
     video = ""
     video_info = {
@@ -155,7 +163,7 @@ def render_guide(guide, base):
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
         f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}</section>'
         f'{comparison}{video}'
-        f'<p class="muted">Last checked against the linked DoorDash pages: {date.today().isoformat()}.</p>'
+        f'{review_note}'
         f'{offer_table}{sections}{source_section}{faq_section}'
         '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
@@ -401,7 +409,9 @@ def main():
         first, *remaining = article["paragraphs"]
         paragraphs = "".join(f"<p>{esc(text)}</p>" for text in remaining)
         body = (f'<h1>{esc(title)}</h1><article>'
-                f'<p class="answer">{esc(first)}</p>{paragraphs}'
+                f'<p class="answer">{esc(first)}</p>'
+                '<p class="muted">Public-source review date not recorded. No checkout test recorded.</p>'
+                f'{paragraphs}'
                 '<figure class="guide-art"><img src="/guide-art/dashpass-pickup-refund-not-received-1.webp" '
                 'alt="Check the receipt for the refund amount and date, then check your card and DoorDash credit balance separately." '
                 'width="960" height="640" loading="lazy"></figure></article>')

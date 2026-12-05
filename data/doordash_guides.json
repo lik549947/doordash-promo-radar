@@ -1121,6 +1121,7 @@
   },
   {
     "slug": "doordash-deals",
+    "checked_at": "2026-12-05",
     "title": "DoorDash Deals: Compare Codes, Store Offers, and Card Benefits",
     "description": "Compare U.S. DoorDash deals by checkout trigger, exclusions, stacking rules and deadlines. Download the source-linked offer comparison.",
     "answer": "Start with DashPass offers you can claim in the app and store discounts that apply automatically to eligible orders. Use the comparison below to see which deal fits your checkout and when it can fail.",
@@ -1177,6 +1178,7 @@
   },
   {
     "slug": "doordash-discount-code",
+    "checked_at": "2026-12-05",
     "title": "DoorDash Discount Code: U.S. Offers You Can Use Today",
     "description": "Current U.S. DoorDash discount offers, eligibility, offer limits and verified alternatives for selected accounts.",
     "answer": "The DashPass signup offers are published, but DoorDash does not disclose the code you would receive or whether your account has been selected. The Meal Box and student membership prices are listed separately because neither requires a checkout code. No order was placed to test account or address eligibility.\n",

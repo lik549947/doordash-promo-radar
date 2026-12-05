@@ -6,7 +6,7 @@
 
 DoorDash's help article sends a late order to one place: **Help → Delivery Issues → “Order Arrived late”**, then follow the prompts to report it to the team. It is not the cancellation route — the cancellation article introduces its refund table as applying to orders that are *not* late. So the first move on a late order is a report, not a cancel button.
 
-Last checked against the linked DoorDash pages: 2026-12-01.
+Public sources checked: 2026-12-01. No checkout test recorded.
 
 ## The path, per surface
 
