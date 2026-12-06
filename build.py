@@ -162,7 +162,7 @@ def render_guide(guide, base):
         answer_note = ""
     source_section = f'<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>' if sources else ""
     body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
-        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}</section>'
+        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}{guide.get("answer_table", "")}</section>'
         f'{comparison}{video}'
         f'{review_note}'
         f'{offer_table}{sections}{source_section}{faq_section}'
