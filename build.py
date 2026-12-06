@@ -126,6 +126,7 @@ def render_guide(guide, base):
     video_info = {
         "doordash-promo-code": ("B6ZA4qoNP7s", "DoorDash Promo Code: Official Offers and How to Claim Them"),
         "doordash-promo-code-existing-users": ("2ISyMDaWqcE", "DoorDash Promo Code for Existing Users: How to Find Eligible Offers"),
+        "doordash-dashpass-pickup-credit-not-showing": ("4SWYGCOp65s", "DashPass Pickup Credit Not Showing? Check These Three Places"),
     }.get(guide["slug"])
     if video_info:
         video_id, title = video_info
