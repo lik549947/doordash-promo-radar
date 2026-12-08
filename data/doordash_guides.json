@@ -1284,5 +1284,28 @@
       ]
     ],
     "checked_at": "2026-12-08"
+  },
+  {
+    "slug": "dashpass-free-trial",
+    "title": "DashPass Free Trial: How to Start It and Avoid the First Charge",
+    "description": "Check your DashPass free trial eligibility, review the first billing date, and confirm cancellation before renewal.",
+    "answer": "Start a DashPass free trial from the DashPass section of your DoorDash account if the offer appears there. Check the price due today, the plan you are selecting, and the first billing date before you confirm. DoorDash charges for the selected plan after the trial unless you cancel, and canceling while the trial is active ends the trial benefits immediately. <a href=\"https://help.doordash.com/en-us/consumers/article/what-is-dashpass?ctry=US\">DoorDash trial eligibility and billing</a>",
+    "sections": [
+      [
+        "Find the trial in your account",
+        "<p>DoorDash generally offers trials to people who have never used DashPass, whether on a free or paid plan. Open DoorDash, go to Account, and select the DashPass sign-up option. Choose a plan with an explicit trial offer and review the payment method before confirming. If the screen shows only a paid plan, leave the signup unfinished if you only want a trial. <a href=\"https://help.doordash.com/en-us/consumers/article/what-is-dashpass?ctry=US\">DoorDash sign-up instructions</a></p>"
+      ],
+      [
+        "Save the first billing date before you start",
+        "<p>Treat the amount due today and the next scheduled payment as two separate decisions. A zero-dollar first screen tells you the signup cost for the offer shown. The plan selection tells you which membership you are agreeing to pay for after the trial. If you only record the trial length, you may lose track of when the selected plan first bills. Save the plan name, the renewal price and the billing date together. Set your reminder from the scheduled payment, since that is the date the cancellation instructions use. DoorDash’s cancellation help page says to cancel at least 24 hours before the next scheduled payment to avoid the next charge. <a href=\"https://help.doordash.com/en-us/consumers/article/consumer-terms-and-conditions-us-english-section-12-14\">DoorDash billing terms</a> · <a href=\"https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-dashpass-subscription\">DoorDash cancellation instructions</a></p><p>One returning customer reported seeing a 30-day trial at checkout, placing the order, and canceling the membership immediately afterward. Another customer reported seeing a 30-day trial while resuming a paused membership, then finding a $9.99 charge and a next payment listed a month later. A former member who received an email inviting them to redeem another free year reported that the offer never appeared in the app when they tried to claim it. One person who let a one-month trial renew found a pending payment in their banking app. Another who missed the cancellation deadline saw a $96 payment attempt that their card declined.</p>"
+      ],
+      [
+        "Finish the cancellation and check its status",
+        "<p>Open Account, choose Manage DashPass, and select Cancel Membership. Follow the prompts through the final confirmation. The cancellation screen can offer a pause before it offers a final exit. If you want the trial to stop, finish the cancellation and then reopen the membership screen to check its status. Save DoorDash’s confirmation email. If you cancel while the membership is still free, the benefits stop immediately. The end-of-billing-period rule applies when you are already in a paid period. Check which state your account is in before counting on one more order with DashPass benefits. <a href=\"https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-dashpass-subscription\">DoorDash cancellation and confirmation</a></p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [],
+    "checked_at": "2026-12-09"
   }
 ]
