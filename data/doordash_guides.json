@@ -1245,5 +1245,44 @@
       ]
     ],
     "checked_at": "2026-12-06"
+  },
+  {
+    "slug": "doordash-family-sharing",
+    "title": "DoorDash Family Sharing: Why an Offer Shows on Only One Account",
+    "description": "Check whether a missing DoorDash Family Sharing offer comes from the invitation, the ordering account, or a one-use-per-membership limit.",
+    "answer": "<strong>DoorDash Family Sharing lets an eligible DashPass member share select benefits with an invitee.</strong> If only one person sees a particular offer, check that the invitation was accepted, then read the offer in the account that will place the order. If the offer is limited to one use per DashPass membership, check whether either person already redeemed it. <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions\">DoorDash Family Sharing terms</a>",
+    "sections": [
+      [
+        "Check which account is missing the offer",
+        "<p>The membership holder and the invitee each need their own valid DoorDash account and an accepted payment method. Both must live in the same country. The invitee cannot have another active DashPass membership or be in another DashPass family account. The membership holder cannot share while the plan is paused or pending cancellation. DoorDash also excludes certain plans from sharing, including student, corporate, and partnership plans. <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions\">Eligibility rules</a></p>"
+      ],
+      [
+        "Compare the two accounts without placing an order",
+        "<ol><li><strong>Resolve the invitation first.</strong> Have the member check which account was invited. Have the recipient open the invitation while signed in to the account they actually order from. If an invitation went to another login, a cart comparison on the current login cannot tell you whether sharing worked.</li><li><strong>Keep the order the same.</strong> In each account, look at the same store location, delivery address, fulfillment method and items. Record two things separately: whether the account shows a shared DashPass benefit on the order, and whether it shows the specific promotion. This gives you a way to separate an account difference from a different store or cart.</li><li><strong>Read the restriction before changing the cart.</strong> If the shared benefit appears but the specific deal does not, compare the offer names and terms. Check both members' previous orders only if the offer limits redemption across the membership. Changing items will not restore a redemption that has already been used.</li></ol><p>This is a comparison you can do before paying. DoorDash applies benefits to the account placing the order. The ordering member handles that order and payment. <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions\">Order and benefit rules</a></p>"
+      ],
+      [
+        "What to do with the result",
+        "<p>If the invitee sees neither a shared benefit nor the offer, recheck the invitation and whether sharing is still active. If both accounts show a shared benefit and only one shows the offer, keep the invitation in place while you check the promotion's audience and redemption limit. If the terms do not explain the difference, give DoorDash Support the offer name, the store and the exact wording shown in each account. Those details let you ask about the specific missing offer rather than reporting a general DashPass problem. <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions\">Family Sharing terms and support</a></p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Can both members redeem the same offer?",
+        "Check the individual offer. If it is limited to one use per DashPass membership and one member already used it, DoorDash says the other member may be unable to access it.",
+        [
+          [
+            "DoorDash Family Sharing terms",
+            "https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions"
+          ]
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash Family Sharing terms",
+        "https://help.doordash.com/en-us/consumers/article/dashpass-family-sharing-terms-conditions"
+      ]
+    ],
+    "checked_at": "2026-12-08"
   }
 ]
