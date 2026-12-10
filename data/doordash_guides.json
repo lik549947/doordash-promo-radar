@@ -1307,5 +1307,33 @@
     "faqs": [],
     "sources": [],
     "checked_at": "2026-12-09"
+  },
+  {
+    "slug": "is-dashpass-worth-it",
+    "title": "Is DashPass Worth It? Calculate Your Break-Even Point",
+    "description": "Use your own order totals to see if DashPass savings cover the fee, including the extra cost of meeting an order minimum.",
+    "answer": "<strong>DashPass is worth it when the savings on orders you would place anyway exceed the membership cost.</strong> At the standard U.S. monthly price of $9.99 before applicable tax, three orders that each save $4 leave you $2.01 ahead. If you add items to qualify, compare the final totals before deciding.",
+    "sections": [
+      [
+        "Compare your usual orders",
+        "<p>DoorDash offers waived delivery fees and reduced service fees on eligible orders. The participating store's minimum subtotal still applies. Compare the same items, address, fulfillment method, and tip. Subtract the member checkout total from the regular checkout total. If you cannot see both prices, leave the order unpriced. <a href=\"https://help.doordash.com/en-us/consumers/article/what-is-dashpass?ctry=US\">Official eligibility rules</a></p>"
+      ],
+      [
+        "Subtract what you spend to reach the minimum",
+        "<p>Example: You planned to spend $24 at checkout without DashPass. If the same cart costs $20 with DashPass, you save $4. But if you need an extra item and the qualifying member cart costs $25, you spend $1 more than you planned. If you wanted the extra item anyway, compare the larger cart on both sides. The figures here illustrate the calculation.</p>"
+      ],
+      [
+        "Check what a slow month does to the math",
+        "<p>In one example month, two orders save $4 each and a third saves $3. A fourth order costs $2 more because you added an item to unlock the benefit. That leaves $9 in order savings, or a $0.99 loss after the monthly fee before tax. If you order the fourth cart as originally planned without the membership benefit, count zero savings for that cart. The remaining $11 in savings puts you $1.01 ahead. Count only orders you would have placed anyway.</p><p>DoorDash lists U.S. prices of $9.99 monthly and $96 annually, plus applicable taxes. Nine monthly payments cost $89.91 before tax, while ten cost $99.90. The annual plan is cheaper than ten monthly payments at those prices. It still needs enough savings across the full year to cover the $96 paid up front. Compare against the membership price shown in your account. <a href=\"https://help.doordash.com/consumers/s/article/T-Mobile-Partnership-FAQs\">Official plan prices</a></p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Is DashPass worth it for two orders a month?",
+        "At $9.99 before tax, two orders need to save more than $9.99 combined. Two $4 savings total $8, leaving you $1.99 short."
+      ]
+    ],
+    "sources": [],
+    "checked_at": "2026-12-10"
   }
 ]
