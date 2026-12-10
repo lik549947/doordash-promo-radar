@@ -18,8 +18,9 @@ export default {
       return Response.redirect(new URL(destination, "https://officialofferlinks.com"), 301);
     }
     if (url.pathname === "/doordash-promo-code-existing-users/code-comparison.html" ||
-        url.pathname === "/doordash-first-order-promo/code-comparison.html") {
-      const assetUrl = new URL("code-comparison/", url);
+        url.pathname === "/doordash-first-order-promo/code-comparison.html" ||
+        url.pathname === "/dashpass-cost/comparison.html") {
+      const assetUrl = new URL(url.pathname.split("/").at(-1).replace(/\.html$/, "/"), url);
       request = new Request(assetUrl, request);
     }
     const response = await worker.fetch(request, env, context);

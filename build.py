@@ -219,7 +219,8 @@ def validate_homepage():
 
 def validate_publication(base, urls, canonical_map):
     def page_exists(path):
-        return (OUT / path.strip("/") / "index.html").is_file()
+        asset = path.removesuffix(".html") if path == "/dashpass-cost/comparison.html" else path
+        return (OUT / asset.strip("/") / "index.html").is_file()
 
     for source, destination in canonical_map.items():
         if destination in canonical_map or not page_exists(destination):
@@ -433,6 +434,13 @@ def main():
             canonical_url = base + canonical_path
             if canonical_url not in urls:
                 urls.append(canonical_url)
+    cost_source = CONFIG.parent.parent / "preserved-guides" / "dashpass-cost"
+    if cost_source.is_dir():
+        cost_target = OUT / "dashpass-cost"
+        (cost_target / "comparison").mkdir(parents=True)
+        shutil.copyfile(cost_source / "index.html", cost_target / "index.html")
+        shutil.copyfile(cost_source / "comparison.html", cost_target / "comparison" / "index.html")
+        urls.extend((base + "/dashpass-cost/", base + "/dashpass-cost/comparison.html"))
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
