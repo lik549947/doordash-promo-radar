@@ -1335,5 +1335,42 @@
     ],
     "sources": [],
     "checked_at": "2026-12-10"
+  },
+  {
+    "slug": "doordash-delivery-fee",
+    "title": "DoorDash Delivery Fee: Why It Changes by Store",
+    "description": "Compare the delivery fee across two DoorDash stores and separate changes in the delivery fee from other changes in your checkout total.",
+    "answer": "<strong>DoorDash does not list one delivery fee for every order.</strong> In U.S. markets using the updated fee structure, the delivery fee is a fixed per-order charge that varies by merchant. DoorDash describes different rules in markets still using its earlier fee structure. Enter your address, pick the store, and read the line labeled Delivery Fee in the checkout breakdown.",
+    "sections": [
+      [
+        "Read the charge that actually moved",
+        "<p>DoorDash is rolling out a U.S. fee update in stages. Its announcement distinguishes the merchant-specific delivery fee from the variable service fee and a separate long-distance fee that can apply to some orders. Its help center describes the fee breakdown for markets on both structures. Use your checkout labels to identify which charges are present for your order.</p>"
+      ],
+      [
+        "Compare two branches before you order",
+        "<p>Open two branches of the same restaurant, where both serve your address. Keep the items, options, delivery address, and delivery mode the same. Record the Delivery Fee and Service Fee separately in each checkout, then compare the item subtotals and final totals. Matching the items does not guarantee matching menu prices. If a branch cannot deliver the same basket, record it as a different basket instead of treating the price difference as a fee change.</p><p>Illustrative example: Branch A shows a $2 delivery fee and $5 service fee. Branch B shows $3 and $2 on those same lines. The delivery fee rises by $1, but those two charges together fall from $7 to $5, a $2 reduction. Item prices, other charges, and any discount can change the final comparison. Use the total for your purchase decision and the individual lines to explain the difference.</p>"
+      ],
+      [
+        "Check a fee that changed in the same cart",
+        "<p>Write down what changed between the two screens. If you switched branches, restore the first branch before testing an address change. If you changed addresses, reopen the original checkout and confirm the branch and items stayed the same. If both the address and branch changed together, record both and leave the cause of the fee change undetermined.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does the Farther Away label tell me how much the delivery fee is?",
+        "Read the Delivery Fee line for the amount. DoorDash says the Farther Away label can indicate a higher service fee. Compare those two lines separately before attributing any difference to delivery."
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash U.S. fee update",
+        "https://about.doordash.com/en-us/news/updating-our-fee-structure"
+      ],
+      [
+        "DoorDash fee breakdown",
+        "https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay?lingual=en_US"
+      ]
+    ],
+    "checked_at": "2026-12-11"
   }
 ]
