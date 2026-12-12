@@ -1375,33 +1375,44 @@
   },
   {
     "slug": "doordash-subscription",
-    "title": "DoorDash Subscription: Monthly Fee vs. Paying Per Delivery",
-    "description": "Compare the monthly DashPass subscription fee with the delivery fees it would actually waive on your orders.",
-    "answer": "<strong>The standard U.S. DoorDash subscription costs $9.99 per month plus applicable tax. To see whether delivery fees alone cover it, add the delivery fees DashPass would waive in one billing month.</strong> If that sum exceeds your subscription charge, you save on delivery fees alone.",
+    "title": "DoorDash Subscription: How to Join and Manage DashPass",
+    "description": "See how to join DashPass, find your renewal date, check student eligibility, and cancel your DoorDash subscription.",
+    "answer": "<strong>DashPass is DoorDash’s subscription for waived delivery fees and lower service fees on eligible orders.</strong> Open Account to join, or go to Manage DashPass to check your renewal date or cancel.",
     "sections": [
       [
-        "Calculate the number of deliveries you need",
-        "<p>Divide your actual monthly subscription charge by the delivery fee you would save per eligible order. Round up to find the first order count that covers the charge. If the division gives you a whole number, that many orders only break even. You need one more eligible order to come out ahead.</p><p>For example, at $9.99 before tax, $3 in avoided delivery fees per order takes four eligible orders. Three orders save $9, leaving you $0.99 short. Four save $12, leaving you $2.01 ahead on delivery fees alone. The per-order amounts are examples, not DoorDash quotes.</p>"
+        "Start a DoorDash subscription",
+        "<p>Sign in, open Account, and select the DashPass sign-up option. Choose a plan and review the billing interval, price, and payment method before you confirm.</p>"
       ],
       [
-        "Add different delivery fees one order at a time",
-        "<p>Suppose four checkout comparisons show delivery fee savings of $2.49, $0, $4.50 and $3.00. The first three add up to $6.99. The fourth brings the running total to $9.99, exactly covering the pre-tax monthly charge. It takes further savings to finish ahead. If tax increases your subscription charge, use the amount you actually paid as the threshold.</p>"
+        "Find your billing cycle and renewal date",
+        "<p>DashPass offers monthly and annual billing. The subscription renews automatically at the end of the current term unless you cancel. In the app, open Account, choose Manage DashPass, and look under Payment Details for your next scheduled charge. See <a href=\"/dashpass-cost/\">DashPass plan pricing</a> for current published rates.</p>"
       ],
       [
-        "Count only what the subscription removes",
-        "<p>Record the Delivery Fee line for the same store, basket and address with and without the membership benefit. If a separate promo would already waive the fee without DashPass, enter zero. Leave any order you cannot compare out of the calculation. See how to <a href=\"/doordash-delivery-fee/\">compare DoorDash delivery fees across stores</a>.</p>"
-      ]
-    ],
-    "faqs": [
+        "Find the student price",
+        "<p>Start on the <a href=\"https://help.doordash.com/en-us/consumers/article/dashpass-for-students\">official DashPass for Students page</a>. Follow the enrollment instructions to verify your student status and see the price available to you. If you already have standard DashPass, check when your current plan ends before switching.</p>"
+      ],
       [
-        "Do service fees, taxes and tips go in the delivery-fee total?",
-        "No. Only the change on the Delivery Fee line counts here. Include any tax charged on the subscription itself in your monthly membership cost."
+        "Cancel and check when benefits end",
+        "<p>Open Account in the app or on DoorDash.com. Under Manage DashPass, choose Cancel Membership and finish the prompts. Check for DoorDash’s confirmation email. To avoid renewal, cancel at least 24 hours before your next scheduled payment. During a paid term, benefits continue until that term ends. During a free period, they stop immediately on cancellation.</p>"
+      ],
+      [
+        "Related DashPass guides",
+        "<p>See <a href=\"/is-dashpass-worth-it/\">Is DashPass worth it?</a> for the membership savings decision, or use the <a href=\"/doordash-delivery-fee/\">DoorDash delivery fee guide</a> to identify the charge at checkout.</p>"
       ]
     ],
+    "faqs": [],
     "sources": [
       [
-        "DoorDash U.S. DashPass pricing and eligibility",
-        "https://about.doordash.com/en-us"
+        "DoorDash membership and sign-up",
+        "https://help.doordash.com/en-us/consumers/article/what-is-dashpass"
+      ],
+      [
+        "DoorDash U.S. subscription terms",
+        "https://help.doordash.com/en-us/consumers/article/consumer-terms-and-conditions-us-english-section-12-14"
+      ],
+      [
+        "DoorDash cancellation instructions",
+        "https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-dashpass-subscription"
       ]
     ],
     "checked_at": "2026-12-12"
