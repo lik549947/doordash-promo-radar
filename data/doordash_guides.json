@@ -1372,5 +1372,38 @@
       ]
     ],
     "checked_at": "2026-12-11"
+  },
+  {
+    "slug": "doordash-subscription",
+    "title": "DoorDash Subscription: Monthly Fee vs. Paying Per Delivery",
+    "description": "Compare the monthly DashPass subscription fee with the delivery fees it would actually waive on your orders.",
+    "answer": "<strong>The standard U.S. DoorDash subscription costs $9.99 per month plus applicable tax. To see whether delivery fees alone cover it, add the delivery fees DashPass would waive in one billing month.</strong> If that sum exceeds your subscription charge, you save on delivery fees alone.",
+    "sections": [
+      [
+        "Calculate the number of deliveries you need",
+        "<p>Divide your actual monthly subscription charge by the delivery fee you would save per eligible order. Round up to find the first order count that covers the charge. If the division gives you a whole number, that many orders only break even. You need one more eligible order to come out ahead.</p><p>For example, at $9.99 before tax, $3 in avoided delivery fees per order takes four eligible orders. Three orders save $9, leaving you $0.99 short. Four save $12, leaving you $2.01 ahead on delivery fees alone. The per-order amounts are examples, not DoorDash quotes.</p>"
+      ],
+      [
+        "Add different delivery fees one order at a time",
+        "<p>Suppose four checkout comparisons show delivery fee savings of $2.49, $0, $4.50 and $3.00. The first three add up to $6.99. The fourth brings the running total to $9.99, exactly covering the pre-tax monthly charge. It takes further savings to finish ahead. If tax increases your subscription charge, use the amount you actually paid as the threshold.</p>"
+      ],
+      [
+        "Count only what the subscription removes",
+        "<p>Record the Delivery Fee line for the same store, basket and address with and without the membership benefit. If a separate promo would already waive the fee without DashPass, enter zero. Leave any order you cannot compare out of the calculation. See how to <a href=\"/doordash-delivery-fee/\">compare DoorDash delivery fees across stores</a>.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Do service fees, taxes and tips go in the delivery-fee total?",
+        "No. Only the change on the Delivery Fee line counts here. Include any tax charged on the subscription itself in your monthly membership cost."
+      ]
+    ],
+    "sources": [
+      [
+        "DoorDash U.S. DashPass pricing and eligibility",
+        "https://about.doordash.com/en-us"
+      ]
+    ],
+    "checked_at": "2026-12-12"
   }
 ]
