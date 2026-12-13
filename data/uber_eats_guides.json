@@ -36,6 +36,10 @@
       [
         "Uber One membership offers",
         "<p>Looking for a subscription offer? See the <a href=\"/uber-eats/uber-one-promo/\">Uber Eats Uber One promo</a> guide to verify your trial, renewal and member pricing.</p>"
+      ],
+      [
+        "Student membership eligibility",
+        "<p>Currently enrolled? See the <a href=\"/uber-eats/student-discount/\">Uber Eats student discount</a> guide for the U.S. application and reverification rules.</p>"
       ]
     ],
     "faqs": [
@@ -276,6 +280,50 @@
       [
         "Uber Help: choosing an account promo at checkout",
         "https://help.uber.com/en/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/student-discount",
+    "title": "Uber Eats Student Discount: Check U.S. Eligibility",
+    "description": "See who qualifies for Uber One for Students in the U.S., where to verify enrollment, and what happens when Uber cannot confirm your status.",
+    "answer": "<strong>For the U.S. Uber Eats student discount, you must be 18 or older, currently enrolled at an accredited college or university, and verified through Uber.</strong> In Uber Eats, open Account \u2192 Uber One \u2192 Continue \u2192 Student to apply. Return to Uber One in the same account to check whether the student plan is active or Uber has asked for more information.",
+    "sections": [
+      [
+        "What counts as student eligibility",
+        "<p>Uber\u2019s U.S. terms require current enrollment at an accredited college or university. The age minimum is listed in Uber Help. Initial verification and annual reverification are separate requirements. An admission notice, an alumni mailbox, or an unexpired student card alone does not establish current enrollment under the published rule. Uber\u2019s sources checked December 13, 2026 do not specify a universal document-age cutoff or a student-plan rule limiting applications to one attempt per person.</p>"
+      ],
+      [
+        "Submit through Uber Eats",
+        "<p>Use the Student option from the signed-in Uber One screen. Uber Help lists your name, date of birth, school email address and university as the information requested. A third-party verification step is part of Uber\u2019s application. Uber says it may request more evidence, such as a transcript, class schedule or tuition receipt. Submit materials only through the official enrollment flow. This guide has no verification form and does not collect student information.</p>"
+      ],
+      [
+        "If the school or enrollment cannot be confirmed",
+        "<p>If Uber asks for more evidence, follow the request in your existing application. Check that it refers to the school you currently attend before uploading anything. If the school cannot be selected, leave U.S. eligibility unconfirmed and ask Uber Help how to proceed with that institution. The sources checked do not say that another email domain, a different university entry, or a fresh application overrides a failed match. Use a correction or resubmission option if Uber offers it for your application.</p><p>These instructions cover the U.S. offer. If you are outside the United States, check which offer Uber shows in your local market. The U.S. sources checked do not settle eligibility based on physical location alone or publish a complete list of accepted institutions. An offer shown in another market does not confirm eligibility for the U.S. plan.</p>"
+      ],
+      [
+        "A pending first application and failed reverification have different outcomes",
+        "<p>On the first application, a request for more information means you still need to confirm activation in Uber One. For a current member, the U.S. terms specify a billing consequence: failed annual reverification converts the student plan to the standard-price plan on the existing monthly or annual cycle. When reverification comes up, compare the plan name and next renewal rate in Manage Membership before and after the decision. A plan that remains active may have moved to standard pricing.</p>"
+      ],
+      [
+        "Keep student status separate from a first-order or account offer",
+        "<p>Check the Student label in Uber One to confirm membership status. Check a first-order offer against its own customer eligibility and an account code against the account that received it. Uber may permit some membership benefits to combine with promotions. The checked sources do not give verified students automatic eligibility for either order offer. For the order you are about to place, read the named promo and any membership adjustment separately in checkout.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: student application and evidence",
+        "https://help.uber.com/riders/article/uber-one-for-students?nodeId=1054d70b-fcfa-40c7-853e-1d9f9e1fb3b9"
+      ],
+      [
+        "Uber U.S. terms: student enrollment, annual reverification, and combining promotions",
+        "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ],
+      [
+        "Uber Help: account-specific promotion rules",
+        "https://help.uber.com/en/ubereats/stores/article/how-do-promo-codes-work?nodeId=4d2fbfe2-63b8-47d7-b81c-1b173174e2b7"
       ]
     ],
     "checked_at": "2026-12-13"
