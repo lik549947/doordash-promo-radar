@@ -546,5 +546,42 @@
         "https://help.uber.com/en/ubereats/restaurants/article/i-referred-someone-but-didnt-get-my-uber-cash?nodeId=1afd3101-e543-4d6f-af12-f1bfbac9ec1d"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/is-uber-one-worth-it",
+    "date": "2026-12-13",
+    "checked_at": "2026-12-13",
+    "title": "Is Uber One Worth It? Calculate Your Break-Even Point",
+    "description": "Use your Uber Eats order count, membership fee and actual checkout savings to calculate whether Uber One pays for itself.",
+    "answer": "<strong>Uber One is worth it if the extra savings on orders and benefits you would already use exceed your membership fee, and it costs you money if they fall short.</strong> Start with the monthly fee shown in your account and compare the same orders with and without membership. Matching the fee is break-even.",
+    "sections": [
+      [
+        "Use the fee and savings in the same billing period",
+        "<p>Uber\u2019s U.S. sign-up page listed <strong>$9.99 per month</strong> when checked December 13, 2026. Use your account\u2019s actual recurring monthly charge if it differs. For a monthly decision, enter that charge as <strong>F</strong>. Enter the number of orders you would place anyway as <strong>N</strong>, including orders with no member saving. Enter the average incremental saving per order as <strong>S</strong>. Count any separate monthly benefit you actually use as <strong>B</strong>, and count it only once.</p><p><strong>Monthly net value = N \u00d7 S + B \u2212 F.</strong> Calculate S by adding the member-only savings across your comparable orders and dividing by the number of those orders, including zero-saving orders. <strong>Break-even orders = round up ((F \u2212 B) \u00f7 S)</strong> when S is positive and B is below F. If B covers F, no food orders are needed to cover the fee. If S is zero or negative and B is below F, there is no break-even order count under that pattern.</p>"
+      ],
+      [
+        "Separate the savings before adding them",
+        "<ul><li><strong>Delivery fee:</strong> Subtract the member delivery charge from the comparable nonmember delivery charge, using the same store, basket and delivery option. Uber advertises a zero delivery fee on eligible orders. The nonmember fee you would actually pay is your input.</li><li><strong>Service fee:</strong> Record the difference on matched checkouts if the membership lowers this fee. Uber describes reduced service fees on eligible orders, but the official page does not give a fixed dollar saving per order.</li><li><strong>Member-only item or basket discount:</strong> Count the incremental saving after allowing for any ordinary offer you could use without membership. Uber advertises order discounts of up to 10% on qualifying delivery and pickup orders, checked December 13, 2026. The stated maximum does not determine your basket\u2019s saving.</li><li><strong>Other benefits:</strong> Enter only the value you actually redeem on purchases you would have made anyway. If a credit already lowered a recorded order total, leave it out of B. The published benefits do not supply a personal monthly value for unused credits or perks.</li></ul><p>If comparing final totals instead, keep the store, items, fulfillment option and tip constant. Use the difference between comparable totals as the order saving. Do not add individual fee or discount lines again. If you cannot get a comparable nonmember quote, the missing input is the nonmember total for that basket. Leave the result unconfirmed until you can obtain it.</p>"
+      ],
+      [
+        "Three hypothetical order counts",
+        "<p>These order counts are illustrative. They do not represent tracked orders. Each calculation uses the official public monthly fee and assumes no separate benefit is counted. Your own S determines the outcome.</p><ul><li><strong>High frequency, 12 orders:</strong> Required average saving is $9.99 \u00f7 12 = $0.8325 per order.</li><li><strong>Medium frequency, 6 orders:</strong> Required average saving is $9.99 \u00f7 6 = $1.665 per order.</li><li><strong>Low frequency, 2 orders:</strong> Required average saving is $9.99 \u00f7 2 = $4.995 per order.</li></ul><p>To check your case, multiply your measured average saving by your expected order count and compare that monthly amount with your actual fee. The figures above are thresholds, not estimates of how much Uber will save you.</p>"
+      ],
+      [
+        "When a single average gives the wrong answer",
+        "<p><strong>Expensive orders, few purchases:</strong> A large basket can produce a discount, but one unusually discounted order may overstate what you save in a normal month. Use the number of purchases you expect to repeat.</p><p><strong>Pickup only:</strong> Put no delivery-fee saving in the calculation. If member pricing appears for a pickup cart you would order anyway, compare that cart with its nonmember pickup quote.</p><p><strong>Only a few stores qualify:</strong> Count the ineligible orders at zero saving rather than applying the participating stores\u2019 average to your whole month. If your shopping pattern changes materially, add each expected order\u2019s own saving and compare the sum with the membership fee.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber One U.S. advertised fee and benefits",
+        "https://www.uber.com/us/en/uber-one/"
+      ],
+      [
+        "Uber U.S. membership terms and offer-specific rates",
+        "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ]
+    ]
   }
 ]
