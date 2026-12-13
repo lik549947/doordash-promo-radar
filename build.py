@@ -63,6 +63,23 @@ def page(title, description, canonical, body, jsonld=None, noindex=False, *, met
 <meta name="twitter:card" content="summary"><meta name="google-site-verification" content="lFFA4NkEXxT8a9Qo1vXSj5MNmavE_8VyOF--YLMY-Ns"><link rel="stylesheet" href="/style.css">{schema}<script type="module" src="/ai/browser-tools.js"></script></head><body><header><a href="/" class="brand">Promo Radar</a><span>Official offers, source linked</span></header><main>{body}</main><footer><p>Independent project. Not affiliated with or endorsed by the brands listed.</p><p>Offers can change. Confirm eligibility and terms on the linked official page before purchase.</p><p>This site will display third-party ads, and some links may be affiliate links that earn us a commission if you make a purchase.</p><nav aria-label="Site information"><a href="/about/">About</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/contact/">Contact</a></nav></footer></body></html>'''
 
 
+def published_date_html(value):
+    if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+        raise ValueError(f"Expected a publication date in YYYY-MM-DD format, got {value!r}")
+    return f'<p class="muted publication-date">Published <time datetime="{esc(value)}">{esc(value)}</time></p>'
+
+
+def add_publication_date(path, value):
+    markup = path.read_text(encoding="utf-8")
+    markup, count = re.subn(
+        r"</h1>", lambda heading: heading[0] + published_date_html(value),
+        markup, count=1, flags=re.IGNORECASE,
+    )
+    if count != 1:
+        raise ValueError(f"Publication date has no heading in {path}")
+    path.write_text(markup, encoding="utf-8")
+
+
 def render_guide(guide, base):
     title = guide.get("page_title", guide["title"])
     comparison = ""
@@ -120,7 +137,7 @@ def render_guide(guide, base):
         "@context":"https://schema.org", "@type":"FAQPage",
         "mainEntity":[{"@type":"Question", "name":item[0], "acceptedAnswer":{"@type":"Answer", "text":re.sub(r"<[^>]+>", "", item[1])}} for item in guide["faqs"]]
     }
-    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
+    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "datePublished":guide["date"], "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
     schema = faq_schema if guide.get("faq_schema") else article_schema
     video = ""
     video_info = {
@@ -427,9 +444,9 @@ def main():
         (folder / "index.html").write_text(
             page(title, article["description"], canonical, body), encoding="utf-8"
         )
+        add_publication_date(folder / "index.html", article["date"])
         urls.append(canonical)
 
-    lastmod = date.today().isoformat()
     for canonical_path in dict.fromkeys(canonical_map.values()):
         archive = ROOT / "preserved-guides" / canonical_path.strip("/") / "index.html"
         if archive.is_file():
@@ -440,12 +457,12 @@ def main():
             if canonical_url not in urls:
                 urls.append(canonical_url)
     uber_guides = GUIDES.with_name("uber_eats_guides.json")
-    if uber_guides.is_file():
-        for guide in json.loads(uber_guides.read_text(encoding="utf-8")):
-            target = OUT / guide["slug"]
-            target.mkdir(parents=True, exist_ok=True)
-            (target / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
-            urls.append(f'{base}/{guide["slug"]}/')
+    uber_articles = json.loads(uber_guides.read_text(encoding="utf-8")) if uber_guides.is_file() else []
+    for guide in uber_articles:
+        target = OUT / guide["slug"]
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
+        urls.append(f'{base}/{guide["slug"]}/')
     cost_source = CONFIG.parent.parent / "preserved-guides" / "dashpass-cost"
     if cost_source.is_dir():
         cost_target = OUT / "dashpass-cost"
@@ -457,10 +474,18 @@ def main():
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
     validate_homepage()
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f'<url><loc>{esc(url)}</loc>{f"<lastmod>{esc(lastmod)}</lastmod>" if lastmod else ""}</url>' for url in urls) + '</urlset>\n'
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    sitemap += "".join(f'<url><loc>{esc(url)}</loc></url>' for url in urls) + '</urlset>\n'
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (OUT / "robots.txt").write_text(f'User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-train=no\nSitemap: {base}/sitemap.xml\n', encoding="utf-8")
     publish_agent_resources(OUT, base, brand, guides)
+    publication_dates = GUIDES.with_name("page_dates.json")
+    if publication_dates.is_file():
+        for path, entry in json.loads(publication_dates.read_text(encoding="utf-8")).items():
+            add_publication_date(OUT / path, entry["date"])
+    for article in guides + uber_articles:
+        add_publication_date(OUT / article["slug"] / "index.html", article["date"])
     for archive in (ROOT / "preserved-guides").glob("*.md"):
         shutil.copyfile(archive, OUT / "ai" / "markdown" / archive.name)
     print(f"Built {len(urls)} indexable URLs ({len(guides)} DoorDash guides); generated {len(all_active)} offers")

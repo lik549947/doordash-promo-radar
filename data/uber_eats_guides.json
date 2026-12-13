@@ -1,6 +1,7 @@
 [
   {
     "slug": "uber-eats/promo-code",
+    "date": "2026-12-13",
     "title": "Uber Eats Promo Code: Find and Verify Your Coupon",
     "description": "Check which Uber Eats coupons apply to your account and compare the actual checkout totals before you place an order.",
     "answer": "<strong>For a U.S. Uber Eats promo code, open Account \u2192 Promotions and check what is available to your account.</strong> Add an eligible code before ordering, then confirm the discount in checkout. A saved code can still fail the terms for your current basket.",
@@ -74,6 +75,7 @@
   },
   {
     "slug": "uber-eats/existing-users",
+    "date": "2026-12-13",
     "title": "Uber Eats Promo Code for Existing Users: Check Your Account Offer",
     "description": "See where returning US Uber Eats customers can find targeted coupons and verify the receiving account, order date and checkout discount.",
     "answer": "<strong>Yes, existing U.S. Uber Eats users can receive account-specific offers.</strong> Check Account \u2192 Promotions and your Uber Eats email or app notifications. Open the offer on the account that received it, match its terms to your order, and confirm its name in checkout before you pay. We did not verify a public code that works for every returning customer.",
@@ -115,6 +117,7 @@
   },
   {
     "slug": "uber-eats/first-order-promo",
+    "date": "2026-12-13",
     "title": "Uber Eats First Order Promo: Does Your Order Qualify?",
     "description": "Check where to find a U.S. Uber Eats first-order promo and what a canceled order, prior pickup, or account change means for eligibility.",
     "answer": "<strong>U.S. new customers may get an Uber Eats first order promo in Account \u2192 Promotions or through an eligible invitation.</strong> Confirm that the named offer reduces your total before placing your order. We found no universal U.S. first-order code on Uber's public promo page.",
@@ -168,6 +171,7 @@
   },
   {
     "slug": "uber-eats/free-delivery-promo",
+    "date": "2026-12-13",
     "title": "Uber Eats Free Delivery Promo: Check Your Delivery Fee",
     "description": "Check when Uber One or a participating store offer waives the Uber Eats delivery fee, and how to verify it alongside a store discount.",
     "answer": "<strong>Get free delivery through an eligible Uber One order or a participating-store offer, then check the Delivery Fee line before placing your order.</strong> An Uber Eats free delivery promo can waive the delivery charge while service fees, taxes, and optional charges still appear.",
@@ -217,6 +221,7 @@
   },
   {
     "slug": "uber-eats/promo-code-not-working",
+    "date": "2026-12-13",
     "title": "Uber Eats Promo Code Not Working? Find Where It Fails",
     "description": "Start in Uber Eats Promotions and follow the decision table to find whether offer dates, account eligibility, the basket or checkout selection blocked your code.",
     "answer": "<strong>If your Uber Eats promo code is not working, start in Account \u2192 Promotions and open the offer details.</strong> Check three likely categories: the offer is outside its dates, your account does not qualify, or the order misses the offer terms. If those checks pass, see which promo checkout actually selected. Uber\u2019s public help lists these causes without ranking how often they occur.",
@@ -254,6 +259,7 @@
   },
   {
     "slug": "uber-eats/uber-one-promo",
+    "date": "2026-12-13",
     "title": "Uber Eats Uber One Promo: Check Your Membership Offer",
     "description": "Find your Uber One membership offer, verify the trial and renewal in Manage Membership, and check whether an account promo also applies to your order.",
     "answer": "<strong>To claim an Uber Eats Uber One promo, sign in and open Account \u2192 Uber One, or follow the official offer sent to you.</strong> Accept the offer if your account qualifies, then open Manage Membership to confirm the membership is active and check the next billing date. If you see only a paid enrollment offer, a trial is unconfirmed for your account.",
@@ -298,6 +304,7 @@
   },
   {
     "slug": "uber-eats/student-discount",
+    "date": "2026-12-13",
     "title": "Uber Eats Student Discount: Check U.S. Eligibility",
     "description": "See who qualifies for Uber One for Students in the U.S., where to verify enrollment, and what happens when Uber cannot confirm your status.",
     "answer": "<strong>For the U.S. Uber Eats student discount, you must be 18 or older, currently enrolled at an accredited college or university, and verified through Uber.</strong> In Uber Eats, open Account \u2192 Uber One \u2192 Continue \u2192 Student to apply. Return to Uber One in the same account to check whether the student plan is active or Uber has asked for more information.",
@@ -342,6 +349,7 @@
   },
   {
     "slug": "uber-eats/grocery-promo",
+    "date": "2026-12-13",
     "title": "Uber Eats Grocery Promo: Check the Final Receipt",
     "description": "See whether an Uber Eats grocery promo survives substitutions, actual weights or out-of-stock items, and what to check on the final receipt.",
     "answer": "<strong>An Uber Eats grocery promo applies when the order meets that offer\u2019s terms: check for the discount in checkout before ordering, then confirm it on the final receipt.</strong> Checkout shows the offer on your original basket. Grocery Help says a minimum-based rebate can disappear if the final order falls below its qualifying minimum.",
@@ -394,6 +402,7 @@
   },
   {
     "slug": "uber-eats/uber-one-free-trial",
+    "date": "2026-12-13",
     "title": "Uber One Free Trial: Eligibility, End Date and Charges",
     "description": "Check if your U.S. Uber One account has a free trial, find its end date, and compare your renewal or cancellation status with any charge.",
     "answer": "<strong>To start an Uber One free trial in the U.S., open Account \u2192 Uber One and accept the trial only if Uber shows it on your eligible account.</strong> The public offer is for eligible first-time members, with an exception for people who receive a rejoin offer. Confirm the trial and its dates on your signed-in membership screen.",
@@ -446,6 +455,7 @@
   },
   {
     "slug": "uber-eats/pickup-promo",
+    "date": "2026-12-13",
     "title": "Uber Eats Pick Up Code: Apply It to Your Pickup Cart",
     "description": "Select Pickup before applying a code, then confirm the pickup discount, qualifying subtotal and any Uber One benefit in your Uber Eats cart.",
     "answer": "<strong>Yes, you can use an Uber Eats pick up code if the offer allows pickup: select Pickup before applying the code to your cart, then check the discount before placing the order.</strong> A code saved in your account can still be ineligible for the cart you submit. If you already tried it in Delivery mode, switch to Pickup and verify it again in the rebuilt cart.",
