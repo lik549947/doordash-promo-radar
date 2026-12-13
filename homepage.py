@@ -29,61 +29,47 @@ def brand_guide(name, entry):
     )
 
 
-FEATURED = (
-    ("doordash-discount-code", "Current DoorDash discounts"),
-    ("doordash-promo-code", "Find a promo code"),
-    ("doordash-deals", "Compare DoorDash deals"),
-    ("doordash-promo-code-existing-users", "Existing-user offers"),
-    ("doordash-first-order-promo", "First-order offers"),
-    ("doordash-free-delivery-promo", "Free delivery &amp; fees"),
-    ("doordash-promo-code-not-working", "Rejected code"),
-    ("doordash-coupon-code-vs-gift-card", "Coupon or gift card?"),
-)
+HOME_BRANDS = ("doordash", "ubereats", "subway", "dominos")
 
 
-def homepage(brand, guides, providers, sources):
-    available = {g["slug"] for g in guides}
-    links = "".join(f'<li><a href="/{slug}/">{label}</a></li>' for slug, label in FEATURED if slug in available)
-    topics = (
-        f'<nav aria-labelledby="guide-heading"><h2 id="guide-heading">DoorDash guides</h2>'
-        f'<ul class="featured-guides">{links}</ul>'
-        '<p class="all-guides"><a href="/doordash-promo-guides/">Browse all DoorDash guides</a></p></nav>'
-        if links else ""
-    )
+def guide_list(guides, *, descriptions=False):
+    rows = []
+    for guide in guides:
+        path = escape(guide["path"] if "path" in guide else f'/{guide["slug"]}/', quote=True)
+        title = escape(guide["title"])
+        detail = f' — {escape(guide["description"])}' if descriptions else ""
+        rows.append(f'<li><a href="{path}">{title}</a>{detail}</li>')
+    return f'<ul>{"".join(rows)}</ul>' if rows else ""
+
+
+def homepage(brand, providers, sources, guides_by_brand):
     cards = []
     for provider in providers:
         slug = provider["slug"]
-        entry = sources.get(slug)
-        name = escape(provider["name"])
-        if not entry:
-            if provider.get("source_url"):
-                destination = escape(provider["source_url"], quote=True)
-                cards.append(f'<article class="card brand-source"><h3>{name}</h3><p><a href="{destination}">Official offers</a></p></article>')
+        if slug not in HOME_BRANDS:
             continue
-        checked = entry.get("checked")
-        checked_note = f' <span class="muted">· Source checked {checked_date(checked)}</span>' if checked else ""
-        article = entry.get("guide")
-        path = article if article in available else slug
-        cards.append(
-            f'<article class="card brand-source"><h3>{name}</h3><p>{escape(entry["summary"])}</p>'
-            f'<p>{source_link(entry)}{checked_note}</p>'
-            f'<p><a href="/{path}/">How to check {name} offers</a></p></article>'
+        name = escape(provider["name"])
+        entry = sources.get(slug)
+        official = (
+            f'<p>{escape(entry["summary"])}</p><p>{source_link(entry)}</p>'
+            if entry else ""
         )
-    latest = "".join(
-        f'<p><a href="/{escape(g["slug"])}/">{escape(g["home_anchor"])}</a> — {escape(g["title"])}</p>'
-        for g in guides if g.get("home_anchor")
-    )
-    brand_section = (
-        '<section aria-labelledby="brand-heading"><h2 id="brand-heading">Official offers by brand</h2>'
-        f'<div class="grid">{"".join(cards)}</div></section>' if cards else ""
-    )
+        directory = (
+            '<p><a href="/doordash-promo-guides/">Browse DoorDash guides</a></p>'
+            if slug == "doordash" else ""
+        )
+        children = guide_list(guides_by_brand.get(slug, ()))
+        cards.append(
+            f'<article class="card brand-source"><h3><a href="/{slug}/">{name}</a></h3>'
+            f'{official}{directory}{children}</article>'
+        )
     return (
         f'<section class="intro home-intro"><h1>{escape(brand)}</h1>'
         '<p>Find official offers and check which ones apply to your order. '
         'Guides cite brand sources. We never guess codes or prices.</p>'
-        f'{topics}'
         '<h2>Check an offer before you pay</h2>'
         '<p>Check the official terms for expiry, location, eligibility and minimum spend. '
-        'Apply the offer and verify your checkout total.</p>'
-        f'</section>{latest}{brand_section}'
+        'Apply the offer and verify your checkout total.</p></section>'
+        '<section aria-labelledby="brand-heading"><h2 id="brand-heading">Food delivery and pickup guides</h2>'
+        f'<div class="grid">{"".join(cards)}</div></section>'
     )

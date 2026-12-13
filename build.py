@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from agent_resources import publish_agent_resources
-from homepage import brand_guide, homepage, read_brand_guides
+from homepage import HOME_BRANDS, brand_guide, guide_list, homepage, read_brand_guides
 
 import html
 import json
@@ -293,6 +293,8 @@ def main():
 
     brand_config = read_brand_guides(ROOT / "data" / "brand_offer_guides.json")
     brand_sources = brand_config["brands"]
+    uber_guides = GUIDES.with_name("uber_eats_guides.json")
+    uber_articles = json.loads(uber_guides.read_text(encoding="utf-8")) if uber_guides.is_file() else []
     all_active = []
     active_by_provider = {}
     for provider in providers:
@@ -332,8 +334,23 @@ def main():
             if not offers:
                 body = f'<h1>{esc(provider["name"])} official offers</h1>'
             body += brand_guide(provider["name"], guide)
+        is_uber_directory = provider["slug"] == "ubereats" and bool(uber_articles)
+        if is_uber_directory:
+            body = (
+                '<h1>Uber Eats guides</h1><section class="card"><h2>Find the guide for your order</h2>'
+                f'{guide_list(uber_articles, descriptions=True)}</section>'
+                + (brand_guide(provider["name"], guide) if guide else "")
+            )
         (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
-        (OUT / provider["slug"] / "index.html").write_text(page(f'{provider["name"]} Official Offers | Promo Radar', f'Official {provider["name"]} offer source and currently verified offers.', f'{base}/{provider["slug"]}/', body, jsonld, noindex=not offers), encoding="utf-8")
+        title = "Uber Eats Guides | Promo Radar" if is_uber_directory else f'{provider["name"]} Official Offers | Promo Radar'
+        description = (
+            "Find the Uber Eats guide for promo codes, eligibility, checkout, pickup and membership."
+            if is_uber_directory else f'Official {provider["name"]} offer source and currently verified offers.'
+        )
+        (OUT / provider["slug"] / "index.html").write_text(
+            page(title, description, f'{base}/{provider["slug"]}/', body, jsonld, noindex=not (offers or is_uber_directory)),
+            encoding="utf-8",
+        )
 
     guides = json.loads(GUIDES.read_text(encoding="utf-8")) if GUIDES.exists() else []
     canonical_map = json.loads((ROOT / "canonical-map.json").read_text(encoding="utf-8"))
@@ -358,16 +375,6 @@ def main():
         (folder / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
         if filename := guide.get("comparison_file"):
             shutil.copyfile(ROOT / "guide_downloads" / guide["slug"] / filename, folder / filename)
-    home_body = homepage(brand, guides, providers, brand_sources)
-    listed = [p for p in providers if p["slug"] in brand_sources]
-    (OUT / "index.html").write_text(page(
-        f"{brand} | Official Offers and Promo Guides",
-        "Find official brand offers and check eligibility and checkout totals with source-linked Promo Radar guides.",
-        base + "/", home_body, {"@context": "https://schema.org", "@type": "ItemList",
-                                 "itemListElement": [
-                                     {"@type": "ListItem", "position": i,
-                                      "url": f'{base}/{p["slug"]}/', "name": p["name"]}
-                                     for i, p in enumerate(listed, 1)]}), encoding="utf-8")
 
     (OUT / "compare" ).mkdir(exist_ok=True)
     compare = '<h1>Compare verified offers</h1><p>Only offer information present in an official source is shown.</p>'
@@ -423,7 +430,8 @@ def main():
         (folder / "index.html").write_text(page(f"{title} | {brand}", description, canonical, body), encoding="utf-8")
         info_urls.append(canonical)
 
-    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"])] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
+    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"]) or (p["slug"] == "ubereats" and uber_articles)] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
+    archived_doordash = []
     refund_source = GUIDES.with_name("dashpass-pickup-refund.json")
     if refund_source.is_file():
         article = json.loads(refund_source.read_text(encoding="utf-8"))
@@ -445,6 +453,7 @@ def main():
             page(title, article["description"], canonical, body), encoding="utf-8"
         )
         add_publication_date(folder / "index.html", article["date"])
+        archived_doordash.append(article)
         urls.append(canonical)
 
     for canonical_path in dict.fromkeys(canonical_map.values()):
@@ -453,11 +462,15 @@ def main():
             target = OUT / canonical_path.strip("/") / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(archive, target)
+            title = re.search(r"<h1[^>]*>(.*?)</h1>", archive.read_text(encoding="utf-8"), re.S)
+            if title:
+                archived_doordash.append({
+                    "slug": canonical_path.strip("/"),
+                    "title": html.unescape(re.sub(r"<[^>]+>", "", title[1])),
+                })
             canonical_url = base + canonical_path
             if canonical_url not in urls:
                 urls.append(canonical_url)
-    uber_guides = GUIDES.with_name("uber_eats_guides.json")
-    uber_articles = json.loads(uber_guides.read_text(encoding="utf-8")) if uber_guides.is_file() else []
     for guide in uber_articles:
         target = OUT / guide["slug"]
         target.mkdir(parents=True, exist_ok=True)
@@ -470,6 +483,26 @@ def main():
         shutil.copyfile(cost_source / "index.html", cost_target / "index.html")
         shutil.copyfile(cost_source / "comparison.html", cost_target / "comparison" / "index.html")
         urls.extend((base + "/dashpass-cost/", base + "/dashpass-cost/comparison.html"))
+        archived_doordash.append({"slug": "dashpass-cost", "title": "DashPass Cost: Compare Plans and Net Savings"})
+    comparisons = [
+        {"path": f'/{g["slug"]}/{g["comparison_file"]}', "title": f'{g["title"]} — printable comparison'}
+        for g in guides if g.get("comparison_file", "").endswith(".html")
+    ]
+    if cost_source.is_dir():
+        comparisons.append({"path": "/dashpass-cost/comparison.html", "title": "DashPass Cost — printable comparison"})
+    home_body = homepage(brand, providers, brand_sources, {
+        "doordash": [*guides, *archived_doordash, *comparisons],
+        "ubereats": uber_articles,
+    })
+    listed = [p for p in providers if p["slug"] in HOME_BRANDS]
+    (OUT / "index.html").write_text(page(
+        f"{brand} | Official Offers and Promo Guides",
+        "Find official brand offers and check eligibility and checkout totals with source-linked Promo Radar guides.",
+        base + "/", home_body, {"@context": "https://schema.org", "@type": "ItemList",
+                                 "itemListElement": [
+                                     {"@type": "ListItem", "position": i,
+                                      "url": f'{base}/{p["slug"]}/', "name": p["name"]}
+                                     for i, p in enumerate(listed, 1)]}), encoding="utf-8")
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

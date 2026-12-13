@@ -40,7 +40,7 @@ fixture | Fixture Provider | https://fixture.example/ | https://fixture.example/
             home_page = (output / "index.html").read_text(encoding="utf-8")
             sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("Fixture Provider official offers", provider_page)
-            self.assertIn("Fixture Provider", home_page)
+            self.assertNotIn("Fixture Provider", home_page)
             self.assertEqual(sitemap.count("<loc>"), 8)
             for path in (
                 "doordash-late-delivery",
