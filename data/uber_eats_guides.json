@@ -32,6 +32,10 @@
       [
         "Diagnose a rejected code",
         "<p>If checkout still leaves out your discount, follow the <a href=\"/uber-eats/promo-code-not-working/\">Uber Eats promo code decision table</a> to see where it stops.</p>"
+      ],
+      [
+        "Uber One membership offers",
+        "<p>Looking for a subscription offer? See the <a href=\"/uber-eats/uber-one-promo/\">Uber Eats Uber One promo</a> guide to verify your trial, renewal and member pricing.</p>"
       ]
     ],
     "faqs": [
@@ -227,6 +231,50 @@
       ],
       [
         "Uber Help: selecting a promo and scheduled-order expiry",
+        "https://help.uber.com/en/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/uber-one-promo",
+    "title": "Uber Eats Uber One Promo: Check Your Membership Offer",
+    "description": "Find your Uber One membership offer, verify the trial and renewal in Manage Membership, and check whether an account promo also applies to your order.",
+    "answer": "<strong>To claim an Uber Eats Uber One promo, sign in and open Account \u2192 Uber One, or follow the official offer sent to you.</strong> Accept the offer if your account qualifies, then open Manage Membership to confirm the membership is active and check the next billing date. If you see only a paid enrollment offer, a trial is unconfirmed for your account.",
+    "sections": [
+      [
+        "Check the offer before you enroll",
+        "<p>Uber\u2019s U.S. membership page advertises a four-week trial for eligible first-time members, checked December 13, 2026. Returning members should look for an offer to rejoin. The U.S. terms limit a trial or promotional subscription to one per user and leave eligibility to Uber. Use the duration, rate and billing cycle displayed in your signed-in offer when deciding whether to enroll.</p><p>Before accepting, record the offer end date and the rate that will apply afterward. After accepting, check the renewal day in Manage Membership. The U.S. terms allow Uber to charge up to 24 hours before the renewal day, checked December 13, 2026. If a partner offer has separate terms, read its end and billing conditions before relying on the general renewal rule.</p>"
+      ],
+      [
+        "Tell a current membership offer from a queued one",
+        "<p>Use the membership hub to check which offer is active now. If a second offer is queued, write its start separately from the current renewal date. Under Uber\u2019s U.S. terms, a queued membership-fee offer can start when the current one ends if the membership remains active. A card-linked offer also requires that card to remain valid and on the account at the start. An employer-linked offer requires you to remain employed by that employer at the start.</p><p>When the current offer ends, reopen Manage Membership. Compare the newly displayed offer with the one you expected. If the hub only shows the standard renewal terms and you cannot confirm the queued offer is active, treat the discounted renewal as unconfirmed and ask Uber about that offer before relying on it.</p>"
+      ],
+      [
+        "Choose between ending and pausing membership",
+        "<p>To cancel, use the Uber app you enrolled in, open Uber One \u2192 Manage Membership \u2192 End membership, then confirm. Check the effective date before leaving that screen. Uber\u2019s U.S. terms generally keep paid benefits through the current billing cycle and end ordinary free-trial benefits immediately when you cancel. The terms give a separate rule for trials acquired through a third-party offer, which can retain benefits through that offer\u2019s end.</p><p>For an eligible monthly plan, open Manage Membership and look for the pause option. Uber excludes free trials and partner-sponsored offers from pausing. A pause starts when the current cycle ends, suspends member benefits and member-specific promos, and automatically renews the membership when the pause expires. Check the displayed resume date if you intend to avoid another charge.</p>"
+      ],
+      [
+        "Verify member pricing and an account code in the order checkout",
+        "<p>A membership-fee offer changes your subscription bill. An account promo applies to a qualifying order. Uber\u2019s U.S. membership terms allow Uber to permit some benefits to combine with other offers. They do not establish a universal priority between a member price and an account code.</p><p>Before placing the order, expand the checkout price breakdown and promo details. Check the member price or benefit shown for that basket, then select the eligible account code if checkout offers that choice. Reopen the same breakdown. If both the member benefit and the named code still appear, both are reflected in that quote. If one disappears, record which one. If the app does not identify both savings separately, leave the combination unconfirmed. Use the displayed checkout result for that order.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber One U.S. sign-up and eligibility",
+        "https://www.uber.com/us/en/uber-one/"
+      ],
+      [
+        "Uber U.S. terms: renewals, cancellation, pauses, and queued offers",
+        "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ],
+      [
+        "Uber Help: membership pause controls",
+        "https://help.uber.com/ubereats/restaurants/article/pause-membership-faq?nodeId=99557e36-0248-4a39-9794-96073b473c6e"
+      ],
+      [
+        "Uber Help: choosing an account promo at checkout",
         "https://help.uber.com/en/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
       ]
     ],
