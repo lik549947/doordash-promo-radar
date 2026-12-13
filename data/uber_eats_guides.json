@@ -28,6 +28,10 @@
       [
         "Free delivery and checkout fees",
         "<p>Trying to waive the delivery charge? Check the <a href=\"/uber-eats/free-delivery-promo/\">Uber Eats free delivery promo</a> rules for your store and address.</p>"
+      ],
+      [
+        "Diagnose a rejected code",
+        "<p>If checkout still leaves out your discount, follow the <a href=\"/uber-eats/promo-code-not-working/\">Uber Eats promo code decision table</a> to see where it stops.</p>"
       ]
     ],
     "faqs": [
@@ -187,6 +191,43 @@
       [
         "Uber Help: order fees",
         "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/promo-code-not-working",
+    "title": "Uber Eats Promo Code Not Working? Find Where It Fails",
+    "description": "Start in Uber Eats Promotions and follow the decision table to find whether offer dates, account eligibility, the basket or checkout selection blocked your code.",
+    "answer": "<strong>If your Uber Eats promo code is not working, start in Account \u2192 Promotions and open the offer details.</strong> Check three likely categories: the offer is outside its dates, your account does not qualify, or the order misses the offer terms. If those checks pass, see which promo checkout actually selected. Uber\u2019s public help lists these causes without ranking how often they occur.",
+    "sections": [
+      [
+        "Follow the checks in order",
+        "<div class=\"table-scroll\"><table class=\"offer-table\" aria-label=\"Promo code decision sequence\"><thead><tr><th scope=\"col\">Step</th><th scope=\"col\">Screen and what to check</th><th scope=\"col\">If you find a mismatch</th><th scope=\"col\">If the check passes</th></tr></thead><tbody><tr><td data-label=\"Step\"><strong>1. Offer window</strong></td><td data-label=\"Screen and what to check\">In Account \u2192 Promotions, open the exact offer and read its dates. If the order is scheduled, compare the scheduled date with the offer\u2019s expiry.</td><td data-label=\"If you find a mismatch\">The offer is expired, outside its stated window, or the code expires on the scheduled order date. Stop: the offer window does not cover this order.</td><td data-label=\"If the check passes\">The displayed dates cover the order. Go to step 2. If the dates are missing, stop at this step with the window unconfirmed.</td></tr><tr><td data-label=\"Step\"><strong>2. Account eligibility</strong></td><td data-label=\"Screen and what to check\">Read the eligible customer type in the offer. For a targeted email, compare the recipient address with the address on the signed-in account.</td><td data-label=\"If you find a mismatch\">The offer is for a different customer type or was sent to another account. Stop: this account does not meet the offer terms.</td><td data-label=\"If the check passes\">The signed-in account matches the terms and, where applicable, received the offer. Go to step 3.</td></tr><tr><td data-label=\"Step\"><strong>3. Store and items</strong></td><td data-label=\"Screen and what to check\">Open the offer\u2019s store or item restrictions and compare them with the exact store and items in your cart. Check the delivery location if the offer restricts it.</td><td data-label=\"If you find a mismatch\">The location, merchant, or required item is excluded. Stop: this basket does not meet the participation rule.</td><td data-label=\"If the check passes\">The store, required items and location match the terms. Go to step 4. If the restrictions are unavailable, stop with participation unconfirmed.</td></tr><tr><td data-label=\"Step\"><strong>4. Qualifying subtotal</strong></td><td data-label=\"Screen and what to check\">Compare the minimum in the promo details with the subtotal defined by that offer. Use the amount the offer counts rather than assuming the final checkout total qualifies.</td><td data-label=\"If you find a mismatch\">The qualifying subtotal is below the stated minimum. Stop: this basket misses the minimum. If the app does not show which amount counts, record the minimum as unconfirmed.</td><td data-label=\"If the check passes\">The qualifying amount meets the stated minimum, or the offer terms list no minimum. Go to step 5.</td></tr><tr><td data-label=\"Step\"><strong>5. Promo selected at checkout</strong></td><td data-label=\"Screen and what to check\">Open the checkout promo details and compare the selected offer name with the code you intended to use. If the app lets you select that code, reread the charge breakdown after selecting it.</td><td data-label=\"If you find a mismatch\">A different account promo is selected. If changing the selection makes your discount appear, stop: the other promo had been selected. If only a store deal is shown and the requested code remains absent, stop with the cause unconfirmed unless checkout explicitly identifies a conflict.</td><td data-label=\"If the check passes\">If the intended offer appears in the charge breakdown, stop: the code applied. If it is missing after the earlier checks, stop: the app has not shown why it failed. Use Uber Help\u2019s promo form with the last confirmed step.</td></tr></tbody></table></div>"
+      ],
+      [
+        "If you already placed the order",
+        "<p>Open Past promotions and the receipt for that order. Match the promo name to the charge breakdown. If the app shows that you added the promo before ordering and the receipt still lacks the discount, use the official promo support form. Tell support the last check you could confirm and what was missing. Uber says a code cannot be added after the order is placed.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does a discount in the total prove my code worked?",
+        "Check the promo name. A reduced total can reflect a different offer. If checkout does not name your code or show its discount, record it as unconfirmed."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Help: promo code did not apply",
+        "https://help.uber.com/en/ubereats/restaurants/article/promo-code-didnt-apply/?nodeId=9c86131e-8ca3-4b4e-be03-c1c1f06c391b"
+      ],
+      [
+        "Uber Help: promo terms and account-specific offers",
+        "https://help.uber.com/en/ubereats/stores/article/how-do-promo-codes-work?nodeId=4d2fbfe2-63b8-47d7-b81c-1b173174e2b7"
+      ],
+      [
+        "Uber Help: selecting a promo and scheduled-order expiry",
+        "https://help.uber.com/en/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
       ]
     ],
     "checked_at": "2026-12-13"
