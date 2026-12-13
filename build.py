@@ -183,12 +183,17 @@ def render_guide(guide, base):
     else:
         hub_path, hub_label = "/doordash-promo-guides/", "DoorDash promo guides"
     hub_footer = hub_label if guide["slug"].startswith("uber-eats/") else "Browse all DoorDash promo guides"
-    body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="{hub_path}">{hub_label}</a></nav>'
+    breadcrumbs = f'<a href="/">Home</a> / <a href="{hub_path}">{hub_label}</a>'
+    footer_link = f'<p><a href="{hub_path}">{hub_footer}</a></p>'
+    if guide["slug"] == "uber-eats/referral-code":
+        breadcrumbs = '<a href="/">Home</a> / Uber Eats'
+        footer_link = ""
+    body = (f'<nav class="breadcrumbs">{breadcrumbs}</nav>'
         f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}{guide.get("answer_table", "")}</section>'
         f'{comparison}{video}'
         f'{review_note}'
         f'{offer_table}{sections}{source_section}{faq_section}'
-        f'<p><a href="{hub_path}">{hub_footer}</a></p>')
+        f'{footer_link}')
     canonical = f'{base}/{guide["slug"]}/'
     return page(guide.get("seo_title", title + " | Promo Radar"),
                 guide.get("seo_description", guide["description"]), canonical, body, schema,
