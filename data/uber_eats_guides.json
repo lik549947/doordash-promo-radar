@@ -40,6 +40,10 @@
       [
         "Student membership eligibility",
         "<p>Currently enrolled? See the <a href=\"/uber-eats/student-discount/\">Uber Eats student discount</a> guide for the U.S. application and reverification rules.</p>"
+      ],
+      [
+        "Grocery promotions after shopping",
+        "<p>Did substitutions or a weight change alter your order? Check the <a href=\"/uber-eats/grocery-promo/\">Uber Eats grocery promo</a> guide against your final receipt.</p>"
       ]
     ],
     "faqs": [
@@ -324,6 +328,58 @@
       [
         "Uber Help: account-specific promotion rules",
         "https://help.uber.com/en/ubereats/stores/article/how-do-promo-codes-work?nodeId=4d2fbfe2-63b8-47d7-b81c-1b173174e2b7"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/grocery-promo",
+    "title": "Uber Eats Grocery Promo: Check the Final Receipt",
+    "description": "See whether an Uber Eats grocery promo survives substitutions, actual weights or out-of-stock items, and what to check on the final receipt.",
+    "answer": "<strong>An Uber Eats grocery promo applies when the order meets that offer\u2019s terms: check for the discount in checkout before ordering, then confirm it on the final receipt.</strong> Checkout shows the offer on your original basket. Grocery Help says a minimum-based rebate can disappear if the final order falls below its qualifying minimum.",
+    "sections": [
+      [
+        "When a replacement changes an item discount",
+        "<p>Open the adjustment in order tracking while the shop is in progress. After delivery, open the receipt and compare the original item with the replacement\u2019s final line. Uber says merchant discounts on specific items or bulk purchases may not carry over to replacements. If your replacement is billed without the item discount but the receipt still lists your order-level promo, those are two different outcomes: the item saving disappeared and the order promo remained. If the receipt does not show which line received the saving, mark the item discount unconfirmed.</p>"
+      ],
+      [
+        "When produce or meat is priced by weight",
+        "<p>Compare the estimate for the item when you submitted the order with the final amount on its receipt line. A different weight, package or in-store price can change that amount. For a grocery rebate that depends on the final qualifying amount, compare the fulfilled basket with the minimum stated in the offer. If the final qualifying amount is below the minimum, the original estimate does not preserve the rebate. If the receipt gives only an order total and the offer does not identify which items count, you can confirm the weight adjustment but cannot establish a threshold failure from that total alone.</p>"
+      ],
+      [
+        "When an out-of-stock item is removed or refunded",
+        "<p>Check whether the unavailable item was removed during fulfillment or refunded separately after the order settled. For removals during shopping, use the adjusted order and final receipt: Uber\u2019s grocery guidance says the actual items received determine the final order price, and a minimum-based rebate can fall away. For a separate refund after settlement, compare the receipt and the refund details. The public sources checked do not establish a universal rule for recalculating the promo after a later refund. If the original receipt shows the discount and the refund record does not identify a promo reversal, leave any recalculation unconfirmed.</p>"
+      ],
+      [
+        "When a grocery promo and an Uber One benefit both appear",
+        "<p>Open the checkout price breakdown and identify the grocery promo and any labelled member adjustment separately. Uber\u2019s U.S. terms let it permit some membership benefits to combine with other offers. They do not publish a grocery-specific priority between an order promo and a membership adjustment. After substitutions or shortages, check the final receipt for both lines again. If both appear, both are reflected in the settled total. If only one appears, the missing line is unconfirmed unless the order details identify what happened.</p>"
+      ],
+      [
+        "If the offer expires or drops off",
+        "<p>First open the saved offer\u2019s terms and compare its expiry and any stated order time condition with your order details. Then compare the original checkout, shopping adjustments and final receipt. If the adjusted receipt does not explain the missing promo, open Uber Eats Help for that order and report the promo name and relevant receipt lines. If you were charged for an item you never received, use the item issue option and identify that item separately. Uber Help says an order promo cannot be added after placement, so ask support to review the original application or adjustment.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: grocery orders and final-price promo eligibility",
+        "https://help.uber.com/ubereats/restaurants/article/issue-with-grocery-order?nodeId=046991ff-590f-4064-a52c-2859b1158503"
+      ],
+      [
+        "Uber Eats Help: replacements, weight changes and receipt adjustments",
+        "https://help.uber.com/ubereats/stores/article/i-have-a-price-adjustment-issue?nodeId=64868650-8bd0-4de0-9e59-adee1734dafb"
+      ],
+      [
+        "Uber U.S. membership terms: combining offers",
+        "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ],
+      [
+        "Uber Eats Help: promo did not apply",
+        "https://help.uber.com/en/ubereats/restaurants/article/promo-code-didnt-apply/?nodeId=9c86131e-8ca3-4b4e-be03-c1c1f06c391b"
+      ],
+      [
+        "Uber Eats Help: missing or incorrect items",
+        "https://help.uber.com/en/ubereats/stores/article/request-this-refund-on-the-uber-eats-app?nodeId=0951fe39-af6f-4478-b20a-bd902f1f57b5"
       ]
     ],
     "checked_at": "2026-12-13"
