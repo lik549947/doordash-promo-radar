@@ -48,6 +48,10 @@
       [
         "Uber One free trial dates",
         "<p>Considering a trial? Check the <a href=\"/uber-eats/uber-one-free-trial/\">Uber One free trial</a> guide for eligibility, end dates and first charges.</p>"
+      ],
+      [
+        "Pickup codes",
+        "<p>Collecting the order yourself? Check the <a href=\"/uber-eats/pickup-promo/\">Uber Eats pick up code</a> guide before applying a code to your pickup cart.</p>"
       ]
     ],
     "faqs": [
@@ -436,6 +440,50 @@
       [
         "Uber Help: unrecognized charges",
         "https://help.uber.com/riders/article/node?nodeId=fe547761-4384-42d4-8531-4cfb0e0e523e"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/pickup-promo",
+    "title": "Uber Eats Pick Up Code: Apply It to Your Pickup Cart",
+    "description": "Select Pickup before applying a code, then confirm the pickup discount, qualifying subtotal and any Uber One benefit in your Uber Eats cart.",
+    "answer": "<strong>Yes, you can use an Uber Eats pick up code if the offer allows pickup: select Pickup before applying the code to your cart, then check the discount before placing the order.</strong> A code saved in your account can still be ineligible for the cart you submit. If you already tried it in Delivery mode, switch to Pickup and verify it again in the rebuilt cart.",
+    "sections": [
+      [
+        "Tell a pickup saving from a fee that disappeared",
+        "<p>Start on the app\u2019s Pickup screen, choose the store location you will visit, and open the cart. Uber\u2019s Guest Checkout FAQ distinguishes pickup from delivery: it says pickup is exempt from the delivery and service fees it describes. Use that guidance for those fee lines and read the current signed-in checkout for any other charges. The public sources checked do not establish that every pickup fee or tax is waived.</p><p>When you switch from Delivery to Pickup, check the order mode and the discount details separately. A missing Delivery Fee line is consistent with collecting the order yourself. It does not confirm a pickup promo or turn a delivery-fee waiver into an item discount. If the total fell but no named offer appears, record the change as a pickup quote without a confirmed code saving.</p>"
+      ],
+      [
+        "Check what a pickup promo actually changed",
+        "<p>Once the cart shows Pickup and the correct store, open the promo details and apply the eligible code before submitting. If the offer is a merchant item deal, compare the affected item line; if it is an order discount, look for the named offer and its deduction in the order breakdown. Uber does not document a universal label for pickup-only discounts. If the app accepts the code into your account but checkout shows another offer, leave the intended code unconfirmed for this order.</p>"
+      ],
+      [
+        "Use the pickup quote for the minimum",
+        "<p>Open the offer\u2019s terms and match its minimum against the qualifying amount in the current Pickup cart before placing the order. The previous Delivery quote describes a different fulfillment mode. If you change the pickup location or edit the basket, reopen the promo details and check the quoted discount again. If the offer requires a subtotal but the terms do not say which discounted items count, the exact threshold basis remains unconfirmed. The displayed promo line tells you whether the offer is reflected in the current quote.</p>"
+      ],
+      [
+        "Check the pickup benefit in your own Uber One account",
+        "<p>Uber\u2019s U.S. membership page describes savings on eligible pickup orders that meet the stated subtotal requirement. Sign in to the membership account and look for a member adjustment in the Pickup checkout. A delivery-fee benefit has no delivery charge to offset here. If checkout shows a member adjustment and a separate promo, both are reflected in that quote. If it only shows the store discount or does not identify a member benefit, leave the membership saving unconfirmed for this cart.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: choose Pickup before building the order",
+        "https://help.uber.com/en/ubereats/restaurants/article/how-to-place-an-order-for-pickup?nodeId=51b6a2ab-4b92-4f1b-ad1e-53980e47b1e1"
+      ],
+      [
+        "Uber Help: pickup and delivery fees in Guest Checkout",
+        "https://help.uber.com/en/ubereats/restaurants/article/guest-checkout-faq?nodeId=55360f16-19bf-4c45-a411-5e2e9a47be1d"
+      ],
+      [
+        "Uber Help: apply a promo before submitting",
+        "https://help.uber.com/en/ubereats/stores/article/how-do-i-apply-a-promo-code?nodeId=314c9325-abcc-48be-b137-9f392a3def4c"
+      ],
+      [
+        "Uber One U.S.: pickup order savings",
+        "https://www.uber.com/us/en/uber-one/"
       ]
     ],
     "checked_at": "2026-12-13"
