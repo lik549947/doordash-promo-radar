@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "uber-eats/promo-code",
+    "title": "Uber Eats Promo Code: Find and Verify Your Coupon",
+    "description": "Check which Uber Eats coupons apply to your account and compare the actual checkout totals before you place an order.",
+    "answer": "<strong>For a U.S. Uber Eats promo code, open Account → Promotions and check what is available to your account.</strong> Add an eligible code before ordering, then confirm the discount in checkout. A saved code can still fail the terms for your current basket.",
+    "sections": [
+      [
+        "Find and apply an Uber Eats coupon",
+        "<p>Open Promotions to review active offers and their dates. If Uber Eats sent a code by email or in-app notification, check the account that received it and read any restrictions before applying it. Enter the code in Promotions and check your order summary before placing the order.</p>"
+      ],
+      [
+        "Compare what you would actually pay",
+        "<p>Keep the store, basket, address, delivery method, and tip unchanged. Record the final total with the first eligible account promo selected. Select the other promo if checkout offers you that choice, then record the new final total. Use the final totals to measure the difference. If the app does not let you pick both options separately, skip the comparison.</p><p>Illustration only: If the same basket shows a final total of $23.80 with one code and $25.10 with another, the first saves an extra $1.30 on that basket. These are sample checkout totals, not live offers. Recheck the total if you change the store or items.</p>"
+      ],
+      [
+        "If a saved code does not apply",
+        "<p>Check the offer against the delivery address, expiration date, account, store and basket. If a promotion has a subtotal requirement, compare the qualifying amount shown in the terms with your basket. Check whether a different promotion is selected and whether your existing choice affects the expected discount.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Can I add an Uber Eats promo after I place the order?",
+        "Apply it before placing the order. Uber says a promo cannot be applied afterward."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Help: How promo codes work",
+        "https://help.uber.com/ubereats/restaurants/article/ako-funguj%C3%BA-promo-k%C3%B3dy?nodeId=ad0d2531-ada6-4aa7-9b01-a17187399571"
+      ],
+      [
+        "Uber Help: Select a preferred promo code",
+        "https://help.uber.com/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  }
+]
