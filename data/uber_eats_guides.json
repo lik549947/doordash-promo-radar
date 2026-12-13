@@ -20,6 +20,10 @@
       [
         "Offers for returning customers",
         "<p>Already ordered before? See <a href=\"/uber-eats/existing-users/\">Uber Eats promo codes for existing users</a> to check a targeted offer.</p>"
+      ],
+      [
+        "First-order eligibility",
+        "<p>Ordering for the first time? Check whether your order qualifies for an <a href=\"/uber-eats/first-order-promo/\">Uber Eats first order promo</a>.</p>"
       ]
     ],
     "faqs": [
@@ -77,6 +81,59 @@
       [
         "Uber Help: preferred codes and scheduled-order restriction",
         "https://help.uber.com/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/first-order-promo",
+    "title": "Uber Eats First Order Promo: Does Your Order Qualify?",
+    "description": "Check where to find a U.S. Uber Eats first-order promo and what a canceled order, prior pickup, or account change means for eligibility.",
+    "answer": "<strong>U.S. new customers may get an Uber Eats first order promo in Account \u2192 Promotions or through an eligible invitation.</strong> Confirm that the named offer reduces your total before placing your order. We found no universal U.S. first-order code on Uber's public promo page.",
+    "sections": [
+      [
+        "Which orders count as your first?",
+        "<p>Start with the offer's wording and the order history on your own account. If an offer is for your first Uber Eats order overall, treat a past completed Eats order as disqualifying. If the offer specifies a narrower category, such as first delivery, read its rules for prior pickup. Do not assume a category restriction on the new basket also excludes earlier orders from your history.</p><p>An unsubmitted cart is a different case from a placed order: Uber describes applying the promotion in the cart before you place the order. If your only prior activity was building a cart, check for an eligible offer on that account and apply it to the cart you intend to submit. If you have used Uber for rides, read whether the offer refers to first-time Eats customers or to new Uber users more broadly.</p>"
+      ],
+      [
+        "Does a canceled order count?",
+        "<p>Treat this as two checks: whether the first-order offer still considers you eligible and whether the code is still available to use. Uber warns that an applied promotion may not be returned after cancellation or noncompletion. Its public cancellation help does not establish a universal reset of first-order eligibility.</p><p>Open the canceled order and confirm its status. Then open Promotions on the same account and check whether the offer is still available. If it appears, build the replacement cart and check for the named discount in the order summary. If it is missing or rejected, open Help from the canceled order and ask whether it counted for that offer and whether the code can be restored. Include the order reference and promo name in your support request. A refund and the return of a promotion are separate questions.</p>"
+      ],
+      [
+        "Can you switch accounts to qualify?",
+        "<p>Changing your sign-in details does not establish that you are a new customer. Uber's U.S. terms generally allow one account per person and say Uber may deactivate duplicates. If you cannot access the account you ordered on, recover it or ask Uber support before attempting to redeem a first-order offer. For an invitation, check the eligibility terms shown to the recipient. The inviter's reward and the recipient's offer have their own conditions.</p>"
+      ],
+      [
+        "Before submitting a replacement order",
+        "<p>Check that the order you intend to place matches any delivery, pickup or merchant restrictions in the offer terms. If your first attempt was canceled and the named discount is absent from the replacement checkout, leave the order unsubmitted while you resolve eligibility. Uber says a promo cannot be added after an order is placed.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does a refunded order automatically bring back a first-order code?",
+        "No automatic return is promised. Check the canceled or refunded order and the offer separately, then verify whether the named discount appears on the replacement checkout."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Eats: public promotions and invitations",
+        "https://www.ubereats.com/promo"
+      ],
+      [
+        "Uber Help: applying a promo before placing an order",
+        "https://help.uber.com/ubereats/stores/article/how-do-i-apply-a-promo-code?nodeId=314c9325-abcc-48be-b137-9f392a3def4c"
+      ],
+      [
+        "Uber Help: promo eligibility and account notifications",
+        "https://help.uber.com/ubereats/stores/article/how-do-promo-codes-work?nodeId=4d2fbfe2-63b8-47d7-b81c-1b173174e2b7"
+      ],
+      [
+        "Uber Help: cancellations and applied promotions",
+        "https://help.uber.com/ubereats/restaurants/article/cancel-my-order?nodeId=476b770f-f9d9-4c63-ae00-12e3e8155e9e"
+      ],
+      [
+        "Uber: U.S. account terms",
+        "https://www.uber.com/us/en/legal/general-terms-of-use/"
       ]
     ],
     "checked_at": "2026-12-13"
