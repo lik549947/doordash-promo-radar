@@ -53,6 +53,10 @@
       [
         "Pickup codes",
         "<p>Collecting the order yourself? Check the <a href=\"/uber-eats/pickup-promo/\">Uber Eats pick up code</a> guide before applying a code to your pickup cart.</p>"
+      ],
+      [
+        "Personal referral codes",
+        "<p>Inviting a friend? Read the <a href=\"/uber-eats/referral-code/\">Uber Eats referral code</a> guide to check each account\u2019s role and track the reward.</p>"
       ]
     ],
     "faqs": [
@@ -497,5 +501,50 @@
       ]
     ],
     "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/referral-code",
+    "date": "2026-12-13",
+    "checked_at": "2026-12-13",
+    "title": "Uber Eats Referral Code: Who Gets the Reward?",
+    "description": "Find your personal Uber Eats referral code, check each person\u2019s eligibility, and trace a missing invitation discount or inviter reward.",
+    "answer": "<strong>Find your Uber Eats referral code in your signed-in account information and share it with a friend who qualifies under the invitation.</strong> The friend may get an order discount listed in the invite. The sender may earn a separate reward after the friend completes the required order. Check each side of the offer for the reward type and conditions.",
+    "sections": [
+      [
+        "Inviter: check your account and the offer you are sharing",
+        "<p>Open your account information and read the terms attached to your personal code before sending it. Uber\u2019s U.S. rules require the inviter to be of legal age where they live, legally resident in their country and in good standing with Uber. They prohibit duplicate accounts and self-referrals. You can invite a friend in another city in the same country, but the city may affect the offer. Check the reward shown for the friend\u2019s sign-up before relying on the amount in your original invitation.</p>"
+      ],
+      [
+        "Invitee: confirm that this invitation counts",
+        "<p>Open the invite and check whether it asks you to sign up through its link or activate the offer with its code. Uber\u2019s standard Eats example requires the friend\u2019s first order using the invite. The broader U.S. rules also allow an offer to specify a period without using the service. If you have ordered before, look for an explicit inactivity condition in this invitation. The public rules do not give returning Eats customers a universal qualifying period. An invite already accepted from someone else blocks a second referral under the U.S. rules.</p><p>Before ordering, compare the invitation with the promo attached to your account. Afterward, check that the required order was completed and paid within the offer\u2019s window. A saved code or an order that never completed is insufficient evidence that the sender earned a reward.</p>"
+      ],
+      [
+        "Read the reward on the correct side",
+        "<p>On the invitee\u2019s side, read the amount and form stated in the invitation and check the order breakdown for the promised discount. On the inviter\u2019s side, check whether the offer promises Uber Cash, a credit or a promo for an order. Uber\u2019s public Eats example describes an inviter promo, while its broader rules allow different reward forms. A charge reduction on the friend\u2019s receipt confirms what happened to that order; it does not show whether the sender\u2019s reward posted.</p>"
+      ],
+      [
+        "If the friend got the discount but the sender got nothing",
+        "<p>Start with the invitee\u2019s completed order receipt. Check the order status, date and applied promo against the invitation. Then have the inviter open the destination named in the reward terms: check Wallet for a balance reward or Promotions for an order promo. Uber\u2019s public guidance ties the trigger to completion of the qualifying order. The U.S. materials checked do not publish a universal posting time in days.</p><p>If the order promo never appeared, the invitee should contact Uber Eats Help from the account that placed the order. If the qualifying order is confirmed but the promised sender reward still does not appear, the inviter should contact Uber Eats Help from the sending account. Have the invitation terms, the qualifying order date and reference, and the expected reward type ready. Record whether you checked the receipt, Wallet or Promotions so support can distinguish the two issues.</p>"
+      ],
+      [
+        "Can people at the same address refer each other?",
+        "<p>Uber\u2019s U.S. referral rules allow eligible friends and family and prohibit inviting yourself or creating duplicate accounts. The public rules checked do not say that a shared address, device or payment card by itself makes two people one user. They also do not guarantee acceptance in those situations. Read the specific invitation for any restriction. If Uber rejects a referral and gives no reason, mark the cause unconfirmed and ask support to review the original invitation.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats official invite code and example reward",
+        "https://www.ubereats.com/promo"
+      ],
+      [
+        "Uber U.S. Referral Program Rules",
+        "https://www.uber.com/us/en/legal/referral-program-rules/"
+      ],
+      [
+        "Uber Eats Help: missing referral reward",
+        "https://help.uber.com/en/ubereats/restaurants/article/i-referred-someone-but-didnt-get-my-uber-cash?nodeId=1afd3101-e543-4d6f-af12-f1bfbac9ec1d"
+      ]
+    ]
   }
 ]
