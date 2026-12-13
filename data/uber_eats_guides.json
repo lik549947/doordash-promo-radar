@@ -44,6 +44,10 @@
       [
         "Grocery promotions after shopping",
         "<p>Did substitutions or a weight change alter your order? Check the <a href=\"/uber-eats/grocery-promo/\">Uber Eats grocery promo</a> guide against your final receipt.</p>"
+      ],
+      [
+        "Uber One free trial dates",
+        "<p>Considering a trial? Check the <a href=\"/uber-eats/uber-one-free-trial/\">Uber One free trial</a> guide for eligibility, end dates and first charges.</p>"
       ]
     ],
     "faqs": [
@@ -380,6 +384,58 @@
       [
         "Uber Eats Help: missing or incorrect items",
         "https://help.uber.com/en/ubereats/stores/article/request-this-refund-on-the-uber-eats-app?nodeId=0951fe39-af6f-4478-b20a-bd902f1f57b5"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/uber-one-free-trial",
+    "title": "Uber One Free Trial: Eligibility, End Date and Charges",
+    "description": "Check if your U.S. Uber One account has a free trial, find its end date, and compare your renewal or cancellation status with any charge.",
+    "answer": "<strong>To start an Uber One free trial in the U.S., open Account \u2192 Uber One and accept the trial only if Uber shows it on your eligible account.</strong> The public offer is for eligible first-time members, with an exception for people who receive a rejoin offer. Confirm the trial and its dates on your signed-in membership screen.",
+    "sections": [
+      [
+        "Check which trial offer applies to you",
+        "<p>Uber\u2019s U.S. page advertised four weeks for eligible first-time members when checked on December 13, 2026. The U.S. terms generally allow one trial or promotional subscription per user. If you have never had Uber One, look for a trial on your signed-in screen before accepting. If you had Uber One before, look for an offer specifically inviting you back. A standard enrollment screen leaves free trial eligibility unconfirmed. Uber\u2019s public pages do not provide a complete definition of which past membership activity counts as first-time use.</p>"
+      ],
+      [
+        "Read the start, end and first billing date separately",
+        "<p>After enrollment, save the confirmation and open Manage Membership. Record any trial start date shown, the end date in the offer or confirmation, and the renewal day in the membership hub. If the start date is missing, mark it unconfirmed. The public U.S. pages give a duration but do not spell out a universal start-day counting convention. Avoid reconstructing the deadline from the date you first saw the offer.</p><p>When checked December 13, 2026, Uber\u2019s U.S. terms allowed a renewal charge up to 24 hours before the renewal day. If the app shows only a date and no exact time, the exact charge time remains unconfirmed. Compare any payment with the offered rate and the renewal day your account displays.</p>"
+      ],
+      [
+        "Check which action your account actually recorded",
+        "<p><strong>Turn off auto-renew:</strong> If your offer screen uses this wording, read the confirmation for both the renewal status and the benefit end date. The public U.S. terms describe cancellation and do not confirm a separate standard-trial switch that always keeps benefits through the scheduled end.</p><p><strong>End the membership:</strong> Once cancellation is confirmed, ordinary free-trial benefits end immediately under the U.S. terms. Check the effective date shown in your account. If your trial came through an authorized partner promotion, the terms give a separate rule for continued access through the offer period.</p><p><strong>Leave renewal on:</strong> Check that the account still shows a next billing date and rate. The standard renewable trial converts to paid at the offer rate if you take no action and your offer follows the general renewal terms.</p>"
+      ],
+      [
+        "If the trial came through a partner",
+        "<p>Keep the original partner offer and compare it with the status in Uber One. Check the offer\u2019s end date, any continuing eligibility conditions and the stated billing terms. Under Uber\u2019s U.S. cancellation terms, a third-party promotional trial can retain benefits through the offer period after cancellation. If the partner confirmation and the Uber hub show different end dates or leave the first charge unclear, ask Uber Help to confirm what applies to that enrollment.</p>"
+      ],
+      [
+        "If you already see a charge",
+        "<p>First check whether the payment entry is pending or posted. Then compare it with your Uber One renewal date and any cancellation confirmation. The U.S. terms say that if you cancel within 24 hours before renewal and the next cycle\u2019s payment already processed, Uber issues an automatic refund for that payment. This rule was checked on December 13, 2026. If you cannot match the charge or the expected refund, contact Uber Help from the account that enrolled.</p><p>Have three things ready for support: the trial confirmation with the offer dates, the membership status or cancellation confirmation, and the charge date and amount. If a date is missing, say which screen you checked and ask support to confirm it.</p>"
+      ],
+      [
+        "More about Uber One",
+        "<p>For membership offers and plan management, see the <a href=\"/uber-eats/uber-one-promo/\">Uber One promo guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber One U.S. trial offer",
+        "https://www.uber.com/us/en/uber-one/"
+      ],
+      [
+        "Uber U.S. membership terms: trial, renewal and partner exceptions",
+        "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ],
+      [
+        "Uber Help: trial cancellation",
+        "https://help.uber.com/en/ubereats/restaurants/article/how-do-i-cancel-my-uber-one-membership?nodeId=b386f2df-2321-484f-99ee-95fda95b57a3"
+      ],
+      [
+        "Uber Help: unrecognized charges",
+        "https://help.uber.com/riders/article/node?nodeId=fe547761-4384-42d4-8531-4cfb0e0e523e"
       ]
     ],
     "checked_at": "2026-12-13"
