@@ -24,6 +24,10 @@
       [
         "First-order eligibility",
         "<p>Ordering for the first time? Check whether your order qualifies for an <a href=\"/uber-eats/first-order-promo/\">Uber Eats first order promo</a>.</p>"
+      ],
+      [
+        "Free delivery and checkout fees",
+        "<p>Trying to waive the delivery charge? Check the <a href=\"/uber-eats/free-delivery-promo/\">Uber Eats free delivery promo</a> rules for your store and address.</p>"
       ]
     ],
     "faqs": [
@@ -134,6 +138,55 @@
       [
         "Uber: U.S. account terms",
         "https://www.uber.com/us/en/legal/general-terms-of-use/"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/free-delivery-promo",
+    "title": "Uber Eats Free Delivery Promo: Check Your Delivery Fee",
+    "description": "Check when Uber One or a participating store offer waives the Uber Eats delivery fee, and how to verify it alongside a store discount.",
+    "answer": "<strong>Get free delivery through an eligible Uber One order or a participating-store offer, then check the Delivery Fee line before placing your order.</strong> An Uber Eats free delivery promo can waive the delivery charge while service fees, taxes, and optional charges still appear.",
+    "sections": [
+      [
+        "Check the membership, subtotal, and delivery address together",
+        "<p><strong>Membership and store:</strong> For the Uber One benefit, use the account with the active membership and confirm the exact store shows the Uber One icon. Uber also lists separate offers on featured restaurants and selected dinner preorders. Check the terms shown for that store and time slot if you are relying on one of those offers.</p><p><strong>Qualifying subtotal:</strong> Read the minimum on that storefront and compare it with the qualifying subtotal for your order. Uber says other fees and taxes do not count toward the Uber One minimum. If checkout shows a subtotal below the requirement after you edit the basket, review the offer details before adding another item. The U.S. sources checked leave open how every merchant discount affects the threshold. Use the terms shown for your basket.</p><p><strong>Address and delivery option:</strong> Enter the real delivery address before choosing the store. If the address is outside that location\u2019s delivery area, the order cannot be delivered there. Uber\u2019s U.S. Uber One page ties the benefit to standard delivery from participating stores and says Priority or Long Range Delivery may carry extra fees. The relevant check is the offer for that store, address, and delivery choice in the app.</p>"
+      ],
+      [
+        "Read the store discount and delivery waiver separately",
+        "<p>Uber Help says merchant promos apply automatically first, followed by the highest-value eligible account promo. Uber\u2019s U.S. Savings page also lists a non-combination restriction for its featured free-delivery offers. Those rules leave the result of a particular basket to the offer terms and checkout.</p><ol><li>Expand the order summary and write down the merchant offer name and the amount shown on the Delivery Fee line. If the app shows a separate fee credit, check which fee that credit actually offsets.</li><li>If both the named store discount and the waived delivery charge appear, both are reflected in the displayed checkout. If the store discount remains and Delivery Fee is positive, the delivery waiver is absent. If delivery is waived and the store discount disappears, the fee waiver remains but the merchant saving is absent.</li><li>If an offer drops off, keep the address and exact store fixed. Check the subtotal and the selected delivery option before changing anything else. When you can change an option in the app, change it alone and reopen the summary. That tells you which line changed for this basket without assuming the same stacking rule applies to other offers.</li><li>If the checkout summary groups the savings under a combined label, expand the fee and promo details separately. When the app does not identify the waived charge, mark free delivery unconfirmed for that basket.</li></ol>"
+      ],
+      [
+        "When a lower total still includes delivery",
+        "<p>A storefront discount can make the order cheaper while leaving a delivery charge in place. Use the named Delivery Fee line to answer the free-delivery question, then use the final total to decide whether to order. A waived delivery line can still sit alongside a service fee, tax, or an optional delivery surcharge.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does an Uber One badge confirm free delivery to my address?",
+        "It identifies a participating store. Check the storefront minimum, confirm standard delivery is available to your address, and read the delivery charge in checkout."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber One U.S. eligibility, storefront minimums and delivery options",
+        "https://www.uber.com/us/en/uber-one/"
+      ],
+      [
+        "Uber Eats U.S. savings and featured delivery offers",
+        "https://about.ubereats.com/us/en/c/savings/"
+      ],
+      [
+        "Uber Help: promotion order at checkout",
+        "https://help.uber.com/en/ubereats/stores/article/how-do-promo-codes-work?nodeId=4d2fbfe2-63b8-47d7-b81c-1b173174e2b7"
+      ],
+      [
+        "Uber Help: delivery area limits",
+        "https://help.uber.com/ubereats/restaurants/article/change-my-delivery-address?nodeId=5a143905-4a3b-4a64-b5c2-17499fc56fa5"
+      ],
+      [
+        "Uber Help: order fees",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ],
     "checked_at": "2026-12-13"
