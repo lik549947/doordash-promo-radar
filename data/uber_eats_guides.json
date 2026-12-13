@@ -561,7 +561,7 @@
       ],
       [
         "Separate the savings before adding them",
-        "<ul><li><strong>Delivery fee:</strong> Subtract the member delivery charge from the comparable nonmember delivery charge, using the same store, basket and delivery option. Uber advertises a zero delivery fee on eligible orders. The nonmember fee you would actually pay is your input.</li><li><strong>Service fee:</strong> Record the difference on matched checkouts if the membership lowers this fee. Uber describes reduced service fees on eligible orders, but the official page does not give a fixed dollar saving per order.</li><li><strong>Member-only item or basket discount:</strong> Count the incremental saving after allowing for any ordinary offer you could use without membership. Uber advertises order discounts of up to 10% on qualifying delivery and pickup orders, checked December 13, 2026. The stated maximum does not determine your basket\u2019s saving.</li><li><strong>Other benefits:</strong> Enter only the value you actually redeem on purchases you would have made anyway. If a credit already lowered a recorded order total, leave it out of B. The published benefits do not supply a personal monthly value for unused credits or perks.</li></ul><p>If comparing final totals instead, keep the store, items, fulfillment option and tip constant. Use the difference between comparable totals as the order saving. Do not add individual fee or discount lines again. If you cannot get a comparable nonmember quote, the missing input is the nonmember total for that basket. Leave the result unconfirmed until you can obtain it.</p>"
+        "<ul><li><strong>Delivery fee:</strong> Subtract the member delivery charge from the comparable nonmember delivery charge, using the same store, basket and delivery option. Uber advertises a zero delivery fee on eligible orders. The nonmember fee you would actually pay is your input. Uber\u2019s U.S. terms describe eligible standard delivery as covering \u201cwithin at least 3 miles\u201d when the storefront minimum is met. Priority and long-range delivery may cost extra.</li><li><strong>Service fee:</strong> Record the difference on matched checkouts if the membership lowers this fee. Uber describes reduced service fees on eligible orders, but the official page does not give a fixed dollar saving per order.</li><li><strong>Member-only item or basket discount:</strong> Count the incremental saving after allowing for any ordinary offer you could use without membership. Uber advertises order discounts of up to 10% on qualifying delivery and pickup orders, checked December 13, 2026. The stated maximum does not determine your basket\u2019s saving.</li><li><strong>Other benefits:</strong> Enter only the value you actually redeem on purchases you would have made anyway. If a credit already lowered a recorded order total, leave it out of B. The published benefits do not supply a personal monthly value for unused credits or perks.</li></ul><p>If comparing final totals instead, keep the store, items, fulfillment option and tip constant. Use the difference between comparable totals as the order saving. Do not add individual fee or discount lines again. If you cannot get a comparable nonmember quote, the missing input is the nonmember total for that basket. Leave the result unconfirmed until you can obtain it.</p>"
       ],
       [
         "Three hypothetical order counts",
@@ -581,6 +581,55 @@
       [
         "Uber U.S. membership terms and offer-specific rates",
         "https://www.uber.com/us/en/legal/renewable-passes-terms/"
+      ]
+    ]
+  },
+  {
+    "slug": "uber-eats/service-fee",
+    "date": "2026-12-13",
+    "checked_at": "2026-12-13",
+    "title": "Uber Eats Service Fee: Check What You Were Charged",
+    "description": "Find the Uber Eats Service Fee in checkout, separate it from other charges, and compare the quoted fee with the receipt.",
+    "answer": "<strong>The Uber Eats service fee helps cover order-related costs and is separate from the delivery fee charged for bringing the order to you.</strong> Open the checkout price breakdown and read the Service Fee line before placing the order. For an order you already placed, compare that line with the itemized receipt.",
+    "sections": [
+      [
+        "What can change the service fee",
+        "<p>Uber Help says the Service Fee for a platform-courier order can vary with basket size. It describes a separate Marketplace Fee when the merchant or its delivery service fulfills the order. Location and merchant are explicitly among the factors in Uber\u2019s explanation of the Delivery Fee. The U.S. sources checked do not provide a single nationwide Service Fee formula that turns those factors into a charge for your basket.</p><p>To find what changed, keep the store location, delivery address and fulfillment choice fixed while checking a basket change. Reopen the breakdown and compare Service Fee to Service Fee. If the label changes to Marketplace Fee when you switch merchants or fulfillment, record that as a different fee line. A changed total alone does not identify which fee moved.</p>"
+      ],
+      [
+        "How Uber One changes the service fee",
+        "<p>Uber\u2019s U.S. membership page describes a reduced Service Fee on qualifying orders from participating stores that meet the storefront minimum. It does not publish one member Service Fee or a fixed reduction for every order. In the signed-in checkout, look at the service-fee amount and any member adjustment the app identifies. To measure a reduction, compare with a nonmember quote for the same basket and fulfillment option. If you only have the member quote, you can confirm the charge but not the size of the member saving.</p>"
+      ],
+      [
+        "Read four charges by their labels",
+        "<ul><li><strong>Service Fee:</strong> Compare this named line between checkout and receipt when you are checking an order-related platform charge.</li><li><strong>Delivery Fee:</strong> Read this line for the delivery charge. A reduction here does not show a reduction in Service Fee.</li><li><strong>Taxes:</strong> Uber says the tax shown at checkout is an estimate. If only the tax amount changed on the receipt, the service-fee discrepancy is ruled out.</li><li><strong>Small Order Fee:</strong> Look for this separate line when Uber applies a subtotal minimum. If this is the new or changed charge, record it under Small Order Fee rather than combining it with Service Fee.</li></ul>"
+      ],
+      [
+        "What changes when you choose Pickup",
+        "<p>Uber\u2019s Guest Checkout FAQ says pickup is exempt from the delivery and service fees it describes. Confirm the cart still shows Pickup and expand its breakdown. If Service Fee is absent, there is no listed service fee for that checkout. If an unexpected charge is present, record its exact label and use Uber Help to ask about that pickup quote. The guest FAQ does not establish that every kind of pickup charge is waived.</p>"
+      ],
+      [
+        "If the receipt looks higher than checkout",
+        "<ol><li>Open the itemized receipt for the correct order. Check whether Service Fee actually differs from the checkout quote. If only another line changed, stop the Service Fee check and follow that charge instead.</li><li>If Service Fee changed, compare the original and final basket, order mode and any adjustment shown. If Uber identifies the relevant change and the revised line accounts for the difference, you have an explanation for the amount.</li><li>If a member reduction is missing, check whether the store and order were eligible. If the original quote is unavailable, the size of any discrepancy remains unconfirmed. If you have both amounts and still cannot reconcile them, contact Uber Eats Help from the affected order with the order reference and both itemized amounts.</li></ol>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees and taxes that may apply",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ],
+      [
+        "Uber Eats Help: where to see the fee",
+        "https://help.uber.com/ubereats/restaurants/article/how-do-consumer-fees-work?nodeId=9e028052-ce30-4e57-b1cb-f36b8e0e9d82"
+      ],
+      [
+        "Uber One U.S.: qualifying member service-fee reductions",
+        "https://www.uber.com/us/en/uber-one/"
+      ],
+      [
+        "Uber Eats Help: guest pickup and delivery fee distinctions",
+        "https://help.uber.com/en/ubereats/restaurants/article/guest-checkout-faq?nodeId=55360f16-19bf-4c45-a411-5e2e9a47be1d"
       ]
     ]
   }

@@ -185,7 +185,7 @@ def render_guide(guide, base):
     hub_footer = hub_label if guide["slug"].startswith("uber-eats/") else "Browse all DoorDash promo guides"
     breadcrumbs = f'<a href="/">Home</a> / <a href="{hub_path}">{hub_label}</a>'
     footer_link = f'<p><a href="{hub_path}">{hub_footer}</a></p>'
-    if guide["slug"] in {"uber-eats/referral-code", "uber-eats/is-uber-one-worth-it"}:
+    if guide["slug"] in {"uber-eats/referral-code", "uber-eats/is-uber-one-worth-it", "uber-eats/service-fee"}:
         breadcrumbs = '<a href="/">Home</a> / Uber Eats'
         footer_link = ""
     body = (f'<nav class="breadcrumbs">{breadcrumbs}</nav>'
