@@ -161,12 +161,17 @@ def render_guide(guide, base):
                        f'{answer_list}{answer_note}</details>')
         answer_note = ""
     source_section = f'<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>' if sources else ""
-    body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="/doordash-promo-guides/">DoorDash promo guides</a></nav>'
+    if guide["slug"].startswith("uber-eats/"):
+        hub_path, hub_label = "/ubereats/", "Uber Eats official offers"
+    else:
+        hub_path, hub_label = "/doordash-promo-guides/", "DoorDash promo guides"
+    hub_footer = hub_label if guide["slug"].startswith("uber-eats/") else "Browse all DoorDash promo guides"
+    body = (f'<nav class="breadcrumbs"><a href="/">Home</a> / <a href="{hub_path}">{hub_label}</a></nav>'
         f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}{guide.get("answer_table", "")}</section>'
         f'{comparison}{video}'
         f'{review_note}'
         f'{offer_table}{sections}{source_section}{faq_section}'
-        '<p><a href="/doordash-promo-guides/">Browse all DoorDash promo guides</a></p>')
+        f'<p><a href="{hub_path}">{hub_footer}</a></p>')
     canonical = f'{base}/{guide["slug"]}/'
     return page(guide.get("seo_title", title + " | Promo Radar"),
                 guide.get("seo_description", guide["description"]), canonical, body, schema,
@@ -434,6 +439,13 @@ def main():
             canonical_url = base + canonical_path
             if canonical_url not in urls:
                 urls.append(canonical_url)
+    uber_guides = GUIDES.with_name("uber_eats_guides.json")
+    if uber_guides.is_file():
+        for guide in json.loads(uber_guides.read_text(encoding="utf-8")):
+            target = OUT / guide["slug"]
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
+            urls.append(f'{base}/{guide["slug"]}/')
     cost_source = CONFIG.parent.parent / "preserved-guides" / "dashpass-cost"
     if cost_source.is_dir():
         cost_target = OUT / "dashpass-cost"
