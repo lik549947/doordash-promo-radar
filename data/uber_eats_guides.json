@@ -3,7 +3,7 @@
     "slug": "uber-eats/promo-code",
     "title": "Uber Eats Promo Code: Find and Verify Your Coupon",
     "description": "Check which Uber Eats coupons apply to your account and compare the actual checkout totals before you place an order.",
-    "answer": "<strong>For a U.S. Uber Eats promo code, open Account → Promotions and check what is available to your account.</strong> Add an eligible code before ordering, then confirm the discount in checkout. A saved code can still fail the terms for your current basket.",
+    "answer": "<strong>For a U.S. Uber Eats promo code, open Account \u2192 Promotions and check what is available to your account.</strong> Add an eligible code before ordering, then confirm the discount in checkout. A saved code can still fail the terms for your current basket.",
     "sections": [
       [
         "Find and apply an Uber Eats coupon",
@@ -16,6 +16,10 @@
       [
         "If a saved code does not apply",
         "<p>Check the offer against the delivery address, expiration date, account, store and basket. If a promotion has a subtotal requirement, compare the qualifying amount shown in the terms with your basket. Check whether a different promotion is selected and whether your existing choice affects the expected discount.</p>"
+      ],
+      [
+        "Offers for returning customers",
+        "<p>Already ordered before? See <a href=\"/uber-eats/existing-users/\">Uber Eats promo codes for existing users</a> to check a targeted offer.</p>"
       ]
     ],
     "faqs": [
@@ -31,6 +35,47 @@
       ],
       [
         "Uber Help: Select a preferred promo code",
+        "https://help.uber.com/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
+      ]
+    ],
+    "checked_at": "2026-12-13"
+  },
+  {
+    "slug": "uber-eats/existing-users",
+    "title": "Uber Eats Promo Code for Existing Users: Check Your Account Offer",
+    "description": "See where returning US Uber Eats customers can find targeted coupons and verify the receiving account, order date and checkout discount.",
+    "answer": "<strong>Yes, existing U.S. Uber Eats users can receive account-specific offers.</strong> Check Account \u2192 Promotions and your Uber Eats email or app notifications. Open the offer on the account that received it, match its terms to your order, and confirm its name in checkout before you pay. We did not verify a public code that works for every returning customer.",
+    "sections": [
+      [
+        "Match the invitation to the account",
+        "<p>If an offer arrived by email, open it alongside your Uber Eats account settings. Compare the recipient address with the email on the account you intend to order from. A forwarded invitation is a reason to check that account\u2019s own Promotions screen before rebuilding your cart. Record the offer name and whether it appears in that account. Keep your own eligibility notes free of email addresses.</p>"
+      ],
+      [
+        "Compare an immediate order with a scheduled one",
+        "<p><strong>Illustration dated December 13, 2026.</strong> Suppose an offer lists December 14 as its expiration date. An order for December 13 can proceed to the remaining terms checks. An order scheduled for December 14 should be treated as ineligible under Uber\u2019s published rule for a code expiring on the scheduled order date. These dates illustrate the rule. They are not dates for a live offer or records of completed orders.</p><p>Write down both dates before choosing a delivery slot. If the result changes after you reschedule, check the expiry against the scheduled date before testing a different account or basket.</p>"
+      ],
+      [
+        "Confirm which offer got the discount",
+        "<p>Use the same account, address, and basket as you review checkout. Expand the promo details and compare the name of the applied offer with the one you saved. If a merchant deal appears, record it separately from the account promo. Uber allows only one promo code per order. If the chosen code is unavailable for this basket, leave it marked unconfirmed even when a store discount reduces the total.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does a first-order coupon work for an existing user?",
+        "A first-order-only offer will not apply if you already placed the qualifying first order. Look for an offer whose terms allow returning customers."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Eats official promotions and existing-user offers",
+        "https://www.ubereats.com/promo"
+      ],
+      [
+        "Uber Help: account eligibility and active promotions",
+        "https://help.uber.com/ubereats/restaurants/article/ako-funguj%C3%BA-promo-k%C3%B3dy?nodeId=ad0d2531-ada6-4aa7-9b01-a17187399571"
+      ],
+      [
+        "Uber Help: preferred codes and scheduled-order restriction",
         "https://help.uber.com/ubereats/restaurants/article/select-a-preferred-promo-code-to-apply-on-the-order?nodeId=1124395b-b0bd-4de1-b16a-a1a792f089c2"
       ]
     ],
