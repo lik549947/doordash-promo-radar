@@ -632,5 +632,42 @@
         "https://help.uber.com/en/ubereats/restaurants/article/guest-checkout-faq?nodeId=55360f16-19bf-4c45-a411-5e2e9a47be1d"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/delivery-fee",
+    "date": "2026-12-14",
+    "checked_at": "2026-12-14",
+    "title": "Uber Eats Delivery Fee: Why Your Quote Changes",
+    "description": "Compare the same Uber Eats basket across two quotes and identify which delivery charge, fee or discount changed.",
+    "answer": "<strong>The Uber Eats delivery fee can change with your address, the merchant, courier availability, and Uber One status.</strong> To find what changed on your order, compare the named delivery charge in checkout across two quotes for the same basket. A higher total alone cannot tell you which fee moved.",
+    "sections": [
+      [
+        "Record the first quote before changing anything",
+        "<p>Make a note of the exact merchant location, delivery address, selected delivery option and quote time. Open the checkout breakdown. Record the Delivery Fee and any separately named delivery option charge or credit. Record Service Fee, tax and the order discount separately. If the app groups charges under one label, note that the underlying delivery charge cannot be isolated from that quote.</p>"
+      ],
+      [
+        "Change one input and compare the same line",
+        "<ol><li>For an address comparison, keep the merchant branch and basket unchanged. Search for that branch at the second address before rebuilding the cart. If it falls outside the delivery area, mark the second quote unavailable. A suggested branch is a different merchant location and cannot isolate the address change.</li><li>For a delivery-option comparison, keep the address and cart unchanged and switch only the option. If the base delivery charge stays the same and a named Priority or Long Range charge appears, record that change under the option. If the totals change but the app does not separate those amounts, mark the source of the difference unconfirmed.</li><li>For a time comparison, repeat the same checkout later with the same account, branch and option. If the delivery charge changes, record the two amounts and timestamps. Uber lists courier availability as a factor, but a pair of quotes cannot establish that availability caused the change.</li></ol>"
+      ],
+      [
+        "Reconcile a higher total without mislabeling it",
+        "<p>Subtract the first Delivery Fee from the second Delivery Fee. Compare that difference with the change in the final total. If the delivery difference is zero and Service Fee increased, record a service-fee change. If delivery and a named delivery credit both changed, record both before comparing the net delivery cost. A coupon disappearing can raise the total even while the listed delivery charge stays unchanged.</p><p>Uber Help says a restaurant that delivers with its own staff decides its delivery fee. If the merchant or fulfillment arrangement changed between quotes, document that difference before comparing prices. The public sources checked do not give a fixed per-mile rate or the weighting of each input. If the receipt conflicts with checkout, keep the two breakdowns and report the exact differing line in Help for that order.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: consumer fees",
+        "https://help.uber.com/ubereats/restaurants/article/how-do-consumer-fees-work?nodeId=9e028052-ce30-4e57-b1cb-f36b8e0e9d82"
+      ],
+      [
+        "Uber Eats Help: delivery area",
+        "https://help.uber.com/ubereats/restaurants/article/change-my-delivery-address?nodeId=5a143905-4a3b-4a64-b5c2-17499fc56fa5"
+      ],
+      [
+        "Uber One U.S.: delivery options and extra charges",
+        "https://www.uber.com/us/en/uber-one/"
+      ]
+    ]
   }
 ]
