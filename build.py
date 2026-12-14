@@ -114,6 +114,9 @@ def render_guide(guide, base):
     checkout = guide.get("checkout_verified_at")
     source_review = (f'Public sources checked: <time datetime="{esc(checked)}">{esc(checked)}</time>.'
                      if checked else "Public-source review date not recorded.")
+    if checked and guide["slug"] == "uber-eats/delivery-fee":
+        source_review = (f'See the official Uber sources below, checked on '
+                         f'<time datetime="{esc(checked)}">{esc(checked)}</time>.')
     checkout_review = (f' Checkout verified: <time datetime="{esc(checkout)}">{esc(checkout)}</time>.'
                        if checkout else " No checkout test recorded.")
     review_note = f'<p class="muted">{source_review}{checkout_review}</p>'
