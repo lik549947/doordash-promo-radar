@@ -669,5 +669,38 @@
         "https://www.uber.com/us/en/uber-one/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/pricing",
+    "date": "2026-12-15",
+    "checked_at": "2026-12-15",
+    "title": "Uber Eats Pricing for Restaurants: Check Your Marketplace Charges",
+    "description": "Match U.S. Uber Eats marketplace pricing to your restaurant's payment report, one order at a time.",
+    "answer": "<strong>Uber Eats restaurant pricing depends on your store's plan, market, and how the order was fulfilled.</strong> Use Uber's U.S. merchant pricing page to identify the fee schedule, then open Payment Details in Uber Eats Manager to see the rate and amount charged on a specific order.",
+    "sections": [
+      [
+        "Which pricing schedule applies?",
+        "<p>Start with where the customer placed the order. The U.S. merchant pricing page separates Uber Eats marketplace orders from Webshop orders and Uber Direct deliveries. Within Marketplace, it lists Lite, Plus, and Premium, as well as conditions for pickup and additional market-specific pricing. Look up the schedule for your location and compare it with your store agreement. For a pickup order, confirm that your in-store price validation applies before using the validated pickup rate.</p>"
+      ],
+      [
+        "Reconstruct one marketplace charge from the report",
+        "<p>Export Payment Details for the period that contains the order. Copy the order ID, store, fulfillment mode, customer membership status, and the Marketplace Fee amount and percentage into a separate sheet. Also copy the pre-discount sales amount and the discount as separate inputs. Put a refund or adjustment with the same order ID on its own row so it does not alter the original sale calculation.</p><p>For a percentage-based fee, multiply the eligible pre-discount subtotal by the rate shown in the report. Compare the result with the Marketplace Fee line, treating a deduction shown as a negative amount by its absolute value. If you only have the total after discounts or tax, stop and retrieve the original subtotal. Subtracting the whole payout from sales will include other debits and credits, so it cannot reproduce the fee.</p>"
+      ],
+      [
+        "Tell a pricing mismatch from a payout mismatch",
+        "<p>If the percentage differs from your expected rate, compare rows from the same store and fulfillment mode. Separate member and nonmember orders, and separate the dates before and after a plan change. Check the store agreement against the relevant date and order type. If the percentage matches but the amount differs, check the subtotal you used before investigating the payout.</p><p>If the Marketplace Fee amount matches but the deposit is still off, use the payout reference to tie the order to the deposit and review the separately reported adjustments, refunds, and other fees. When a difference remains, send merchant support the order ID, report period, expected subtotal and rate, and the report's fee line. That identifies the disputed charge without sending unrelated customer information.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats U.S. merchant pricing",
+        "https://merchants.ubereats.com/us/en/pricing/"
+      ],
+      [
+        "Uber Help: reviewing the Payment Details Report",
+        "https://help.uber.com/en/merchants-and-restaurants/article/reviewing-payment-details-report?nodeId=081e858d-6b68-411b-bfbb-b5e86d2f8cff"
+      ]
+    ]
   }
 ]
