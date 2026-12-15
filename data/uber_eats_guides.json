@@ -702,5 +702,38 @@
         "https://help.uber.com/en/merchants-and-restaurants/article/reviewing-payment-details-report?nodeId=081e858d-6b68-411b-bfbb-b5e86d2f8cff"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/cost",
+    "date": "2026-12-15",
+    "checked_at": "2026-12-15",
+    "title": "Uber Eats Cost: Compare the Full Checkout Total",
+    "description": "Compare the cost of the same meal on Uber Eats and direct pickup, including menu-price differences, fees, taxes and tip.",
+    "answer": "<strong>The cost of an Uber Eats order is the final checkout total for your basket, including any tip you choose.</strong> To measure how much extra you would pay compared with ordering directly, price the same meal at the same store, then subtract the direct checkout total from the Uber Eats total.",
+    "sections": [
+      [
+        "Collect two quotes for the same meal",
+        "<p>Choose the same branch, items, sizes and extras. Open the final Uber Eats checkout breakdown and the restaurant's own checkout for pickup. Record the items subtotal, all listed charges and taxes, any discounts actually applied, and the tip you plan to leave in each case. If one channel offers a different portion or a required bundle, set it aside or label the comparison as two different meals.</p>"
+      ],
+      [
+        "Explain the difference without counting any line twice",
+        "<p>First subtract the direct subtotal from the Uber Eats subtotal. That is the menu-price difference. Then subtract each direct charge from its equivalent Uber Eats charge and keep the sign. A direct checkout with a charge that Uber does not list belongs in the subtraction too. Enter discounts as negative amounts only if they have not already reduced the recorded subtotal. Add the differences and check that the sum matches the difference between the two displayed totals, including any tip you plan to add separately.</p><p>If your checkout has a combined fees line, use that combined line once. If your arithmetic still does not match, check for a tax included in one price, a discount already reflected in an item price, or a tip not yet included. If the quote does not show which component changed, report the total difference and leave the unallocated portion unresolved.</p>"
+      ],
+      [
+        "Compare the amount charged with the cost of the meal",
+        "<p>Write down any balance or gift card you plan to use in a separate payment column. A balance can cover part of the checkout total without reducing the price of the meal, so compare checkout totals before subtracting payment balances. If a pickup quote involves travel you want to count, add your own travel cost separately. That gives you a personal comparison without treating travel as a charge from either checkout.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees that may apply to an order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ],
+      [
+        "Uber Help: using Uber Cash",
+        "https://www.uber.com/us/en/ride/how-it-works/uber-cash/"
+      ]
+    ]
   }
 ]
