@@ -12,6 +12,11 @@ gtag('config', 'G-WVNVBJ3N7Q', {allow_google_signals: false, allow_ad_personaliz
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
+    if (url.hostname === "www.officialofferlinks.com") {
+      url.hostname = "officialofferlinks.com";
+      url.protocol = "https:";
+      return Response.redirect(url, 301);
+    }
     const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
     const destination = Object.hasOwn(canonicalMap, path) && canonicalMap[path];
     if (destination) {
