@@ -721,7 +721,7 @@
       ],
       [
         "Compare the amount charged with the cost of the meal",
-        "<p>Write down any balance or gift card you plan to use in a separate payment column. A balance can cover part of the checkout total without reducing the price of the meal, so compare checkout totals before subtracting payment balances. If a pickup quote involves travel you want to count, add your own travel cost separately. That gives you a personal comparison without treating travel as a charge from either checkout.</p>"
+        "<p>Write down any balance or gift card you plan to use in a separate payment column. A balance can cover part of the checkout total without reducing the price of the meal, so compare checkout totals before subtracting payment balances. If a pickup quote involves travel you want to count, add your own travel cost separately. That gives you a personal comparison without treating travel as a charge from either checkout.</p><p>If the order never arrived, follow our guide to <a href=\"/uber-eats/refund/\">requesting an Uber Eats refund for a missing delivery</a>.</p>"
       ]
     ],
     "faqs": [],
@@ -735,5 +735,28 @@
         "https://www.uber.com/us/en/ride/how-it-works/uber-cash/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/refund",
+    "date": "2026-12-16",
+    "title": "Uber Eats Refund: What to Do When Your Order Says Delivered but Never Arrived",
+    "description": "How to report an Uber Eats order that never arrived, document conflicting delivery records, and follow up on a refund request.",
+    "answer": "<strong>If Uber Eats marked your order delivered but it never arrived, open the affected order in Help and report the whole delivery missing.</strong> If a support chat has already denied the request, check whether the signed-in website still offers the order-specific form. Save any approval and check the amount and where the refund was sent.",
+    "sections": [
+      [
+        "Record what happened at the handoff",
+        "<p>A delivery with no photo can still receive either outcome: an immediate refund or a denial. If you see a delivery PIN in the app, record whether you actually gave it to anyone. A PIN displayed on your phone and a PIN handed to a courier describe different events, so say which one happened when you ask for a review.</p>"
+      ],
+      [
+        "Keep both records when the app disagrees with itself",
+        "<p>Save the delivery notification and the order screen together if they disagree. An alert that says delivery failed and an order screen that says it was completed give support two different records to reconcile. If support offered a credit while you waited, keep that message separate from any later email approving a refund for the order.</p>"
+      ],
+      [
+        "Include the earlier decision if you submit the web form",
+        "<p>If phone support has already reviewed the order but the web form is still available, include the earlier decision in your report. One order was approved through the website after a phone denial, while another required a follow-up email after an initial delay.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": []
   }
 ]
