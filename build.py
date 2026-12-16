@@ -304,7 +304,7 @@ def main():
     uber_guides = GUIDES.with_name("uber_eats_guides.json")
     uber_articles = json.loads(uber_guides.read_text(encoding="utf-8")) if uber_guides.is_file() else []
     all_active = []
-    active_by_provider = {}
+    indexable_provider_urls = []
     for provider in providers:
         entry = rows.get(provider["slug"], {})
         offers = []
@@ -317,7 +317,6 @@ def main():
                 pass
             offers.append(offer)
         all_active.extend((provider, offer) for offer in offers)
-        active_by_provider[provider["slug"]] = offers
         source = provider["source_url"] or provider["url"]
         if offers:
             content = "".join(f'<article class="card"><h2>{esc(o["title"])}</h2>' + (f'<p>Price: {esc(o["price"])} {esc(o.get("currency", ""))}</p>' if o.get("price") else "") + (f'<p>Valid until: {esc(o["valid_until"])}</p>' if o.get("valid_until") else "") + f'<p><a href="{esc(o["offer_url"])}" rel="nofollow">View official offer</a></p><small>Source checked: {esc(o["fetched_at"])}</small></article>' for o in offers)
@@ -349,6 +348,10 @@ def main():
                 f'{guide_list(uber_articles, descriptions=True)}</section>'
                 + (brand_guide(provider["name"], guide) if guide else "")
             )
+        provider_url = f'{base}/{provider["slug"]}/'
+        indexable = bool(offers or guide or is_uber_directory)
+        if indexable:
+            indexable_provider_urls.append(provider_url)
         (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
         title = "Uber Eats Guides | Promo Radar" if is_uber_directory else f'{provider["name"]} Official Offers | Promo Radar'
         description = (
@@ -356,7 +359,7 @@ def main():
             if is_uber_directory else f'Official {provider["name"]} offer source and currently verified offers.'
         )
         (OUT / provider["slug"] / "index.html").write_text(
-            page(title, description, f'{base}/{provider["slug"]}/', body, jsonld, noindex=not (offers or is_uber_directory)),
+            page(title, description, provider_url, body, jsonld, noindex=not indexable),
             encoding="utf-8",
         )
 
@@ -438,7 +441,7 @@ def main():
         (folder / "index.html").write_text(page(f"{title} | {brand}", description, canonical, body), encoding="utf-8")
         info_urls.append(canonical)
 
-    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + [f'{base}/{p["slug"]}/' for p in providers if active_by_provider.get(p["slug"]) or (p["slug"] == "ubereats" and uber_articles)] + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
+    urls = [base + "/", f'{base}/doordash-promo-guides/'] + [f'{base}/{g["slug"]}/' for g in guides] + indexable_provider_urls + ([base + "/compare/"] if all_active else []) + deal_urls + info_urls
     archived_doordash = []
     refund_source = GUIDES.with_name("dashpass-pickup-refund.json")
     if refund_source.is_file():
