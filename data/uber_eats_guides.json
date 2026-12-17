@@ -758,5 +758,38 @@
     ],
     "faqs": [],
     "sources": []
+  },
+  {
+    "slug": "uber-eats/priority-delivery-fee",
+    "date": "2026-12-17",
+    "checked_at": "2026-12-17",
+    "title": "Uber Eats Priority Delivery Fee: What Does It Buy?",
+    "description": "Find the Priority charge before you pay, decide whether the delivery window is worth the upgrade, and check the fee on your receipt.",
+    "answer": "<strong>Uber Eats Priority is an optional charge for first drop-off if your delivery is batched.</strong> Before paying, check the Priority price and the delivery window shown for your order. If the displayed window gives you no useful advantage, choose Standard.",
+    "sections": [
+      [
+        "What Priority changes",
+        "<p>Uber Help describes Priority as a fee added to delivery for first drop-off on a batched route. First drop-off tells you the order of deliveries in that batch. It gives you no basis to infer the time spent preparing the meal or waiting at a pickup. Use the delivery estimate you actually see for your cart.</p>"
+      ],
+      [
+        "Use your deadline to decide whether to pay",
+        "<p>Pick the latest delivery time that would still work for you, then compare it with the end of each displayed delivery window. If both windows end before your deadline, Standard already meets that test. If only Priority ends before it, the amount shown for the upgrade is what you would pay for the better estimate. If both windows extend past your deadline, plan on neither option meeting it. An estimate can still change after you place the order.</p><p>If the two windows overlap, read the overlap as a range in which either option could arrive. If the app shows only one estimate or hides one of the options, leave the time comparison open. If it quotes a separate Priority charge, use that amount for your decision. If it shows only revised totals, the difference tells you what switching costs on that checkout, without identifying the size of any individual fee.</p>"
+      ],
+      [
+        "Trace the charge on your own order",
+        "<p>Before placing the order, keep the selected tier, estimated window and total on the same screen if possible. After delivery, open that order and check its receipt. If your saved checkout shows Standard and your final receipt lists a Priority charge, give support the saved checkout and the final receipt, and identify the exact charge you are querying. If you selected Priority and the order was late, describe the displayed window and actual delivery time as a timing issue. If your concern is the order of stops, describe what the app displayed and give the order identifier so support can investigate the route.</p><p>For a quote that changed even though you kept the same delivery tier, see the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: delivery options",
+        "https://help.uber.com/en/ubereats/restaurants/article/how-the-different-delivery-options-work?nodeId=b11a4cf0-efb6-4334-96b4-b6ad34481253"
+      ],
+      [
+        "Uber One U.S.: delivery options and extra charges",
+        "https://www.uber.com/us/en/uber-one/"
+      ]
+    ]
   }
 ]
