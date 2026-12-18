@@ -791,5 +791,38 @@
         "https://www.uber.com/us/en/uber-one/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/delivery-adjustment-fee",
+    "date": "2026-12-18",
+    "checked_at": "2026-12-18",
+    "title": "Uber Eats Delivery Adjustment Fee After an Address Change",
+    "description": "Check why a delivery adjustment fee may appear after an Uber Eats address change, and reconcile the charge against your order receipt.",
+    "answer": "<strong>Uber Eats may add a Delivery Adjustment Fee when you change the delivery address after placing an order.</strong> Check whether the address change was accepted, then look for the named fee on the receipt for that same order.",
+    "sections": [
+      [
+        "Check the address on the active order",
+        "<p>Open the current order and check where it is headed. Uber says an address change may be possible if the new address is within the merchant’s delivery area. Searching for the merchant with the new address checks coverage. Confirm the change on the active order before assuming the courier will go there.</p><p>If the new address is outside the delivery area, Uber says delivery there is unavailable and cancellation can leave you paying the full order amount. Read the options shown for your current order before choosing one.</p>"
+      ],
+      [
+        "Match the address change to the receipt",
+        "<p>Keep the original order confirmation and the notice that shows whether the address change was accepted. On the final receipt, match the order identifier first. A fresh checkout quote for the corrected address belongs to a different order and cannot show what was added to your first order.</p><p>Write down the original delivery charge and the final delivery charge. Record any separately named Delivery Adjustment Fee on its own line. A higher total with no identifiable adjustment line leaves the cause unconfirmed. Check any tax or other charge that moved before attributing the full difference to delivery.</p>"
+      ],
+      [
+        "Report the discrepancy with the order timeline",
+        "<p>If the receipt lists a Delivery Adjustment Fee and you cannot find any accepted update, open Help from that order. Include the order identifier, the time the update was requested, what the active order showed afterward, and the final fee label and amount. Ask which update the fee was tied to. If the order was canceled, ask about the cancellation charge separately so it is clear which amount you want reviewed.</p><p>For a price change before placing the order, use our guide to the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee quote</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees that may apply to your order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ],
+      [
+        "Uber Eats Help: change my delivery address",
+        "https://help.uber.com/ubereats/restaurants/article/change-my-delivery-address?nodeId=5a143905-4a3b-4a64-b5c2-17499fc56fa5"
+      ]
+    ]
   }
 ]
