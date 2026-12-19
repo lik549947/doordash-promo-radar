@@ -824,5 +824,38 @@
         "https://help.uber.com/ubereats/restaurants/article/change-my-delivery-address?nodeId=5a143905-4a3b-4a64-b5c2-17499fc56fa5"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/long-range-fee",
+    "date": "2026-12-19",
+    "checked_at": "2026-12-19",
+    "title": "Uber Eats Long Range Fee: What to Check Before Ordering",
+    "description": "Find the Uber Eats Long Range Fee, see how it can coexist with Uber One, and compare a closer store before paying.",
+    "answer": "<strong>Uber Eats may charge a Long Range Fee when you order from a farther-away store.</strong> Look for the distance label on the store and the actual charge in your checkout. Uber One can cover eligible standard delivery while a long-range charge still applies.",
+    "sections": [
+      [
+        "Find the charge for the branch you selected",
+        "<p>Enter your delivery address before opening the store. Uber Help says an affected storefront can show a Long Range or Farther away label. Confirm the branch, then read the fee breakdown before placing the order. The public fee explanation does not give a universal mileage cutoff or a fixed dollar amount.</p>"
+      ],
+      [
+        "What if checkout shows a delivery benefit and a range fee?",
+        "<p>Read the delivery benefit and the distance charge separately. If the benefit applies and a Long Range Fee is still itemized, record both. A delivery benefit on the order does not tell you that the range charge disappeared. If the checkout shows only a combined amount, record the total and leave the amount attributable to range unknown.</p>"
+      ],
+      [
+        "Decide between two branches before paying",
+        "<p>Choose a closer branch with the same meal and match the items, sizes and extras first. Keep the drop-off address and delivery speed the same. Write down each branch's checkout total and any labeled Long Range Fee. Subtract the closer branch's total from the farther branch's total. That difference is what choosing the farther branch would cost for those two quotes.</p><p>Next compare the range fees by themselves if the app itemizes both. If the closer store has no range line, report what each screen shows without assuming the entire price difference came from distance. A different menu price or branch-specific offer can outweigh the range fee. If a branch cannot deliver the same meal to your address, you only have one comparable quote.</p><p>For other reasons a quote changes, see the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees on your order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ],
+      [
+        "Uber One U.S.: standard delivery and additional fees",
+        "https://www.uber.com/us/en/uber-one/"
+      ]
+    ]
   }
 ]
