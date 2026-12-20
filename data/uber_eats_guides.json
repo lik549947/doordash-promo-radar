@@ -857,5 +857,34 @@
         "https://www.uber.com/us/en/uber-one/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/small-order-fee",
+    "date": "2026-12-20",
+    "checked_at": "2026-12-20",
+    "title": "Uber Eats Small Order Fee: Add an Item or Pay the Fee?",
+    "description": "Find the Small Order Fee at checkout and compare the final total before and after adding an item to see which costs less.",
+    "answer": "<strong>Uber Eats may add a Small Order Fee when your order subtotal is below a minimum.</strong> If adding an item removes the fee, compare both final checkout totals before you decide. The basket without the fee can still cost more.",
+    "sections": [
+      [
+        "Check which amount the fee is tied to",
+        "<p>Open the checkout breakdown for the store and basket you actually intend to order. Look for the Small Order Fee by name. Uber Help ties it to the order subtotal and says adding items can remove it. A separate Delivery Fee can still be listed after the Small Order Fee disappears. Use the threshold shown for your order if the app displays one. The official fee overview does not specify a universal minimum.</p>"
+      ],
+      [
+        "Compare what you would actually pay",
+        "<p>Start with the basket you want and record the final checkout total. Add something you would use, return to checkout, and check whether the Small Order Fee disappeared. Keep the store, address, delivery option and tip selection fixed where possible so those choices do not explain the difference. Then subtract the original total from the revised total.</p><ul><li>If the result is negative and the fee is gone, the larger basket costs less at those quotes.</li><li>If the result is zero, the two baskets cost the same at checkout.</li><li>If the result is positive, that difference is the extra cost of keeping the item. Decide whether you want it at that price.</li></ul>"
+      ],
+      [
+        "If the fee stays or another line changes",
+        "<p>A larger subtotal by itself does not prove you cleared the minimum. Keep the revised basket only if you want it at the displayed price. If the fee disappears but a discount or another charge changes too, use the final totals for your decision and the named lines to explain the difference. If checkout groups charges together, you can still compare totals. Leave the fee amount unconfirmed when you cannot isolate it.</p><p>For changes to the delivery charge itself, see the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees that may apply to your order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
