@@ -886,5 +886,38 @@
         "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/marketplace-fee-at-checkout",
+    "date": "2026-12-21",
+    "checked_at": "2026-12-21",
+    "title": "Uber Eats Marketplace Fee at Checkout: What It Means",
+    "description": "Identify the Marketplace Fee charged to customers on merchant-delivered orders, and check it against the fees on your receipt.",
+    "answer": "<strong>Uber Eats may show a Marketplace Fee at checkout when the store handles delivery itself or uses its own delivery service.</strong> Open the fee breakdown for your order to see the amount. A percentage from a restaurant pricing guide describes a merchant charge and cannot tell you what you will pay.",
+    "sections": [
+      [
+        "Start with who delivers the order",
+        "<p>Check the delivery information for the exact store you selected. Uber describes the customer Marketplace Fee as a charge that helps operate the platform on merchant-delivered orders. It says the fee may be flat or based on the order subtotal, with a minimum or maximum possible. Use your displayed quote for the amount.</p>"
+      ],
+      [
+        "Read the fee on the right document",
+        "<p>If you are holding a customer checkout or receipt, record the Marketplace Fee listed for your order. If you are reading a restaurant payout statement, use the merchant agreement and payout report for that charge. Mark the two amounts separately if you have both records. The same wording on the two documents gives you no basis to apply one rate to the other.</p><p>If the store lists a Delivery Fee as well, record it separately. Look for the fee names themselves before classifying a combined fees amount. When the breakdown never exposes the Marketplace Fee separately, leave its individual amount unconfirmed.</p>"
+      ],
+      [
+        "What to send if the receipt differs",
+        "<p>Save the checkout breakdown and compare it with the final receipt for the same order. Note the branch, the fee name and the two amounts. If checkout showed a Marketplace Fee and the receipt shows a Service Fee instead, report the label change along with any difference in price. If the label is unchanged but the amount differs, quote both amounts and ask support to explain that line. This gives support the exact discrepancy without asking them to infer it from the total.</p><p>For the base delivery charge, see the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees that may apply to your order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ],
+      [
+        "Uber Eats U.S. merchant pricing",
+        "https://merchants.ubereats.com/us/en/pricing/"
+      ]
+    ]
   }
 ]
