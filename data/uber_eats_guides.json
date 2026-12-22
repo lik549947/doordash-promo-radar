@@ -919,5 +919,34 @@
         "https://merchants.ubereats.com/us/en/pricing/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/seattle-local-operating-fee",
+    "date": "2026-12-22",
+    "checked_at": "2026-12-22",
+    "title": "Uber Eats Seattle Local Operating Fee: What to Check",
+    "description": "Find the Seattle Local Operating Fee on an Uber Eats order and compare it with the delivery fee and taxes before you pay.",
+    "answer": "<strong>Uber Eats lists a Local Operating Fee for Seattle, Washington, to offset costs associated with local rules for delivery platforms.</strong> Check the fee breakdown for your actual delivery address before ordering. Note the amount under that label separately from delivery and tax.",
+    "sections": [
+      [
+        "Check the quote for your actual address",
+        "<p>Choose your delivery address, the store branch and the items you want. Open the checkout breakdown and look for Local Operating Fee. Uber's public fee overview identifies Seattle but does not give a universal dollar amount for that line. Use the amount shown for your order.</p>"
+      ],
+      [
+        "Compare the same line if the total changes",
+        "<p>Save the checkout breakdown before editing your order. If the total changes after you change the delivery address, compare the Local Operating Fee line first. Then compare Delivery Fee and tax on their own lines. If only Delivery Fee changed, the two quotes do not show a change in the local fee. If several lines moved, list each difference separately before attributing the higher total to Seattle's fee.</p><p>If switching addresses also changes the store branch or the items available, record those differences too. You can still compare the price of the two orders, but the quotes alone cannot isolate what the address change did.</p>"
+      ],
+      [
+        "Check the final receipt",
+        "<p>Match the checkout and receipt to the same order. If checkout shows a delivery discount and the receipt still lists a Local Operating Fee, check which line the discount actually reduced. If the local fee itself differs between checkout and receipt, save both breakdowns and identify that line by name in Help for the order. If the breakdown groups fees and you cannot isolate the amount, ask support which amount, if any, was the local fee.</p><p>For changes to the base charge, see the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee guide</a>.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats Help: fees that may apply to your order",
+        "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
