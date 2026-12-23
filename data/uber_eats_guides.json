@@ -948,5 +948,38 @@
         "https://help.uber.com/en/ubereats/restaurants/article/what-fees-may-apply-to-my-order?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/no-rush-delivery",
+    "date": "2026-12-23",
+    "checked_at": "2026-12-23",
+    "title": "Uber Eats No Rush Delivery: Check Your Actual Savings",
+    "description": "Compare Uber Eats No Rush and Standard checkout totals and decide whether the savings are worth the longer delivery window.",
+    "answer": "<strong>Uber Eats No Rush can lower the cost of an eligible order if you can accept a more flexible delivery window.</strong> Choose it at checkout when offered, then compare the final total and delivery estimate with Standard before placing the order.",
+    "sections": [
+      [
+        "Find No Rush on this order",
+        "<p>Open the delivery options for your current basket. Uber describes No Rush as an available savings option on eligible orders and says it may reduce the delivery fee. If the option is missing for this basket, you have no No Rush quote to compare. The public explanations do not give a fixed savings amount for your order.</p>"
+      ],
+      [
+        "Measure the savings without counting them twice",
+        "<p>Record the Standard total and delivery window before switching. Keep the address, store, basket, account and tip selection fixed. Select No Rush, reopen the breakdown and write down the new total. Subtract the No Rush total from the Standard total. A positive difference is what this checkout saves you. If the totals match, you have no net savings even if a savings label appears.</p><p>Look for a lower Delivery Fee or an itemized credit. If the lower fee is already reflected in the total, do not subtract the credit again. If a promotion or membership benefit also changes, note that line. You can still compare what you would pay, but you cannot attribute the entire difference to the delivery fee.</p>"
+      ],
+      [
+        "Set a limit on how long you can wait",
+        "<p>Check the latest time shown for No Rush against the time you need the order. If that estimate is too late, keep Standard if its estimate fits. If the fee is lower and you can accept the later window, check that No Rush remains selected on the final review screen. If the app refreshes the quote, use the new total and window to make the decision again.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Eats U.S.: savings and No Rush",
+        "https://about.ubereats.com/us/en/c/savings/"
+      ],
+      [
+        "Uber U.S.: delivery costs and No Rush",
+        "https://www.uber.com/us/en/blog/grocery-delivery-cost/"
+      ]
+    ]
   }
 ]
