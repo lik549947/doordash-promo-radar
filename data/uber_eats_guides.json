@@ -981,5 +981,38 @@
         "https://www.uber.com/us/en/blog/grocery-delivery-cost/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/grocery-bag-fee",
+    "date": "2026-12-24",
+    "checked_at": "2026-12-24",
+    "title": "Uber Eats Grocery Bag Fee: Where to Check the Charge",
+    "description": "Find the bag charge on a U.S. Uber Eats grocery order and compare checkout with the final receipt, even when delivery is free.",
+    "answer": "<strong>Uber Eats may charge for single-use bags on a grocery order even when the delivery fee is zero.</strong> Check the fee breakdown before placing the order, then compare it with the final receipt. A bag charge can come from the merchant or a local requirement.",
+    "sections": [
+      [
+        "Why the fee can appear",
+        "<p>Uber’s U.S. grocery guide lists bags separately from delivery and service fees. Its help page says merchant charges and local requirements can apply to single-use bags. Use the amount shown for your order instead of assuming a nationwide price or a fixed bag count.</p>"
+      ],
+      [
+        "Compare the same charge at checkout and on the receipt",
+        "<p>Before ordering, note the amount shown for bags or packaging if checkout itemizes it. Record the delivery fee separately. After delivery, open the order receipt and find the matching description. If both screens show a bag charge, subtract the checkout amount from the receipt amount. The result tells you how much that line changed.</p><p>If checkout groups the charge under a broader fees line, expand the breakdown if available. When neither screen itemizes the bag amount, you cannot isolate it by subtracting the two order totals. Grocery substitutions and updated taxes can move the total at the same time.</p>"
+      ],
+      [
+        "What to ask if the amount does not match",
+        "<p>Open Help from the affected order and point to the exact fee label. Give the amount shown at checkout and the amount on the final receipt if you have both. If the receipt gives a per-bag price and quantity, multiply them and compare the result with the bag line. If either input is missing, ask for the bag count and unit price before deciding whether the line is wrong.</p><p>If the delivery fee reads zero and the bag line still has an amount, the receipt shows a separate packaging charge. Check the terms on the actual offer if you expected it to cover that charge too.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber U.S. grocery delivery fees",
+        "https://www.uber.com/us/en/blog/grocery-delivery-cost/"
+      ],
+      [
+        "Uber Help: Fees that may apply",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
