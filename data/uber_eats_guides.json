@@ -1014,5 +1014,38 @@
         "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/grocery-tax-estimate",
+    "date": "2026-12-25",
+    "checked_at": "2026-12-25",
+    "title": "Uber Eats Grocery Tax Estimate vs. Final Receipt",
+    "description": "Check why estimated tax on an Uber Eats grocery delivery can change and separate the tax difference from delivery fees on the final receipt.",
+    "answer": "<strong>Uber Eats estimates tax at checkout, so your grocery receipt can show a different tax amount after items are substituted, refunded, or weighed.</strong> Compare the tax amounts for the same order first. Then check the delivery fee separately before attributing any change to delivery.",
+    "sections": [
+      [
+        "What can change between checkout and delivery",
+        "<p>Uber’s U.S. grocery pricing guide says the final tax can be higher or lower than the checkout estimate. Substitutions, refunds, and items priced by weight or volume can affect it. The guide does not give a single tax rate you can apply to every basket.</p>"
+      ],
+      [
+        "Reconcile the tax and delivery lines separately",
+        "<p>Keep the checkout breakdown with your estimated tax and delivery fee. When the final receipt is ready, match it to the same order and record the corresponding lines. Subtract the checkout tax from the final tax. A positive result means tax went up and a negative result means it went down. Repeat that subtraction using only the delivery fee figures. If the delivery difference is zero, a change in the overall total does not establish an increase in the delivery fee.</p><p>When both lines change, compare the remaining differences against the final item list, discounts and other fees. If a tax or delivery figure is missing from either breakdown, mark that line as unverified instead of treating it as zero. The difference between the two order totals cannot fill in the missing line.</p>"
+      ],
+      [
+        "Which details to give order support",
+        "<p>If the final tax surprises you, compare any substituted item, refunded item or final weight with what appeared at checkout. Note the item that changed and the two tax amounts if both are available. If you contact support from the affected order, ask about the difference on the tax line. Include the delivery amounts separately if that line also changed. That gives support a specific discrepancy to review without assuming which product or fee produced it.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber U.S. grocery delivery pricing",
+        "https://www.uber.com/us/en/blog/grocery-delivery-cost/"
+      ],
+      [
+        "Uber Help: Fees that may apply",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
