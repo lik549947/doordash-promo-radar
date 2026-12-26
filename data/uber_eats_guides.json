@@ -1047,5 +1047,38 @@
         "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/bundle-order-delivery-fee",
+    "date": "2026-12-26",
+    "checked_at": "2026-12-26",
+    "title": "Uber Eats Bundle Order Delivery Fee: What the Second Store Adds",
+    "description": "See when Uber Eats waives an extra delivery fee on a two-store bundle and how to compare the bundled checkout with separate orders.",
+    "answer": "<strong>If you add a second store with Uber Eats’ bundle option before checking out, Uber says there is no additional delivery fee for the second store.</strong> Look for the bundle option after adding items from the first store, then check that both stores are listed before you place the order. The first store’s delivery fee can still apply.",
+    "sections": [
+      [
+        "Check that both stores are in the bundle",
+        "<p>Add the first store’s items to your cart and look for the bundle option on that store’s menu. Select an eligible second store through that option. If the second store is missing from the bundle choices, check its separate checkout for its actual delivery charge. Uber’s U.S. announcement describes nearby merchants, so a store appearing in ordinary search does not establish that you can bundle it.</p>"
+      ],
+      [
+        "Compare the two ways to buy the same items",
+        "<p>Before paying, note the delivery fee shown for the first store alone. Then add the second store through the bundle option and review the delivery charges on the combined checkout. If the amounts are itemized, compare delivery with delivery. The price of the second store’s items still belongs in your total.</p><p>To decide whether the bundle costs less overall, compare its checkout total with the sum of the two standalone checkout totals. Keep the address and items the same, and compare with the same tipping assumptions. Record any different discount before attributing the entire difference to delivery. If you cannot preview both separate carts without losing the bundle, treat the standalone comparison as unknown.</p>"
+      ],
+      [
+        "Recheck the receipt if one store drops out",
+        "<p>Uber Help says the bundle can become a single order if one store cannot fulfill its part. Check which store remains and which charges are shown before comparing the receipt with your original checkout. If you reorder the missing items separately, use the new checkout to see its delivery fee. The original bundle’s terms do not tell you what that replacement order will cost.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: Pre-checkout bundling",
+        "https://help.uber.com/ubereats/restaurants/article/pre-checkout-bundling?nodeId=812dcbd2-6385-4587-a956-a1a4b789156d"
+      ],
+      [
+        "Uber U.S.: Multi-store ordering",
+        "https://www.uber.com/us/en/newsroom/multi-store-ordering/"
+      ]
+    ]
   }
 ]
