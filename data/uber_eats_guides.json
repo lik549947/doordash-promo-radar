@@ -1080,5 +1080,38 @@
         "https://www.uber.com/us/en/newsroom/multi-store-ordering/"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/delivery-fee-pending-card-charge",
+    "date": "2026-12-27",
+    "checked_at": "2026-12-27",
+    "title": "Uber Eats Delivery Fee or Pending Card Charge? How to Tell",
+    "description": "Match an Uber Eats order receipt to your card activity to tell a delivery fee from a temporary authorization or a possible duplicate payment.",
+    "answer": "<strong>Check the Delivery Fee line on your Uber Eats receipt before treating a pending card entry as an extra fee.</strong> Uber says a temporary card authorization can appear alongside the actual payment. Check which entries are pending and which have posted before comparing them with the receipt.",
+    "sections": [
+      [
+        "Read the order receipt before the card statement",
+        "<p>Open the receipt for the specific order and locate the Delivery Fee line. Note that amount and the total charged to your payment method if the receipt shows it. The first figure identifies the delivery charge. The second is the figure to match with your payment activity.</p>"
+      ],
+      [
+        "Match one order across the two screens",
+        "<p>In your card activity, sort the apparent matches into pending and posted entries. Compare the posted amount with the card payment on the receipt. If that amount matches and the other entry is pending, ask your card issuer whether the pending entry is an authorization for the same purchase. Similar amounts alone cannot establish that both entries belong to the same order.</p><p>If two charges have posted, check nearby Uber Eats receipts for a separate order that explains one of them. If neither another order nor a separate payment on the receipt explains the second entry, ask Uber support to review both posted charges. Keep the dates, amounts and order reference handy. Avoid sending a full card number or a screenshot showing unrelated payments.</p>"
+      ],
+      [
+        "When the fee itself looks different",
+        "<p>If you saved the original checkout, compare its delivery line with the receipt’s delivery line. That difference measures the change in delivery fees. If you have only a pending amount and a final receipt, you can compare payment status, but the pending total cannot recover the original delivery fee. Ask Uber about the disputed receipt line and your issuer about the status of the card entry.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: Card authorization holds",
+        "https://help.uber.com/ubereats/restaurants/article/authorization-holds---faq-?nodeId=7d54cecd-0a4c-44c6-aeea-81ec9e3a5f95"
+      ],
+      [
+        "Uber Help: Fees that may apply",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
