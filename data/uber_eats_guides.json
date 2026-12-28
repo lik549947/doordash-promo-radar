@@ -1113,5 +1113,42 @@
         "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/delivery-fee-vs-tip",
+    "date": "2026-12-28",
+    "checked_at": "2026-12-28",
+    "title": "Uber Eats Delivery Fee vs. Tip: Which Changed on Your Receipt?",
+    "description": "Compare the delivery fee and tip on an Uber Eats receipt and check whether a tip update explains a higher total.",
+    "answer": "<strong>The Uber Eats delivery fee and the optional tip are separate charges.</strong> If your total rose after you added a tip, compare the Tip and Delivery Fee lines on the original and updated receipts for the same order. The total alone cannot tell you which line changed.",
+    "sections": [
+      [
+        "What each line pays for",
+        "<p>Uber lists the delivery fee among its order charges. A tip you add in the app is included in the order total and goes to the delivery person. Uber Help says that adding a tip after delivery triggers an updated receipt by email.</p>"
+      ],
+      [
+        "Check whether the tip explains the new total",
+        "<p>Match the receipts using the order reference. Subtract the original tip from the updated tip, and do the same for the delivery fee. If the delivery fee stayed the same and the tip difference equals the increase in the total, check that the other lines match before concluding the tip explains the increase.</p><p>If both the tip and delivery fee changed, subtract their combined difference from the change in the total. Compare what remains with changes in the subtotal, taxes, discounts and other fees. If you only have the updated receipt, it can tell you what you paid for delivery and the tip, but it cannot establish what changed.</p>"
+      ],
+      [
+        "What to do if the tip line looks wrong",
+        "<p>Open the affected order in the app. Uber Help distinguishes a tip added before delivery, which may still be editable shortly after delivery, from one first added after delivery, which it says cannot be edited. If the edit option is available, use it and verify the new amount on the receipt. If it is unavailable or the receipt still shows a different amount, identify the specific line and amount when you contact order support.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: Add or change a tip",
+        "https://help.uber.com/ubereats/restaurants/article/add-or-change-tip-amount-for-a-past-order?nodeId=1d78007e-15cb-4e4e-8c66-11d1898fff94"
+      ],
+      [
+        "Uber Help: Tips and order totals",
+        "https://help.uber.com/ubereats/stores/article/are-tips-included-in-my-order-total?nodeId=ea4cb528-a49c-4b55-a1f9-380ea464f0d3"
+      ],
+      [
+        "Uber Help: Order fees",
+        "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
+      ]
+    ]
   }
 ]
