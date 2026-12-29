@@ -1150,5 +1150,38 @@
         "https://help.uber.com/ubereats/restaurants/article/node?nodeId=65d229e2-a2b4-4fa0-b10f-b36c9546cf55"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/group-order-delivery-fee",
+    "date": "2026-12-29",
+    "checked_at": "2026-12-29",
+    "title": "Uber Eats Group Order Delivery Fee: Who Pays What?",
+    "description": "Check who pays the Uber Eats delivery fee on a group order and calculate your share when guests pay separately.",
+    "answer": "<strong>Uber says a split-bill large group order divides a flat delivery fee evenly among participants.</strong> Before paying, check whether the host chose to cover everyone or asked guests to pay for themselves. Use the fee shown for your group order when working out your share.",
+    "sections": [
+      [
+        "Check which payment option the host selected",
+        "<p>Uber Help describes two ways to pay for a group order. The host can pay the bill or have guests pay for themselves. Its large-group FAQ distinguishes flat fees from percentage-based charges and says each guest chooses their own tip in split-bill mode. Check the payment option before using any split calculation.</p>"
+      ],
+      [
+        "Calculate your share using the group checkout",
+        "<p>Divide the flat delivery fee for the group by the number of participants sharing that fee. Use the people included in the order when it is ready to submit. An invitation alone does not tell you who ended up participating. If someone changes their plans, check the participant count and fee again.</p><p>Suppose two guests pick meals at different prices. Under an even split, their portions of the flat delivery fee are equal, although their checkout totals can differ. Compare the delivery portion separately from each meal, tax, service fee and tip. If your checkout only shows a combined fees amount, you cannot confirm the delivery share from that amount alone.</p>"
+      ],
+      [
+        "Compare your group share with a standalone order",
+        "<p>Compare the share shown for the group with the delivery fee for your own cart at the same address. To find the difference in total cost, compare the full payable amounts with the same items and tip. If the host paid the bill and asks guests to reimburse them privately, use the host’s receipt and agree how to divide it. That reimbursement reflects your group’s agreement.</p>"
+      ]
+    ],
+    "faqs": [],
+    "sources": [
+      [
+        "Uber Help: Large group order fees",
+        "https://help.uber.com/ubereats/restaurants/article/large-group-orders-faq?nodeId=5dfdd2a2-ac78-4dd8-81c4-0500ca29cc12"
+      ],
+      [
+        "Uber Help: Group order payment options",
+        "https://help.uber.com/so/ubereats/restaurants/article/how-to-place-a-group-order-?nodeId=886fdace-3cee-4658-9d3c-7cadfbec5280"
+      ]
+    ]
   }
 ]
