@@ -1,0 +1,5 @@
+context,service_fee_rule,qualification,source_date,source_url
+Most US markets in current help,Variable with factors including distance and order size,Check the amount shown for the order,Accessed 2026-12-31 UTC,https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay
+Other US markets in current help,Generally a percentage of subtotal,Eligible DashPass orders may have a reduced fee and a minimum may apply,Accessed 2026-12-31 UTC,https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay
+Eligible DashPass restaurant orders in historical announcement,5 percent for most eligible orders,Historical description only; a minimum may apply on small orders,2023-06-28,https://about.doordash.com/en-us/news/transparency-and-affordability
+Updated model announced in 2026,Varies with distance and order size,Phased rollout; no universal percentage specified in announcement,2026-07-23,https://about.doordash.com/en-us/news/updating-our-fee-structure

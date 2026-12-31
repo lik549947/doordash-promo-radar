@@ -238,5 +238,17 @@
     "target": "/instacart-service-fee/",
     "anchor": "Instacart service fee comparison",
     "sentence": "For delivery and pickup charges, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/doordash-service-fee/",
+    "anchor": "DoorDash service fee verification guide",
+    "sentence": "To reconcile checkout and receipt charges, use the {link}."
+  },
+  {
+    "source": "/doordash/",
+    "target": "/doordash-service-fee/",
+    "anchor": "DoorDash service fee guide",
+    "sentence": "For service-fee rules and receipt checks, see the {link}."
   }
 ]

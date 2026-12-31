@@ -93,7 +93,7 @@ def render_simple_markdown(text):
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
-                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv"
+                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -812,6 +812,42 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(instacart_csv, instacart_folder / instacart_csv.name)
         urls.append(instacart_url)
+    doordash_markdown = ROOT / "content" / "doordash-service-fee.md"
+    doordash_csv = ROOT / "guide_downloads" / "doordash-service-fee" / "doordash-service-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and doordash_markdown.is_file() and doordash_csv.is_file():
+        markdown = doordash_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("DoorDash service fee draft is missing its title")
+        doordash_title = title_match.group(1).strip()
+        doordash_url = f"{base}/doordash-service-fee/"
+        doordash_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "doordash-service-fee/index.html"
+        ]["date"]
+        doordash_folder = OUT / "doordash-service-fee"
+        doordash_folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        download = '<p><a class="download-button" href="doordash-service-fee-comparison.csv" download>Download fee comparison (CSV)</a></p>'
+        body = body.replace("</table></div>", "</table></div>" + download, 1)
+        source_links = [
+            ("DoorDash fee help", "https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay"),
+            ("2023 fee announcement", "https://about.doordash.com/en-us/news/transparency-and-affordability"),
+            ("2026 fee update", "https://about.doordash.com/en-us/news/updating-our-fee-structure"),
+            ("DashPass help", "https://help.doordash.com/en-us/consumers/article/what-is-dashpass"),
+            ("Receipt help", "https://help.doordash.com/en-us/consumers/article/how-do-i-receive-a-receipt-for-my-order"),
+        ]
+        body += '<section><h2>Official sources</h2><ul>' + "".join(
+            f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in source_links
+        ) + '</ul></section>'
+        (doordash_folder / "index.html").write_text(page(
+            doordash_title,
+            "Compare DoorDash service fees, membership conditions and checkout charges.",
+            doordash_url, body,
+            {"@context": "https://schema.org", "@type": "Article", "headline": doordash_title,
+             "datePublished": doordash_date, "mainEntityOfPage": doordash_url},
+        ), encoding="utf-8")
+        shutil.copyfile(doordash_csv, doordash_folder / doordash_csv.name)
+        urls.append(doordash_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
