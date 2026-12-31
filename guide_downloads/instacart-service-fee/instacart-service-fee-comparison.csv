@@ -1,0 +1,5 @@
+checked_date_utc,order_type,membership,service_fee,other_fee_conditions,source
+2026-12-31,Delivery,Standard,Varies by order,Delivery and optional priority fees may apply,https://www.instacart.com/help/article/service-fee
+2026-12-31,Delivery,Instacart+,Service fees still apply,Eligible delivery fee waivers have minimums,https://www.instacart.com/instacart-plus
+2026-12-31,Pickup,Standard,$0,Pickup fee may apply at certain retailers,https://www.instacart.com/help/article/service-fee
+2026-12-31,Pickup,Instacart+,$0,Pickup fee may apply at certain retailers,https://www.instacart.com/help/article/service-fee

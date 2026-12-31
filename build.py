@@ -93,7 +93,7 @@ def render_simple_markdown(text):
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
-                "aldi-delivery-fee-comparison.csv"
+                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -788,6 +788,29 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(aldi_csv, aldi_folder / aldi_csv.name)
         urls.append(aldi_url)
+    instacart_markdown = ROOT / "content" / "instacart-service-fee.md"
+    instacart_csv = ROOT / "guide_downloads" / "instacart-service-fee" / "instacart-service-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and instacart_markdown.is_file() and instacart_csv.is_file():
+        markdown = instacart_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Instacart service fee draft is missing its title")
+        instacart_title = title_match.group(1).strip()
+        instacart_url = f"{base}/instacart-service-fee/"
+        instacart_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "instacart-service-fee/index.html"
+        ]["date"]
+        instacart_folder = OUT / "instacart-service-fee"
+        instacart_folder.mkdir(parents=True, exist_ok=True)
+        (instacart_folder / "index.html").write_text(page(
+            instacart_title,
+            "Compare Instacart service fees, membership conditions and checkout charges.",
+            instacart_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": instacart_title,
+             "datePublished": instacart_date, "mainEntityOfPage": instacart_url},
+        ), encoding="utf-8")
+        shutil.copyfile(instacart_csv, instacart_folder / instacart_csv.name)
+        urls.append(instacart_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

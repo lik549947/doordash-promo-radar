@@ -232,5 +232,11 @@
     "target": "/aldi-delivery-fee/",
     "anchor": "ALDI delivery fee comparison",
     "sentence": "For ALDI delivery and membership charges, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/instacart-service-fee/",
+    "anchor": "Instacart service fee comparison",
+    "sentence": "For delivery and pickup charges, see the {link}."
   }
 ]
