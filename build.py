@@ -92,7 +92,8 @@ def render_simple_markdown(text):
             parsed = urlparse(target)
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
-                "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv"
+                "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
+                "aldi-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -764,6 +765,29 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(kroger_csv, kroger_folder / kroger_csv.name)
         urls.append(kroger_url)
+    aldi_markdown = ROOT / "content" / "aldi-delivery-fee.md"
+    aldi_csv = ROOT / "guide_downloads" / "aldi-delivery-fee" / "aldi-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and aldi_markdown.is_file() and aldi_csv.is_file():
+        markdown = aldi_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("ALDI delivery fee draft is missing its title")
+        aldi_title = title_match.group(1).strip()
+        aldi_url = f"{base}/aldi-delivery-fee/"
+        aldi_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "aldi-delivery-fee/index.html"
+        ]["date"]
+        aldi_folder = OUT / "aldi-delivery-fee"
+        aldi_folder.mkdir(parents=True, exist_ok=True)
+        (aldi_folder / "index.html").write_text(page(
+            aldi_title,
+            "Compare ALDI delivery fees, membership conditions and checkout charges.",
+            aldi_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": aldi_title,
+             "datePublished": aldi_date, "mainEntityOfPage": aldi_url},
+        ), encoding="utf-8")
+        shutil.copyfile(aldi_csv, aldi_folder / aldi_csv.name)
+        urls.append(aldi_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

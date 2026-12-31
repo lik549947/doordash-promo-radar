@@ -1,0 +1,5 @@
+checked_date_utc,market,order_type,membership,delivery_fee,conditions,other_fees,source
+2026-12-31,Los Angeles CA,Same-day ALDI delivery,Instacart+,$0,Eligible grocery orders $10+; eligibility applies,Service fees apply,https://www.instacart.com/retailer/aldi-delivery/ca/near-me-in-los-angeles-ca
+2026-12-31,Los Angeles CA,Same-day ALDI delivery,Non-member,Starts at $3.99,Orders over $35; fees vary for one-hour deliveries and orders under $35,Service fees vary,https://www.instacart.com/retailer/aldi-delivery/ca/near-me-in-los-angeles-ca
+2026-12-31,Los Angeles CA,ALDI curbside pickup,Instacart+ ,No pickup fee,Pickup via Instacart,Small basket fees may apply,https://www.instacart.com/retailer/aldi-delivery/ca/near-me-in-los-angeles-ca
+2026-12-31,Los Angeles CA,ALDI curbside pickup,Non-member,Typically $1.99,Pickup via Instacart,Small basket fees apply to some orders below $35,https://www.instacart.com/retailer/aldi-delivery/ca/near-me-in-los-angeles-ca

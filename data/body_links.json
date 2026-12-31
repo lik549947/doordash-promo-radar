@@ -226,5 +226,11 @@
     "target": "/kroger-delivery-fee/",
     "anchor": "Kroger delivery fee comparison",
     "sentence": "For the listed delivery options and Boost conditions, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/aldi-delivery-fee/",
+    "anchor": "ALDI delivery fee comparison",
+    "sentence": "For ALDI delivery and membership charges, see the {link}."
   }
 ]
