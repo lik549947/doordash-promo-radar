@@ -1229,5 +1229,51 @@
         "https://help.uber.com/ubereats/restaurants/article/fees-charged-for-ordering-with-uber-eats?nodeId=98748050-3fac-410b-8003-bcc12dc3e0ee"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/scheduled-order-delivery-fee",
+    "date": "2026-12-31",
+    "checked_at": "2026-12-31",
+    "title": "Uber Eats Scheduled Order Delivery Fee: Which Time Counts?",
+    "description": "Check when Uber applies a higher-than-usual delivery fee to a scheduled order, and how to compare the order-time quote with your receipt.",
+    "answer": "<strong>For the higher-than-usual delivery fee described in Uber Help, a scheduled order uses the fee amount at the time you place the order, not the future delivery time.</strong> Check the alert and Delivery Fee before submitting. This guidance covers that fee only; it is not a guarantee about every charge on an order.",
+    "sections": [
+      [
+        "Check whether Uber is showing the higher-than-usual fee",
+        "<p>Uber says a delivery fee may be higher than usual when orders in an area exceed the number of delivery people available. Its Help page says the app notifies you, shows an arrow under stores in affected areas, and displays the total fee before you place the order. Look for that signal and the Delivery Fee on the store page or checkout before relying on the scheduled-order rule.</p><p>If you do not see the alert, do not assume another fee line is the same high-demand fee. The published timing rule refers to “these fees” in that specific explanation. It does not classify every Service Fee, optional delivery choice, or local charge.</p>"
+      ],
+      [
+        "Use the order time, not the scheduled drop-off time",
+        "<p>Keep two moments separate: when you submit the order and the future delivery slot you selected. Uber says a scheduled order is subject to the higher-than-usual fees based on the amount at the time of the order, not the time it is delivered. In other words, do not try to reconstruct the quoted high-demand fee using how busy the area might be at the later delivery hour.</p><p>Before submitting, note the Delivery Fee and the time shown on your order confirmation. That gives you a reference point if you later review the charge. The Help article does not say that every other fee is fixed at the same moment or that no separate adjustment can ever occur.</p>"
+      ],
+      [
+        "Compare the same fee line on the order record",
+        "<ol><li>At checkout, record the store, scheduled slot, Delivery Fee, and order time.</li><li>After the order, open its receipt and locate the named Delivery Fee line.</li><li>Compare that line with the original quote. Keep Service Fee, tax, tip, and any separately named option in their own rows.</li><li>If the receipt combines charges or changes a label, mark the delivery-fee difference as unconfirmed instead of inferring it from the final total.</li></ol><p>The scheduled-order statement is about the higher-than-usual delivery fee. If you are comparing two separate quotes because the store, address, or checkout time changed, use the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee quote guide</a> to isolate those inputs.</p>"
+      ],
+      [
+        "If your receipt does not match the saved quote",
+        "<p>Keep the checkout record and the order receipt for the same scheduled order, then ask Uber Help about the named Delivery Fee line. Include the order reference, scheduled slot, original displayed amount, receipt amount, and whether the label changed. Do not describe a difference in total as proof that the fee was recalculated for the delivery-hour demand; Uber’s published scheduled-order rule says the higher-than-usual fee is tied to the order-time amount.</p><p>That distinction gives you a narrow question to check: whether the Delivery Fee on this order record matches the amount displayed when you submitted it. It does not determine the cause of any separate fee line.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Is a scheduled order delivery fee based on checkout time or delivery time?",
+        "For the higher-than-usual delivery fees covered by Uber Help’s busy-area explanation, the scheduled order uses the amount at order time, not delivery time."
+      ],
+      [
+        "Does this rule apply to every fee on a scheduled Uber Eats order?",
+        "Uber’s page only explains the higher-than-usual delivery fee. Check each separately named fee and its own displayed terms; do not apply this timing statement to unrelated charges."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Help: Why is the delivery fee higher than expected?",
+        "https://help.uber.com/ubereats/restaurants/article/why-is-the-delivery-fee-higher-than-expected?nodeId=191d9657-64da-4dba-94c6-f9701bf89801"
+      ],
+      [
+        "Uber Help: Delivery Fee",
+        "https://help.uber.com/en/ubereats/restaurants/article/delivery-fee?nodeId=d38364e7-99e4-46a3-be52-1b5a2b5bb230"
+      ]
+    ]
   }
 ]
