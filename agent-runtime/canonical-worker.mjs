@@ -52,7 +52,9 @@ export default {
     }
     return new HTMLRewriter().on("head", {
       element(head) {
-        head.prepend(url.pathname.startsWith("/target-delivery-fee/") ? deferredGoogleTag : googleTag, {html: true});
+        const deferAnalytics = url.pathname.startsWith("/target-delivery-fee/") ||
+          url.pathname.startsWith("/amazon-fresh-delivery-fee/");
+        head.prepend(deferAnalytics ? deferredGoogleTag : googleTag, {html: true});
       },
     }).transform(response);
   },
