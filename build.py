@@ -652,6 +652,38 @@ def main():
         )
         shutil.copyfile(walmart_csv, walmart_folder / walmart_csv.name)
         urls.append(walmart_url)
+    walmart_grocery_markdown = ROOT / "content" / "walmart-grocery-delivery-fee.md"
+    if base == "https://officialofferlinks.com" and walmart_grocery_markdown.is_file():
+        markdown = walmart_grocery_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Walmart grocery delivery fee guide is missing its title")
+        walmart_grocery_title = title_match.group(1).strip()
+        walmart_grocery_url = f"{base}/walmart-grocery-delivery-fee/"
+        walmart_grocery_date = json.loads(
+            (ROOT / "data" / "page_dates.json").read_text(encoding="utf-8")
+        )["walmart-grocery-delivery-fee/index.html"]["date"]
+        walmart_grocery_body = render_simple_markdown(markdown)
+        walmart_grocery_schema = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": walmart_grocery_title,
+            "datePublished": walmart_grocery_date,
+            "mainEntityOfPage": walmart_grocery_url,
+        }
+        walmart_grocery_folder = OUT / "walmart-grocery-delivery-fee"
+        walmart_grocery_folder.mkdir(parents=True, exist_ok=True)
+        (walmart_grocery_folder / "index.html").write_text(
+            page(
+                walmart_grocery_title,
+                "Understand why a Walmart grocery delivery pending charge can differ from the final order total, and how to reconcile the fee lines.",
+                walmart_grocery_url,
+                walmart_grocery_body,
+                walmart_grocery_schema,
+            ),
+            encoding="utf-8",
+        )
+        urls.append(walmart_grocery_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

@@ -25,6 +25,8 @@ The figures above are Walmart’s published reference amounts, checked January 1
 
 Use this sequence before placing the order:
 
+For a pending amount that differs from your completed grocery order, see our [Walmart grocery delivery pending-charge guide](/walmart-grocery-delivery-fee/).
+
 1. **Choose the fulfillment method.** Confirm whether each item is store delivery, shipping, or pickup. An order can contain more than one path.
 2. **Check the address and store.** If the address is outside the selected store’s delivery area, store delivery may not be an option. Walmart’s help page says to choose another listed store, shipping, or pickup when no delivery store is available.
 3. **Check the time slot and speed.** A standard slot, Express, delivery in three hours or less, and drone delivery are separate options with separate fee rules.
