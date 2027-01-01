@@ -280,5 +280,11 @@
     "target": "/meijer-delivery-fee/",
     "anchor": "Meijer delivery fee comparison",
     "sentence": "For Meijer and Shipt checkout conditions, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/wegmans-delivery-fee/",
+    "anchor": "Wegmans delivery fee comparison",
+    "sentence": "For Wegmans delivery charges and linked membership conditions, see the {link}."
   }
 ]

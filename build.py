@@ -94,7 +94,7 @@ def render_simple_markdown(text):
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
                 "aldi-delivery-fee-comparison.csv", "instacart-fees-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
-                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv", "safeway-delivery-fee-comparison.csv", "meijer-delivery-fee-comparison.csv"
+                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv", "safeway-delivery-fee-comparison.csv", "meijer-delivery-fee-comparison.csv", "wegmans-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -985,6 +985,30 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(meijer_csv, meijer_folder / meijer_csv.name)
         urls.append(meijer_url)
+    wegmans_markdown = ROOT / "content" / "wegmans-delivery-fee.md"
+    wegmans_csv = ROOT / "guide_downloads" / "wegmans-delivery-fee" / "wegmans-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and wegmans_markdown.is_file() and wegmans_csv.is_file():
+        markdown = wegmans_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Wegmans delivery fee draft is missing its title")
+        wegmans_title = title_match.group(1).strip()
+        wegmans_url = f"{base}/wegmans-delivery-fee/"
+        wegmans_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "wegmans-delivery-fee/index.html"
+        ]["date"]
+        wegmans_folder = OUT / "wegmans-delivery-fee"
+        wegmans_folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="wegmans-delivery-fee-comparison.csv" download>', '<a class="download-button" href="wegmans-delivery-fee-comparison.csv" download>', 1)
+        (wegmans_folder / "index.html").write_text(page(
+            wegmans_title, "Compare Wegmans standard delivery, linked Instacart+ and pickup charges, with a downloadable fee table and checkout steps.",
+            wegmans_url, body,
+            {"@context": "https://schema.org", "@type": "Article", "headline": wegmans_title,
+             "datePublished": wegmans_date, "mainEntityOfPage": wegmans_url},
+        ), encoding="utf-8")
+        shutil.copyfile(wegmans_csv, wegmans_folder / wegmans_csv.name)
+        urls.append(wegmans_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
