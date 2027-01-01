@@ -54,7 +54,8 @@ export default {
       element(head) {
         const deferAnalytics = url.pathname.startsWith("/target-delivery-fee/") ||
           url.pathname.startsWith("/amazon-fresh-delivery-fee/") ||
-          url.pathname.startsWith("/whole-foods-delivery-fee/");
+          url.pathname.startsWith("/whole-foods-delivery-fee/") ||
+          url.pathname.startsWith("/dominos-delivery-fee/");
         head.prepend(deferAnalytics ? deferredGoogleTag : googleTag, {html: true});
       },
     }).transform(response);
