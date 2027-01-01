@@ -1320,6 +1320,12 @@
         "Uber Help: What is Uber Direct?",
         "https://help.uber.com/merchants-and-restaurants/article/what-is-uber-direct?nodeId=9729ad9d-6f2c-496c-87de-4f56927ed4d7"
       ]
+    ],
+    "illustration_format": "svg",
+    "illustrations": [
+      "Diagram: an Uber Eats app order uses Marketplace checkout, while an order placed through a restaurant channel may be fulfilled by Uber Direct; identify the order channel first.",
+      "Diagram: compare the Uber Eats Marketplace Delivery Fee with the restaurant direct-order delivery charge, keeping other fee lines separate.",
+      "Diagram: when the receipt bundles charges, identify the order channel and request an itemized explanation instead of inferring the delivery fee from the total."
     ]
   }
 ]
