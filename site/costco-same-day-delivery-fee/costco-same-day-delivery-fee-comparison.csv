@@ -1,0 +1,5 @@
+Option,Fee or pricing rule,Condition,Checked UTC,Official source
+Standard,Standard delivery fees apply; item prices include service and delivery,Window depends on shopper availability; general order minimum $35,2027-01-01,https://www.costco.com/f/-/same-day/
+Priority,Priority fee applies,Faster estimated window than standard,2027-01-01,https://sameday.costco.com/store/costco/pages/help
+Long-distance,Long-distance fee applies,Address more than an hour from warehouse; minimum typically around $100 before taxes fees and tips,2027-01-01,https://sameday.costco.com/store/costco/pages/help
+Instacart+,Up to 3.5% savings in item prices,Actual savings vary; eligible account,2027-01-01,https://sameday.costco.com/store/costco/pages/pricing-policy

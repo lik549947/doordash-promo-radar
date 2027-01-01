@@ -94,7 +94,7 @@ def render_simple_markdown(text):
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
                 "aldi-delivery-fee-comparison.csv", "instacart-fees-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
-                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv", "safeway-delivery-fee-comparison.csv", "meijer-delivery-fee-comparison.csv", "wegmans-delivery-fee-comparison.csv", "dominos-delivery-fee-comparison.csv", "pizza-hut-delivery-fee-comparison.csv"
+                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv", "safeway-delivery-fee-comparison.csv", "meijer-delivery-fee-comparison.csv", "wegmans-delivery-fee-comparison.csv", "dominos-delivery-fee-comparison.csv", "pizza-hut-delivery-fee-comparison.csv", "costco-same-day-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -1057,6 +1057,30 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(pizza_hut_csv, pizza_hut_folder / pizza_hut_csv.name)
         urls.append(pizza_hut_url)
+    costco_same_day_markdown = ROOT / "content" / "costco-same-day-delivery-fee.md"
+    costco_same_day_csv = ROOT / "guide_downloads" / "costco-same-day-delivery-fee" / "costco-same-day-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and costco_same_day_markdown.is_file() and costco_same_day_csv.is_file():
+        markdown = costco_same_day_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Costco Same-Day delivery fee draft is missing its title")
+        costco_same_day_title = title_match.group(1).strip()
+        costco_same_day_url = f"{base}/costco-same-day-delivery-fee/"
+        costco_same_day_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "costco-same-day-delivery-fee/index.html"
+        ]["date"]
+        costco_same_day_folder = OUT / "costco-same-day-delivery-fee"
+        costco_same_day_folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="costco-same-day-delivery-fee-comparison.csv" download>', '<a class="download-button" href="costco-same-day-delivery-fee-comparison.csv" download>', 1)
+        (costco_same_day_folder / "index.html").write_text(page(
+            costco_same_day_title, "Check Costco Same-Day delivery pricing, priority and long-distance fees, and checkout steps.",
+            costco_same_day_url, body,
+            {"@context": "https://schema.org", "@type": "Article", "headline": costco_same_day_title,
+             "datePublished": costco_same_day_date, "mainEntityOfPage": costco_same_day_url},
+        ), encoding="utf-8")
+        shutil.copyfile(costco_same_day_csv, costco_same_day_folder / costco_same_day_csv.name)
+        urls.append(costco_same_day_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

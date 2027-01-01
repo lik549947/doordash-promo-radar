@@ -298,5 +298,17 @@
     "target": "/pizza-hut-delivery-fee/",
     "anchor": "Pizza Hut delivery fee comparison",
     "sentence": "For Pizza Hut delivery charges and local offer checks, see the {link}."
+  },
+  {
+    "source": "/costco-delivery-fee/",
+    "target": "/costco-same-day-delivery-fee/",
+    "anchor": "Costco Same-Day fee guide",
+    "sentence": "For priority and long-distance options, see the {link}."
+  },
+  {
+    "source": "/costco-same-day-delivery-fee/",
+    "target": "/costco-delivery-fee/",
+    "anchor": "Costco delivery fee comparison",
+    "sentence": "For the comparison with 2-Day shipping, see the {link}."
   }
 ]

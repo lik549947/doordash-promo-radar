@@ -21,7 +21,7 @@ function loadAnalytics(){
   document.head.appendChild(script);
 }
 window.addEventListener('load', () => {
-  if (location.pathname.startsWith('/pizza-hut-delivery-fee/')) {
+  if (location.pathname.startsWith('/pizza-hut-delivery-fee/') || location.pathname.startsWith('/costco-same-day-delivery-fee/')) {
     setTimeout(loadAnalytics, 8000);
     return;
   }
@@ -60,7 +60,8 @@ export default {
           url.pathname.startsWith("/amazon-fresh-delivery-fee/") ||
           url.pathname.startsWith("/whole-foods-delivery-fee/") ||
           url.pathname.startsWith("/dominos-delivery-fee/") ||
-          url.pathname.startsWith("/pizza-hut-delivery-fee/");
+          url.pathname.startsWith("/pizza-hut-delivery-fee/") ||
+          url.pathname.startsWith("/costco-same-day-delivery-fee/");
         head.prepend(deferAnalytics ? deferredGoogleTag : googleTag, {html: true});
       },
     }).transform(response);
