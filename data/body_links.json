@@ -250,5 +250,11 @@
     "target": "/doordash-service-fee/",
     "anchor": "DoorDash service fee guide",
     "sentence": "For service-fee rules and receipt checks, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/target-delivery-fee/",
+    "anchor": "Target delivery fee comparison",
+    "sentence": "For Target same-day delivery charges and checkout checks, see the {link}."
   }
 ]

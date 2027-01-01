@@ -93,7 +93,8 @@ def render_simple_markdown(text):
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
-                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv"
+                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
+                "target-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -848,6 +849,28 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(doordash_csv, doordash_folder / doordash_csv.name)
         urls.append(doordash_url)
+    target_markdown = ROOT / "content" / "target-delivery-fee.md"
+    target_csv = ROOT / "guide_downloads" / "target-delivery-fee" / "target-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and target_markdown.is_file() and target_csv.is_file():
+        markdown = target_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Target delivery fee draft is missing its title")
+        target_title = title_match.group(1).strip()
+        target_url = f"{base}/target-delivery-fee/"
+        target_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "target-delivery-fee/index.html"
+        ]["date"]
+        target_folder = OUT / "target-delivery-fee"
+        target_folder.mkdir(parents=True, exist_ok=True)
+        (target_folder / "index.html").write_text(page(
+            target_title, "Compare Target same-day delivery fees, membership conditions and checkout charges.",
+            target_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": target_title,
+             "datePublished": target_date, "mainEntityOfPage": target_url},
+        ), encoding="utf-8")
+        shutil.copyfile(target_csv, target_folder / target_csv.name)
+        urls.append(target_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

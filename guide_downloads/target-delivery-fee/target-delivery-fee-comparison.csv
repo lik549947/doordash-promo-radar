@@ -1,0 +1,6 @@
+Scenario,Delivery fee,Conditions,Official source
+Target Circle 360 eligible order,$0,"Eligible $35+ same-day delivery; local fees or taxes may apply",https://www.target.com/help/article/000193836
+Nonmember eligible order,$9.99,"Per order over $35; local fees or taxes may apply",https://www.target.com/help/article/000193836
+Circle 360 with EBT,$7,"May pay with another payment method without meeting $35 minimum",https://www.target.com/help/article/000193836
+California same-day delivery,Not specified,"CA Shipt Shopper Benefit Fee applies",https://www.target.com/help/articles/delivery-options/same-day-delivery
+New York City same-day delivery,Not specified,"NYC Operating Cost Fee applies",https://www.target.com/help/articles/delivery-options/same-day-delivery
