@@ -9,6 +9,23 @@ gtag('js', new Date());
 gtag('config', 'G-WVNVBJ3N7Q', {allow_google_signals: false, allow_ad_personalization_signals: false});
 </script>`;
 
+const deferredGoogleTag = `<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-WVNVBJ3N7Q', {allow_google_signals: false, allow_ad_personalization_signals: false});
+function loadAnalytics(){
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-WVNVBJ3N7Q';
+  document.head.appendChild(script);
+}
+window.addEventListener('load', () => {
+  if ('requestIdleCallback' in window) requestIdleCallback(loadAnalytics, {timeout: 3000});
+  else setTimeout(loadAnalytics, 0);
+}, {once: true});
+</script>`;
+
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
@@ -34,7 +51,9 @@ export default {
       return response;
     }
     return new HTMLRewriter().on("head", {
-      element(head) { head.prepend(googleTag, {html: true}); },
+      element(head) {
+        head.prepend(url.pathname.startsWith("/target-delivery-fee/") ? deferredGoogleTag : googleTag, {html: true});
+      },
     }).transform(response);
   },
 };
