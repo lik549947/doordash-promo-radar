@@ -292,5 +292,11 @@
     "target": "/dominos-delivery-fee/",
     "anchor": "Domino's delivery fee comparison",
     "sentence": "For Domino's local delivery charges and checkout checks, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/pizza-hut-delivery-fee/",
+    "anchor": "Pizza Hut delivery fee comparison",
+    "sentence": "For Pizza Hut delivery charges and local offer checks, see the {link}."
   }
 ]
