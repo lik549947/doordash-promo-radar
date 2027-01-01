@@ -82,6 +82,7 @@ def add_publication_date(path, value):
 
 def render_simple_markdown(text):
     """Render the small, controlled Markdown subset used by the Walmart guide."""
+    references = dict(re.findall(r"^\[(\d+)\]:\s*(https://\S+)\s*$", text, re.M))
     def inline(value):
         rendered = esc(value)
         links = []
@@ -90,7 +91,8 @@ def render_simple_markdown(text):
             label, target = match.groups()
             parsed = urlparse(target)
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
-                "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv"
+                "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
+                "sams-club-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -100,6 +102,13 @@ def render_simple_markdown(text):
             return f"\x00LINK{len(links) - 1}\x00"
 
         rendered = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", save_link, rendered)
+        def save_reference(match):
+            target = references.get(match.group(1))
+            if not target:
+                return match.group(0)
+            links.append(f'<a href="{esc(target)}" aria-label="Official source {match.group(1)}">[{match.group(1)}]</a>')
+            return f"\x00LINK{len(links) - 1}\x00"
+        rendered = re.sub(r"\[(\d+)\]", save_reference, rendered)
         rendered = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", rendered)
         rendered = re.sub(
             r"\x00LINK(\d+)\x00",
@@ -108,7 +117,7 @@ def render_simple_markdown(text):
         )
         return rendered
 
-    lines = text.splitlines()
+    lines = [line for line in text.splitlines() if not re.fullmatch(r"\[\d+\]:\s*https://\S+\s*", line.strip())]
     output, paragraph, list_tag, table_rows = [], [], None, []
 
     def close_list():
@@ -709,6 +718,29 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(costco_csv, costco_folder / costco_csv.name)
         urls.append(costco_url)
+    sams_markdown = ROOT / "content" / "sams-club-delivery-fee.md"
+    sams_csv = ROOT / "guide_downloads" / "sams-club-delivery-fee" / "sams-club-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and sams_markdown.is_file() and sams_csv.is_file():
+        markdown = sams_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Sam's Club delivery fee draft is missing its title")
+        sams_title = title_match.group(1).strip()
+        sams_url = f"{base}/sams-club-delivery-fee/"
+        sams_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "sams-club-delivery-fee/index.html"
+        ]["date"]
+        sams_folder = OUT / "sams-club-delivery-fee"
+        sams_folder.mkdir(parents=True, exist_ok=True)
+        (sams_folder / "index.html").write_text(page(
+            sams_title,
+            "Compare Sam's Club delivery fees for Club and Plus members, including standard and faster delivery.",
+            sams_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": sams_title,
+             "datePublished": sams_date, "mainEntityOfPage": sams_url},
+        ), encoding="utf-8")
+        shutil.copyfile(sams_csv, sams_folder / sams_csv.name)
+        urls.append(sams_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

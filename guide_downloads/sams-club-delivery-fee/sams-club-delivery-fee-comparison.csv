@@ -1,0 +1,8 @@
+service,member,eligible_order_condition,fee_usd,fee_type,source_url
+Standard Delivery from Club,Plus,Eligible pretax total >= 50 USD,0,standard fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+Standard Delivery from Club,Plus,Eligible pretax total < 50 USD,8,standard fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+Standard Delivery from Club,Club,Eligible delivery order,12,standard fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+3-Hour Delivery,Plus,Eligible order at participating location,5,additional fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+3-Hour Delivery,Club,Eligible order at participating location,17,additional fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+1-Hour Express,Plus,Eligible order at participating location,10,additional fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6
+1-Hour Express,Club,Eligible order at participating location,22,additional fee,https://www.samsclub.com/browse/instant-savings-book/6930116?page=6

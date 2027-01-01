@@ -214,5 +214,11 @@
     "target": "/costco-delivery-fee/",
     "anchor": "Costco delivery fee comparison",
     "sentence": "For grocery orders, see the {link} for Same-Day and 2-Day charges."
+  },
+  {
+    "source": "/",
+    "target": "/sams-club-delivery-fee/",
+    "anchor": "Sam's Club delivery fee comparison",
+    "sentence": "For Club and Plus delivery charges, see the {link}."
   }
 ]
