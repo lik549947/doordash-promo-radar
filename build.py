@@ -93,7 +93,7 @@ def render_simple_markdown(text):
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
-                "aldi-delivery-fee-comparison.csv", "instacart-fees-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
+                "aldi-delivery-fee-comparison.csv", "instacart-fees-comparison.csv", "instacart-service-fee-comparison.csv", "instacart-delivery-fee-comparison.csv", "doordash-service-fee-comparison.csv",
                 "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv", "safeway-delivery-fee-comparison.csv", "meijer-delivery-fee-comparison.csv", "wegmans-delivery-fee-comparison.csv", "dominos-delivery-fee-comparison.csv", "pizza-hut-delivery-fee-comparison.csv", "costco-same-day-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
@@ -837,6 +837,28 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(instacart_csv, instacart_folder / instacart_csv.name)
         urls.append(instacart_url)
+    delivery_markdown = ROOT / "content" / "instacart-delivery-fee.md"
+    delivery_csv = ROOT / "guide_downloads" / "instacart-delivery-fee" / "instacart-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and delivery_markdown.is_file() and delivery_csv.is_file():
+        markdown = delivery_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Instacart delivery fee draft is missing its title")
+        title = title_match.group(1).strip()
+        url = f"{base}/instacart-delivery-fee/"
+        published = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))["instacart-delivery-fee/index.html"]["date"]
+        folder = OUT / "instacart-delivery-fee"
+        folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="instacart-delivery-fee-comparison.csv" download>', '<a class="download-button" href="instacart-delivery-fee-comparison.csv" download>', 1)
+        (folder / "index.html").write_text(page(
+            title, "Compare Instacart delivery charges, eligibility and dated membership terms.",
+            url, '<article class="fee-guide">' + body + '</article>',
+            {"@context": "https://schema.org", "@type": "Article", "headline": title,
+             "datePublished": published, "mainEntityOfPage": url},
+        ), encoding="utf-8")
+        shutil.copyfile(delivery_csv, folder / delivery_csv.name)
+        urls.append(url)
     doordash_markdown = ROOT / "content" / "doordash-service-fee.md"
     doordash_csv = ROOT / "guide_downloads" / "doordash-service-fee" / "doordash-service-fee-comparison.csv"
     if base == "https://officialofferlinks.com" and doordash_markdown.is_file() and doordash_csv.is_file():

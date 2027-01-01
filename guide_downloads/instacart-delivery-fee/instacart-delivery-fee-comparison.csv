@@ -1,0 +1,7 @@
+Scenario,Delivery charge or rule,Conditions,Official source,Checked UTC
+Standard delivery,Varies,Depends on retailer delivery window and order total,https://www.instacart.com/help/article/service-fee/1000,2027-01-01
+Instacart+ grocery and retail,$0,Eligible orders of $10 or more per retailer; service fees apply,https://www.instacart.com/instacart-plus,2027-01-01
+Instacart+ Costco,$0,Eligible orders of $35 or more; service fees apply,https://www.instacart.com/instacart-plus,2027-01-01
+Instacart+ restaurants,$0,Eligible orders of $25 or more; service fees apply,https://www.instacart.com/instacart-plus,2027-01-01
+Priority delivery,Separate fee shown at checkout,Applies when an available priority window is selected,https://www.instacart.com/help/article/service-fee/1000,2027-01-01
+Long-distance delivery,May apply,Route of 15 or more minutes or includes a toll; shown before ordering,https://www.instacart.com/help/article/service-fee/1000,2027-01-01

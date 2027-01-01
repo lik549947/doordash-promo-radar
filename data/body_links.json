@@ -310,5 +310,23 @@
     "target": "/costco-delivery-fee/",
     "anchor": "Costco delivery fee comparison",
     "sentence": "For the comparison with 2-Day shipping, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/instacart-delivery-fee/",
+    "anchor": "Instacart delivery fee guide",
+    "sentence": "For delivery-window quotes and eligibility thresholds, see the {link}."
+  },
+  {
+    "source": "/instacart-fees/",
+    "target": "/instacart-delivery-fee/",
+    "anchor": "Instacart delivery fee guide",
+    "sentence": "For delivery-window quotes and eligibility thresholds, see the {link}."
+  },
+  {
+    "source": "/instacart-service-fee/",
+    "target": "/instacart-delivery-fee/",
+    "anchor": "Instacart delivery fee guide",
+    "sentence": "For delivery-window quotes and eligibility thresholds, see the {link}."
   }
 ]
