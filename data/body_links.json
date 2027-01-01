@@ -274,5 +274,11 @@
     "target": "/safeway-delivery-fee/",
     "anchor": "Safeway delivery fee comparison",
     "sentence": "For Safeway delivery and forU+ conditions, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/meijer-delivery-fee/",
+    "anchor": "Meijer delivery fee comparison",
+    "sentence": "For Meijer and Shipt checkout conditions, see the {link}."
   }
 ]

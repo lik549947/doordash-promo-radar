@@ -1,0 +1,5 @@
+Route,Delivery charge,Condition,Source,Checked UTC
+Meijer direct checkout,Not verified,Live information page inaccessible,https://www.meijer.com/shopping/services/more-ways-to-meijer/shipt-home-delivery,2027-01-01
+Shipt membership,$7,Order under $35,https://help.shipt.com/kb/guide/en/are-there-additional-fees-associated-with-using-shipt-Uqd2jaUtfj/Steps/5018928,2027-01-01
+Shipt membership,$0,Order over $35,https://help.shipt.com/kb/guide/en/are-there-additional-fees-associated-with-using-shipt-Uqd2jaUtfj/Steps/5018928,2027-01-01
+Shipt one-time delivery,$10,General Shipt rate without membership,https://help.shipt.com/kb/guide/en/are-there-additional-fees-associated-with-using-shipt-Uqd2jaUtfj/Steps/5018928,2027-01-01
