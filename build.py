@@ -93,7 +93,7 @@ def render_simple_markdown(text):
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
-                "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
+                "aldi-delivery-fee-comparison.csv", "instacart-fees-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
                 "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
@@ -790,6 +790,29 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(aldi_csv, aldi_folder / aldi_csv.name)
         urls.append(aldi_url)
+    fees_markdown = ROOT / "content" / "instacart-fees.md"
+    fees_csv = ROOT / "guide_downloads" / "instacart-fees" / "instacart-fees-comparison.csv"
+    if base == "https://officialofferlinks.com" and fees_markdown.is_file() and fees_csv.is_file():
+        markdown = fees_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Instacart fees draft is missing its title")
+        title = title_match.group(1).strip()
+        url = f"{base}/instacart-fees/"
+        folder = OUT / "instacart-fees"
+        folder.mkdir(parents=True, exist_ok=True)
+        # Normalize reference definitions for the controlled Markdown renderer.
+        markdown = re.sub(r'^(\[\d+\]:\s*https://\S+)\s+"[^"]+"\s*$', r'\1', markdown, flags=re.M)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="instacart-fees-comparison.csv" download>', '<a class="download-button" href="instacart-fees-comparison.csv" download>', 1)
+        published = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))["instacart-fees/index.html"]["date"]
+        (folder / "index.html").write_text(page(
+            title, "Compare Instacart fees, membership prices and checkout charges with a downloadable table.",
+            url, body, {"@context": "https://schema.org", "@type": "Article", "headline": title,
+                        "datePublished": published, "mainEntityOfPage": url},
+        ), encoding="utf-8")
+        shutil.copyfile(fees_csv, folder / fees_csv.name)
+        urls.append(url)
     instacart_markdown = ROOT / "content" / "instacart-service-fee.md"
     instacart_csv = ROOT / "guide_downloads" / "instacart-service-fee" / "instacart-service-fee-comparison.csv"
     if base == "https://officialofferlinks.com" and instacart_markdown.is_file() and instacart_csv.is_file():
@@ -807,7 +830,7 @@ def main():
         (instacart_folder / "index.html").write_text(page(
             instacart_title,
             "Compare Instacart service fees, membership conditions and checkout charges.",
-            instacart_url, render_simple_markdown(markdown),
+            instacart_url, render_simple_markdown(markdown) + '<p><a href="/instacart-fees/">Compare all Instacart fees</a></p>',
             {"@context": "https://schema.org", "@type": "Article", "headline": instacart_title,
              "datePublished": instacart_date, "mainEntityOfPage": instacart_url},
         ), encoding="utf-8")
