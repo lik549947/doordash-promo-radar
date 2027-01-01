@@ -286,5 +286,11 @@
     "target": "/wegmans-delivery-fee/",
     "anchor": "Wegmans delivery fee comparison",
     "sentence": "For Wegmans delivery charges and linked membership conditions, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/dominos-delivery-fee/",
+    "anchor": "Domino's delivery fee comparison",
+    "sentence": "For Domino's local delivery charges and checkout checks, see the {link}."
   }
 ]
