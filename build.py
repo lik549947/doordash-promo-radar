@@ -623,7 +623,7 @@ def main():
                                      for i, p in enumerate(listed, 1)]}), encoding="utf-8")
     walmart_markdown = ROOT / "content" / "walmart-delivery-fee.md"
     walmart_csv = ROOT / "guide_downloads" / "walmart-delivery-fee" / "walmart-delivery-fee-comparison.csv"
-    if walmart_markdown.is_file() and walmart_csv.is_file():
+    if base == "https://officialofferlinks.com" and walmart_markdown.is_file() and walmart_csv.is_file():
         markdown = walmart_markdown.read_text(encoding="utf-8")
         title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
         if not title_match:
