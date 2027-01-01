@@ -1,0 +1,6 @@
+Scenario,Published charge,Unit,Conditions,Source
+Prime delivery,9.95,USD per order,Without grocery subscription benefit,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Non-Prime delivery,13.95,USD per order,Without grocery subscription benefit,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Prime grocery subscription,9.99,USD per month,Qualifying orders over 25 in most areas,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Prime grocery subscription,99.99,USD per year,Qualifying orders over 25 in most areas,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Eligible Prime Access grocery subscription,4.99,USD per month,Eligibility and qualifying order conditions apply,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon

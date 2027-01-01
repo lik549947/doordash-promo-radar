@@ -94,7 +94,7 @@ def render_simple_markdown(text):
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
                 "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
-                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv"
+                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv", "whole-foods-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -849,6 +849,27 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(doordash_csv, doordash_folder / doordash_csv.name)
         urls.append(doordash_url)
+    whole_foods_markdown = ROOT / "content" / "whole-foods-delivery-fee.md"
+    whole_foods_csv = ROOT / "guide_downloads" / "whole-foods-delivery-fee" / "whole-foods-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and whole_foods_markdown.is_file() and whole_foods_csv.is_file():
+        markdown = whole_foods_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Whole Foods delivery fee draft is missing its title")
+        title = title_match.group(1).strip()
+        url = f"{base}/whole-foods-delivery-fee/"
+        folder = OUT / "whole-foods-delivery-fee"
+        folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="whole-foods-delivery-fee-comparison.csv" download>', '<a class="download-button" href="whole-foods-delivery-fee-comparison.csv" download>', 1)
+        published = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))["whole-foods-delivery-fee/index.html"]["date"]
+        (folder / "index.html").write_text(page(
+            title, "Compare Whole Foods delivery fees and grocery subscriptions, with checkout checks.",
+            url, body, {"@context": "https://schema.org", "@type": "Article", "headline": title,
+                        "datePublished": published, "mainEntityOfPage": url},
+        ), encoding="utf-8")
+        shutil.copyfile(whole_foods_csv, folder / whole_foods_csv.name)
+        urls.append(url)
     amazon_fresh_markdown = ROOT / "content" / "amazon-fresh-delivery-fee.md"
     amazon_fresh_csv = ROOT / "guide_downloads" / "amazon-fresh-delivery-fee" / "amazon-fresh-delivery-fee-comparison.csv"
     if base == "https://officialofferlinks.com" and amazon_fresh_markdown.is_file() and amazon_fresh_csv.is_file():
