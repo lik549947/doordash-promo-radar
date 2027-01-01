@@ -268,5 +268,11 @@
     "target": "/whole-foods-delivery-fee/",
     "anchor": "Whole Foods delivery fee comparison",
     "sentence": "For Whole Foods delivery charges and grocery subscription options, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/safeway-delivery-fee/",
+    "anchor": "Safeway delivery fee comparison",
+    "sentence": "For Safeway delivery and forU+ conditions, see the {link}."
   }
 ]
