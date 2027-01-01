@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 10455)
-Total output lines: 678
-
 # ILANG: build reads .ilang/site.ilang and data/offers.json to render a static, source-linked website.
 # BOUNDARY: only real source data is rendered; absent price/expiry values remain absent.
 """Build Promo Radar's static pages with the Python standard library."""
@@ -247,7 +244,258 @@ def render_guide(guide, base):
         offer_table = '<section class="card"><h2>Official DoorDash offers and terms</h2><div class="table-scroll"><table class="offer-table">' + heads + '<tbody>' + "".join(rows) + '</tbody></table></div></section>'
     faq_schema = {
         "@context":"https://schema.org", "@type":"FAQPage",
-        "m…4455 tokens truncated…mpare = '<h1>Compare verified offers</h1><p>Only offer information present in an official source is shown.</p>'
+        "mainEntity":[{"@type":"Question", "name":item[0], "acceptedAnswer":{"@type":"Answer", "text":re.sub(r"<[^>]+>", "", item[1])}} for item in guide["faqs"]]
+    }
+    article_schema = {"@context":"https://schema.org", "@type":"Article", "headline":guide["title"], "datePublished":guide["date"], "mainEntityOfPage":f'{base}/{guide["slug"]}/'}
+    schema = faq_schema if guide.get("faq_schema") else article_schema
+    video = ""
+    video_info = {
+        "doordash-promo-code": ("B6ZA4qoNP7s", "DoorDash Promo Code: Official Offers and How to Claim Them"),
+        "doordash-promo-code-existing-users": ("2ISyMDaWqcE", "DoorDash Promo Code for Existing Users: How to Find Eligible Offers"),
+        "doordash-dashpass-pickup-credit-not-showing": ("4SWYGCOp65s", "DashPass Pickup Credit Not Showing? Check These Three Places"),
+    }.get(guide["slug"])
+    if video_info:
+        video_id, title = video_info
+        video_title = esc(title)
+        video = (
+            '<figure style="margin:1em 0">'
+            f'<iframe src="https://www.youtube.com/embed/{video_id}" '
+            f'title="{video_title}" loading="lazy" '
+            'style="display:block;width:100%;aspect-ratio:16/9;border:0" '
+            'referrerpolicy="strict-origin-when-cross-origin" '
+            'allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+            f'<figcaption>{video_title}</figcaption></figure>'
+        )
+    faq_section = (
+        f'<section><h2>Frequently asked questions</h2>{faqs}</section>' if faqs else ""
+    )
+    answer_list = ""
+    if guide.get("answer_list"):
+        answer_list = "<ul>" + "".join(f"<li>{item}</li>" for item in guide["answer_list"]) + "</ul>"
+    answer_note = f'<p>{guide["answer"]}</p>'
+    if guide["slug"] == "doordash-discount-code":
+        offer_labels = (
+            ("40% off one order", "Selected new DashPass members"),
+            ("40% off up to three orders", "Eligible annual signup through the cart"),
+            ("$12 Meal Box", "No code; participating restaurants"),
+            ("Student DashPass", "Student verification required"),
+        )
+        summary = "".join(f'<li><strong>{label}</strong><small>{condition}</small></li>'
+                          for label, condition in offer_labels)
+        answer_list = (f'<ul class="offer-overview">{summary}</ul>'
+                       f'<details class="offer-details"><summary>See eligibility, deadlines and sources</summary>'
+                       f'{answer_list}{answer_note}</details>')
+        answer_note = ""
+    source_section = f'<section class="card"><h2>Official sources</h2><ul>{sources}</ul></section>' if sources else ""
+    if guide["slug"].startswith("uber-eats/"):
+        hub_path, hub_label = "/ubereats/", "Uber Eats official offers"
+    else:
+        hub_path, hub_label = "/doordash-promo-guides/", "DoorDash promo guides"
+    hub_footer = hub_label if guide["slug"].startswith("uber-eats/") else "Browse all DoorDash promo guides"
+    breadcrumbs = f'<a href="/">Home</a> / <a href="{hub_path}">{hub_label}</a>'
+    footer_link = f'<p><a href="{hub_path}">{hub_footer}</a></p>'
+    if guide["slug"] in {"uber-eats/referral-code", "uber-eats/is-uber-one-worth-it", "uber-eats/service-fee"}:
+        breadcrumbs = '<a href="/">Home</a> / Uber Eats'
+        footer_link = ""
+    body = (f'<nav class="breadcrumbs">{breadcrumbs}</nav>'
+        f'<h1>{esc(title)}</h1><section class="answer"><strong>Quick answer</strong>{answer_list}{answer_note}{guide.get("answer_table", "")}</section>'
+        f'{comparison}{video}'
+        f'{review_note}'
+        f'{offer_table}{sections}{source_section}{faq_section}'
+        f'{footer_link}')
+    canonical = f'{base}/{guide["slug"]}/'
+    return page(guide.get("seo_title", title + " | Promo Radar"),
+                guide.get("seo_description", guide["description"]), canonical, body, schema,
+                meta_description=guide.get("meta_description"))
+
+
+def add_body_links(base, urls):
+    manifest = ROOT / "data" / "body_links.json"
+    public_paths = {url.removeprefix(base) for url in urls}
+    paragraphs_by_source = {}
+    for entry in json.loads(manifest.read_text(encoding="utf-8")):
+        source, target = entry["source"], entry["target"]
+        if source == target or not {source, target} <= public_paths:
+            raise RuntimeError(f"Invalid body link: {source} -> {target}")
+        link = f'<a href="{esc(target)}">{esc(entry["anchor"])}</a>'
+        sentence = esc(entry["sentence"]).replace("{link}", link)
+        paragraphs_by_source.setdefault(source, []).append(f"<p>{sentence}</p>")
+
+    for source, paragraphs in paragraphs_by_source.items():
+        page_path = OUT / source.strip("/") / "index.html"
+        html = page_path.read_bytes()
+        addition = ('<section aria-label="Related reading" data-body-links>' + "".join(paragraphs) + "</section>").encode("utf-8")
+        if html.count(b"</main>") != 1:
+            raise RuntimeError(f"Expected one main element for body links: {source}")
+        page_path.write_bytes(html.replace(b"</main>", addition + b"</main>"))
+
+
+def validate_homepage():
+    homepage_html = (OUT / "index.html").read_text(encoding="utf-8")
+    main = re.search(r"<main>(.*?)</main>", homepage_html, re.S)
+    related = main and re.search(r"<section\b[^>]*\bdata-body-links\b[^>]*>(.*?)</section>", main[1], re.S)
+    if not related:
+        raise RuntimeError("Homepage is missing the related reading section")
+
+    required = {
+        "/doordash-late-delivery/": None,
+        "/doordash-cancel-order-refund/": None,
+        "/doordash-missing-item-refund/": None,
+        "/about/": "how Promo Radar checks offers",
+    }
+    links = dict(re.findall(r'<a href="([^"]+)">([^<]+)</a>', related[1]))
+    for path, anchor in required.items():
+        if path not in links or (anchor and links[path] != anchor):
+            raise RuntimeError(f"Homepage is missing the required body link: {path}")
+
+    text = html.unescape(re.sub(r"<[^>]+>", " ", main[1]))
+    if re.search(r"\b\d[\d,]*\s+(?:(?:door[dD]ash|topic|promo|published)\s+){0,3}(?:guides|articles|posts)\b", text, re.I):
+        raise RuntimeError("Homepage copy must not state a guide count")
+
+
+def validate_publication(base, urls, canonical_map):
+    def page_exists(path):
+        asset = path.removesuffix(".html") if path == "/dashpass-cost/comparison.html" else path
+        return (OUT / asset.strip("/") / "index.html").is_file()
+
+    for source, destination in canonical_map.items():
+        if destination in canonical_map or not page_exists(destination):
+            raise RuntimeError(f"Redirect destination has no generated page: {source} -> {destination}")
+        if base + destination not in urls:
+            raise RuntimeError(f"Redirect destination is absent from sitemap: {destination}")
+
+    for url in urls:
+        path = url.removeprefix(base)
+        if not path.startswith("/") or not page_exists(path):
+            raise RuntimeError(f"Sitemap URL has no generated page: {url}")
+
+    if len(set(urls)) < MIN_INDEXABLE_PAGES:
+        raise RuntimeError(f"Sitemap has {len(set(urls))} pages; at least {MIN_INDEXABLE_PAGES} required")
+
+
+def main():
+    (brand, base), providers = config()
+    base = base.rstrip("/")
+    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"providers": []}
+    rows = {row["provider"]: row for row in data.get("providers", [])}
+    # This directory is wholly generated. Clearing it prevents pages for removed
+    # or expired offers from surviving a later build as stale, unlinked files.
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True, exist_ok=True)
+    if GUIDE_ART.is_dir():
+        shutil.copytree(GUIDE_ART, OUT / "guide-art")
+    (OUT / "style.css").write_text("""*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe1eb}.brand{font-size:1.4rem;font-weight:750;color:#153a72;text-decoration:none}.intro,.card{background:white;border:1px solid #dbe1eb;border-radius:14px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card h2{margin-top:0}a{color:#1657a6}small,.muted{color:#5b6473}footer{font-size:.9rem;color:#5b6473;border-top:1px solid #dbe1eb}code{overflow-wrap:anywhere}.answer{background:#eaf3ff;border-left:5px solid #2672c9;padding:16px 20px;margin:18px 0;border-radius:8px}.answer p{margin:.4em 0}.breadcrumbs{font-size:.9rem;color:#5b6473}.guide-count{font-weight:650}details summary{cursor:pointer;font-weight:650}.table-scroll{overflow-x:auto}.offer-table{width:100%;border-collapse:collapse;text-align:left}.offer-table th,.offer-table td{border-bottom:1px solid #dbe1eb;padding:12px;vertical-align:top}.offer-table th{background:#edf2f8}.offer-table td:last-child{white-space:nowrap}.offer-table a{display:inline-block;margin:0 8px 6px 0}@media(max-width:640px){header,main,footer{padding:16px}header{display:block}header span{display:block;margin-top:4px;overflow-wrap:anywhere}.offer-table,.offer-table tbody,.offer-table tr,.offer-table td{display:block;width:100%}.offer-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.offer-table tr{border:1px solid #dbe1eb;border-radius:10px;margin:12px 0;background:#fff;padding:8px}.offer-table td{border:0;padding:8px 4px;overflow-wrap:anywhere}.offer-table td::before{content:attr(data-label);display:block;font-weight:700;color:#526076;margin-bottom:3px}.offer-table td:last-child{white-space:normal}}""", encoding="utf-8")
+    with (OUT / "style.css").open("a", encoding="utf-8") as css:
+        css.write("\n.guide-art{margin:18px 0 0}.guide-art img{display:block;width:100%;max-width:720px;height:auto;border-radius:10px}\n")
+        css.write(".walmart-table td:last-child{white-space:normal}\n")
+    with (OUT / "style.css").open("a", encoding="utf-8") as css:
+        css.write("""
+.home-intro h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
+.home-intro h2{font-size:1.15rem;margin:12px 0 3px}
+.home-intro p{margin:7px 0;line-height:1.45}
+.offer-overview{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.offer-overview li{padding:8px 10px;background:#fff;border:1px solid #dbe1eb;border-radius:8px;line-height:1.35}
+.offer-overview small{display:block;margin-top:3px}
+.offer-details summary{min-height:44px;padding:10px 0;color:#1657a6}
+.download-button{display:inline-flex;align-items:center;min-height:44px;background:#1657a6;color:white;font-weight:650;padding:8px 14px;border-radius:8px;text-decoration:none}
+.download-button:hover,.download-button:focus-visible{text-decoration:underline}
+.featured-guides{list-style:none;padding:0;margin:5px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 9px}
+.featured-guides a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:6px;background:#eaf3ff;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.brand-source h3,.brand-source p{margin:0 0 8px}
+@media(max-width:640px){main>h1{font-size:clamp(1.65rem,6vw,2rem);line-height:1.18;text-wrap:balance}.home-intro{padding:14px}.featured-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+""")
+
+    brand_config = read_brand_guides(ROOT / "data" / "brand_offer_guides.json")
+    brand_sources = brand_config["brands"]
+    uber_guides = GUIDES.with_name("uber_eats_guides.json")
+    uber_articles = json.loads(uber_guides.read_text(encoding="utf-8")) if uber_guides.is_file() else []
+    all_active = []
+    indexable_provider_urls = []
+    for provider in providers:
+        entry = rows.get(provider["slug"], {})
+        offers = []
+        for offer in entry.get("offers", []):
+            until = offer.get("valid_until", "")
+            try:
+                if until and date.fromisoformat(until[:10]) < date.today():
+                    continue
+            except ValueError:
+                pass
+            offers.append(offer)
+        all_active.extend((provider, offer) for offer in offers)
+        source = provider["source_url"] or provider["url"]
+        if offers:
+            content = "".join(f'<article class="card"><h2>{esc(o["title"])}</h2>' + (f'<p>Price: {esc(o["price"])} {esc(o.get("currency", ""))}</p>' if o.get("price") else "") + (f'<p>Valid until: {esc(o["valid_until"])}</p>' if o.get("valid_until") else "") + f'<p><a href="{esc(o["offer_url"])}" rel="nofollow">View official offer</a></p><small>Source checked: {esc(o["fetched_at"])}</small></article>' for o in offers)
+            schema_offers = []
+            for offer in offers:
+                schema_offer = {"@type": "Offer", "name": offer["title"], "url": offer["offer_url"]}
+                if offer.get("price") and offer.get("currency"):
+                    schema_offer["price"] = offer["price"]
+                    schema_offer["priceCurrency"] = offer["currency"]
+                if offer.get("valid_until"):
+                    schema_offer["priceValidUntil"] = offer["valid_until"]
+                if offer.get("availability"):
+                    schema_offer["availability"] = offer["availability"]
+                schema_offers.append(schema_offer)
+            jsonld = {"@context": "https://schema.org", "@type": "Service", "name": provider["name"], "url": f'{base}/{provider["slug"]}/', "offers": schema_offers}
+            body = f'<h1>{esc(provider["name"])} official offers</h1><p>Offers explicitly listed in the brand source linked below.</p>{content}<p><a href="{esc(source)}">Open official source</a></p>'
+        else:
+            jsonld = None
+            body = f'<h1>{esc(provider["name"])} official offers</h1><section class="intro"><p>No current offer was verified from an official source by this update.</p><p><a href="{esc(source)}">Check {esc(provider["name"])} directly</a></p><p class="muted">This page does not claim that a coupon or discount is available.</p></section>'
+        guide = brand_sources.get(provider["slug"])
+        if guide:
+            if not offers:
+                body = f'<h1>{esc(provider["name"])} official offers</h1>'
+            body += brand_guide(provider["name"], guide)
+        is_uber_directory = provider["slug"] == "ubereats" and bool(uber_articles)
+        if is_uber_directory:
+            body = (
+                '<h1>Uber Eats guides</h1><section class="card"><h2>Find the guide for your order</h2>'
+                f'{guide_list(uber_articles, descriptions=True)}</section>'
+                + (brand_guide(provider["name"], guide) if guide else "")
+            )
+        provider_url = f'{base}/{provider["slug"]}/'
+        indexable = bool(offers or guide or is_uber_directory)
+        if indexable:
+            indexable_provider_urls.append(provider_url)
+        (OUT / provider["slug"]).mkdir(parents=True, exist_ok=True)
+        title = "Uber Eats Guides | Promo Radar" if is_uber_directory else f'{provider["name"]} Official Offers | Promo Radar'
+        description = (
+            "Find the Uber Eats guide for promo codes, eligibility, checkout, pickup and membership."
+            if is_uber_directory else f'Official {provider["name"]} offer source and currently verified offers.'
+        )
+        (OUT / provider["slug"] / "index.html").write_text(
+            page(title, description, provider_url, body, jsonld, noindex=not indexable),
+            encoding="utf-8",
+        )
+
+    guides = json.loads(GUIDES.read_text(encoding="utf-8")) if GUIDES.exists() else []
+    canonical_map = json.loads((ROOT / "canonical-map.json").read_text(encoding="utf-8"))
+    guides = [guide for guide in guides if f'/{guide["slug"]}/' not in canonical_map]
+    guide_cards = "".join(f'<article class="card"><h2><a href="/{g["slug"]}/">{esc(g["title"])}</a></h2><p>{esc(g["description"])}</p></article>' for g in guides)
+    guide_links = "".join(
+        f'<p><a href="/{esc(g["slug"])}/">{esc(g["home_anchor"])}</a> — {esc(g["title"])}</p>'
+        for g in guides if g.get("home_anchor")
+    )
+    order_help = (
+        '<section><h2>Orders and refunds</h2><ul>'
+        '<li><a href="/doordash-cancel-order-refund/">Refunds after canceling a DoorDash order</a></li>'
+        '<li><a href="/doordash-late-delivery/">How to report a late DoorDash delivery</a></li>'
+        '</ul></section>'
+    )
+    hub_body = f'<h1>DoorDash promo code guides</h1><section class="intro"><p>Practical answers about finding, applying, and troubleshooting DoorDash offers. No unverified coupon codes are listed.</p><p class="guide-count">All DoorDash guides</p>{guide_links}</section>{order_help}<section class="grid">{guide_cards}</section>'
+    (OUT / "doordash-promo-guides").mkdir(parents=True, exist_ok=True)
+    (OUT / "doordash-promo-guides" / "index.html").write_text(page(f'DoorDash Promo Code Guides | {brand}', 'Practical guides to DoorDash promo codes, first orders, delivery fees, grocery, pickup, and DashPass.', f'{base}/doordash-promo-guides/', hub_body), encoding="utf-8")
+    for guide in guides:
+        folder = OUT / guide["slug"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(render_guide(guide, base), encoding="utf-8")
+        if filename := guide.get("comparison_file"):
+            shutil.copyfile(ROOT / "guide_downloads" / guide["slug"] / filename, folder / filename)
+
+    (OUT / "compare" ).mkdir(exist_ok=True)
+    compare = '<h1>Compare verified offers</h1><p>Only offer information present in an official source is shown.</p>'
     if all_active:
         compare += '<ul>' + ''.join(f'<li>{esc(p["name"])}: <a href="{esc(o["offer_url"])}">{esc(o["title"])}</a></li>' for p,o in all_active) + '</ul>'
     else:
