@@ -93,8 +93,11 @@ def render_guide(guide, base):
                       'Download the DoorDash deals comparison (CSV)</a></p>')
     sources = "".join(f'<li><a href="{esc(url)}" rel="nofollow">{esc(label)}</a></li>' for label, url in guide["sources"])
     figures = []
+    illustration_format = guide.get("illustration_format", "webp")
+    if illustration_format not in {"webp", "svg"}:
+        raise ValueError(f"Unsupported illustration format: {illustration_format}")
     for index, description in enumerate(guide.get("illustrations", []), start=1):
-        filename = f'{guide["slug"]}-{index}.webp'
+        filename = f'{guide["slug"]}-{index}.{illustration_format}'
         figures.append(
             f'<figure class="guide-art"><img src="/guide-art/{esc(filename)}" '
             f'alt="{esc(description)}" width="960" height="640" loading="lazy"></figure>'
