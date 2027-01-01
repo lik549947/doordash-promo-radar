@@ -92,7 +92,7 @@ def render_simple_markdown(text):
             parsed = urlparse(target)
             if not (target.startswith("/") or parsed.scheme == "https" or target in {
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
-                "sams-club-delivery-fee-comparison.csv"
+                "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -741,6 +741,29 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(sams_csv, sams_folder / sams_csv.name)
         urls.append(sams_url)
+    kroger_markdown = ROOT / "content" / "kroger-delivery-fee.md"
+    kroger_csv = ROOT / "guide_downloads" / "kroger-delivery-fee" / "kroger-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and kroger_markdown.is_file() and kroger_csv.is_file():
+        markdown = kroger_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Kroger delivery fee draft is missing its title")
+        kroger_title = title_match.group(1).strip()
+        kroger_url = f"{base}/kroger-delivery-fee/"
+        kroger_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "kroger-delivery-fee/index.html"
+        ]["date"]
+        kroger_folder = OUT / "kroger-delivery-fee"
+        kroger_folder.mkdir(parents=True, exist_ok=True)
+        (kroger_folder / "index.html").write_text(page(
+            kroger_title,
+            "Compare Kroger delivery, Instacart, Express and conditional Boost delivery fees.",
+            kroger_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": kroger_title,
+             "datePublished": kroger_date, "mainEntityOfPage": kroger_url},
+        ), encoding="utf-8")
+        shutil.copyfile(kroger_csv, kroger_folder / kroger_csv.name)
+        urls.append(kroger_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)

@@ -1,0 +1,6 @@
+service,membership,listed_fee_usd,fee_type,condition,checked_on_cst,source_url
+Kroger Delivery,Not specified,6.95,listed delivery fee,"Same-day or later option; actual fee varies by slot and day",2027-01-01,https://www.kroger.com/i/ways-to-shop/delivery
+Instacart delivery,Not specified,9.95,listed delivery fee,"As soon as 2 hours option; availability varies",2027-01-01,https://www.kroger.com/i/ways-to-shop/delivery
+Express delivery,Not specified,4.95,additional surcharge,"Fastest same-day option; not the full delivery fee",2027-01-01,https://www.kroger.com/i/ways-to-shop/delivery
+Eligible delivery,Boost,0,waived delivery service fee,"Participating stores and available areas; qualifying orders of $35 or more per terms bullet; check checkout",2027-01-01,https://www.kroger.com/pr/boost/terms-and-conditions
+Express delivery,Boost 99,4.95,Express surcharge,"FAQ says Boost99 members pay only surcharge; eligibility applies",2027-01-01,https://www.kroger.com/hc/help/faqs/ways-to-shop/delivery

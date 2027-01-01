@@ -220,5 +220,11 @@
     "target": "/sams-club-delivery-fee/",
     "anchor": "Sam's Club delivery fee comparison",
     "sentence": "For Club and Plus delivery charges, see the {link}."
+  },
+  {
+    "source": "/",
+    "target": "/kroger-delivery-fee/",
+    "anchor": "Kroger delivery fee comparison",
+    "sentence": "For the listed delivery options and Boost conditions, see the {link}."
   }
 ]
