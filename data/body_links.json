@@ -202,5 +202,12 @@
     "target": "/doordash-discount-code/",
     "anchor": "DoorDash discount codes and eligibility",
     "sentence": "For the targeted DashPass offers and their order-by-order limits, see {link}."
+  },
+  {
+    "source": "/",
+    "target": "/walmart-delivery-fee/",
+    "anchor": "Walmart delivery fee guide",
+    "sentence": "For a Walmart order, use {link} to separate store delivery, shipping, pickup, and speed-related charges."
   }
 ]
+
