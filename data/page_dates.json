@@ -14,6 +14,9 @@
   "contact/index.html": {
     "date": "2026-11-29"
   },
+  "costco-delivery-fee/index.html": {
+    "date": "2027-01-02"
+  },
   "dashpass-cost/comparison/index.html": {
     "date": "2026-12-10"
   },
@@ -21,9 +24,6 @@
     "date": "2026-12-10"
   },
   "dominos/index.html": {
-    "date": "2026-11-28"
-  },
-  "doordash/index.html": {
     "date": "2026-11-28"
   },
   "doordash-cancel-order-refund/index.html": {
@@ -42,6 +42,9 @@
     "date": "2026-12-04"
   },
   "doordash-promo-guides/index.html": {
+    "date": "2026-11-28"
+  },
+  "doordash/index.html": {
     "date": "2026-11-28"
   },
   "home-depot/index.html": {
@@ -72,4 +75,3 @@
     "date": "2027-01-01"
   }
 }
-

@@ -208,6 +208,11 @@
     "target": "/walmart-delivery-fee/",
     "anchor": "Walmart delivery fee guide",
     "sentence": "For a Walmart order, use {link} to separate store delivery, shipping, pickup, and speed-related charges."
+  },
+  {
+    "source": "/",
+    "target": "/costco-delivery-fee/",
+    "anchor": "Costco delivery fee comparison",
+    "sentence": "For grocery orders, see the {link} for Same-Day and 2-Day charges."
   }
 ]
-

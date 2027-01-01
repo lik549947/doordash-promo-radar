@@ -89,7 +89,9 @@ def render_simple_markdown(text):
         def save_link(match):
             label, target = match.groups()
             parsed = urlparse(target)
-            if not (target.startswith("/") or parsed.scheme == "https" or target == "walmart-delivery-fee-comparison.csv"):
+            if not (target.startswith("/") or parsed.scheme == "https" or target in {
+                "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv"
+            }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
             links.append(
@@ -684,6 +686,29 @@ def main():
             encoding="utf-8",
         )
         urls.append(walmart_grocery_url)
+    costco_markdown = ROOT / "content" / "costco-delivery-fee.md"
+    costco_csv = ROOT / "guide_downloads" / "costco-delivery-fee" / "costco-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and costco_markdown.is_file() and costco_csv.is_file():
+        markdown = costco_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Costco delivery fee draft is missing its title")
+        costco_title = title_match.group(1).strip()
+        costco_url = f"{base}/costco-delivery-fee/"
+        costco_date = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))[
+            "costco-delivery-fee/index.html"
+        ]["date"]
+        costco_folder = OUT / "costco-delivery-fee"
+        costco_folder.mkdir(parents=True, exist_ok=True)
+        (costco_folder / "index.html").write_text(page(
+            costco_title,
+            "Compare Costco Same-Day and 2-Day delivery fees, waiver thresholds and per-item costs.",
+            costco_url, render_simple_markdown(markdown),
+            {"@context": "https://schema.org", "@type": "Article", "headline": costco_title,
+             "datePublished": costco_date, "mainEntityOfPage": costco_url},
+        ), encoding="utf-8")
+        shutil.copyfile(costco_csv, costco_folder / costco_csv.name)
+        urls.append(costco_url)
     urls = [url for url in urls if url.removeprefix(base) not in canonical_map]
     validate_publication(base, urls, canonical_map)
     add_body_links(base, urls)
