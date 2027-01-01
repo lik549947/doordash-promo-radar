@@ -21,6 +21,10 @@ function loadAnalytics(){
   document.head.appendChild(script);
 }
 window.addEventListener('load', () => {
+  if (location.pathname.startsWith('/pizza-hut-delivery-fee/')) {
+    setTimeout(loadAnalytics, 8000);
+    return;
+  }
   if ('requestIdleCallback' in window) requestIdleCallback(loadAnalytics, {timeout: 3000});
   else setTimeout(loadAnalytics, 0);
 }, {once: true});
