@@ -256,5 +256,11 @@
     "target": "/target-delivery-fee/",
     "anchor": "Target delivery fee comparison",
     "sentence": "For Target same-day delivery charges and checkout checks, see the {link}."
+  },
+  {
+    "source": "/amazon/",
+    "target": "/amazon-fresh-delivery-fee/",
+    "anchor": "Amazon Fresh delivery fee comparison",
+    "sentence": "For grocery delivery charges and checkout checks, see the {link}."
   }
 ]

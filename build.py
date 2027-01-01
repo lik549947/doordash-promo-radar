@@ -94,7 +94,7 @@ def render_simple_markdown(text):
                 "walmart-delivery-fee-comparison.csv", "costco-delivery-fee-comparison.csv",
                 "sams-club-delivery-fee-comparison.csv", "kroger-delivery-fee-comparison.csv",
                 "aldi-delivery-fee-comparison.csv", "instacart-service-fee-comparison.csv", "doordash-service-fee-comparison.csv",
-                "target-delivery-fee-comparison.csv"
+                "target-delivery-fee-comparison.csv", "amazon-fresh-delivery-fee-comparison.csv"
             }):
                 raise ValueError(f"Unsupported link in Walmart guide: {target}")
             download = ' download' if target.lower().endswith(".csv") else ""
@@ -849,6 +849,27 @@ def main():
         ), encoding="utf-8")
         shutil.copyfile(doordash_csv, doordash_folder / doordash_csv.name)
         urls.append(doordash_url)
+    amazon_fresh_markdown = ROOT / "content" / "amazon-fresh-delivery-fee.md"
+    amazon_fresh_csv = ROOT / "guide_downloads" / "amazon-fresh-delivery-fee" / "amazon-fresh-delivery-fee-comparison.csv"
+    if base == "https://officialofferlinks.com" and amazon_fresh_markdown.is_file() and amazon_fresh_csv.is_file():
+        markdown = amazon_fresh_markdown.read_text(encoding="utf-8")
+        title_match = re.search(r"^#\s+(.+)$", markdown, re.M)
+        if not title_match:
+            raise RuntimeError("Amazon Fresh delivery fee draft is missing its title")
+        title = title_match.group(1).strip()
+        url = f"{base}/amazon-fresh-delivery-fee/"
+        folder = OUT / "amazon-fresh-delivery-fee"
+        folder.mkdir(parents=True, exist_ok=True)
+        body = render_simple_markdown(markdown)
+        body = body.replace('<a href="amazon-fresh-delivery-fee-comparison.csv" download>', '<a class="download-button" href="amazon-fresh-delivery-fee-comparison.csv" download>', 1)
+        published = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))["amazon-fresh-delivery-fee/index.html"]["date"]
+        (folder / "index.html").write_text(page(
+            title, "Compare Amazon Fresh delivery fees by membership and basket size, with checkout checks.",
+            url, body, {"@context": "https://schema.org", "@type": "Article", "headline": title,
+                        "datePublished": published, "mainEntityOfPage": url},
+        ), encoding="utf-8")
+        shutil.copyfile(amazon_fresh_csv, folder / amazon_fresh_csv.name)
+        urls.append(url)
     target_markdown = ROOT / "content" / "target-delivery-fee.md"
     target_csv = ROOT / "guide_downloads" / "target-delivery-fee" / "target-delivery-fee-comparison.csv"
     if base == "https://officialofferlinks.com" and target_markdown.is_file() and target_csv.is_file():

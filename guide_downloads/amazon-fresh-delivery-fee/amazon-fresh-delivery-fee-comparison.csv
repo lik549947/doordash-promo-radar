@@ -1,0 +1,8 @@
+Scenario,Membership,Window,Cart condition,Published charge,Charge label,Source
+Amazon Fresh,Prime,2 hours,Over $100,No service fee,Service fee,https://digprjsurvey.amazon.com/csad/help/node/GB4P4BZ9FYDGRV6X
+Amazon Fresh,Prime,2 hours,$50-$100,$6.95,Service fee,https://digprjsurvey.amazon.com/csad/help/node/GB4P4BZ9FYDGRV6X
+Amazon Fresh,Prime,2 hours,Under $50,$9.95,Service fee,https://digprjsurvey.amazon.com/csad/help/node/GB4P4BZ9FYDGRV6X
+Amazon Fresh,Non-Prime,2 hours,Depends on basket size,$4.95-$13.95,Charge range,https://digprjsurvey.amazon.com/csad/help/node/GB4P4BZ9FYDGRV6X
+Amazon Fresh,Prime,Subscription,Monthly,$9.99 per month,Grocery subscription,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Amazon Fresh,Prime,Subscription,Annual,$99.99 per year,Grocery subscription,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
+Amazon Fresh,Eligible Prime Access,Subscription,Monthly,$4.99 per month,Grocery subscription,https://www.aboutamazon.com/news/retail/how-to-order-groceries-amazon
