@@ -1275,5 +1275,51 @@
         "https://help.uber.com/en/ubereats/restaurants/article/delivery-fee?nodeId=d38364e7-99e4-46a3-be52-1b5a2b5bb230"
       ]
     ]
+  },
+  {
+    "slug": "uber-eats/direct-order-delivery-fee",
+    "date": "2027-01-01",
+    "checked_at": "2027-01-01",
+    "title": "Uber Eats Delivery Fee vs. Uber Direct: Check the Order Channel",
+    "description": "A restaurant may use an Uber courier for orders placed on its own site. Check whether your order used Uber Eats Marketplace or Uber Direct before comparing delivery charges.",
+    "answer": "<strong>An Uber courier delivering your food does not by itself mean you paid the Uber Eats Marketplace Delivery Fee.</strong> First check where you placed the order: Uber Eats Marketplace has its own customer Delivery Fee, while Uber Direct can fulfill orders placed through a restaurant's own channels. Compare the Delivery Fee in the checkout for the channel where you ordered.",
+    "sections": [
+      [
+        "Start with the order channel, not the courier logo",
+        "<p>Open the order confirmation and identify the app or website where you submitted the order. If you placed it in the Uber Eats app, use the Uber Eats Marketplace checkout and receipt. If you ordered from the restaurant's own website, app, or phone, Uber Direct may be the delivery service behind that order. Uber describes Direct as a white-label service for merchants' own sales channels.</p><p>A driver or tracking message that mentions Uber does not identify which checkout set the charge. Write down the order channel, merchant location, delivery address, and the exact name of the delivery line before comparing amounts. If your confirmation does not show the channel or the receipt groups all fees together, mark the fee source as unconfirmed.</p>"
+      ],
+      [
+        "What the Uber Eats Marketplace checkout shows",
+        "<p>For orders placed in the Uber Eats marketplace, Uber says the customer Delivery Fee is dynamic. Its U.S. merchant pricing page says it may reflect customer location, nearby courier availability, and platform activity. The page also says customers can see the fee while browsing and that participating Plus or Premium restaurants can have a lower customer Delivery Fee than Lite restaurants. Those statements describe the marketplace; they do not give one fixed fee for every address or order.</p><p>Check the selected store's Delivery Fee in the Uber Eats app before submitting. Keep Service Fee, Priority, Long Range, tax, tip, and any discount in their own rows. A lower order total does not prove the Delivery Fee itself changed.</p>"
+      ],
+      [
+        "What changes when the restaurant takes the order directly",
+        "<p>Uber says Uber Direct lets a business accept an order through its own app, website, or phone and request delivery through Uber's network. Its Help page describes a fixed delivery charge plus a distance charge for the business. The merchant can cover that cost or pass it to its customer. Check the direct restaurant checkout to see the delivery charge presented for that order; do not copy a Delivery Fee from the Uber Eats app into a direct-order comparison.</p><p>Review the restaurant checkout and its receipt for the delivery amount and any separate service, tax, or tip lines. The public Direct description does not prescribe a universal customer-facing label or layout for every restaurant checkout. If it only shows a combined total, ask the restaurant which line represents delivery and leave the breakdown unconfirmed until it answers.</p>"
+      ],
+      [
+        "Compare the two quotes without mixing fee types",
+        "<ol><li>Use the same restaurant location, delivery address, basket, and delivery choice in each channel. If a channel does not offer the same order, record that instead of substituting a different store.</li><li>For an Uber Eats app order, record the displayed Delivery Fee and the other named fee lines. For a direct restaurant order, record the restaurant's delivery charge and any separate fees.</li><li>Compare the delivery lines first. Then compare the full payable totals separately, because menu prices, taxes, service charges, and promotions may differ across channels.</li><li>If one receipt bundles delivery with other charges, do not calculate a delivery-fee difference from the total alone. Ask the channel that accepted the order for an itemized explanation.</li></ol><p>This is a channel check, not a promise that either route will cost less. For two quotes both placed in Uber Eats, use the <a href=\"/uber-eats/delivery-fee/\">Uber Eats delivery fee comparison guide</a> to isolate changes in address, store, option, or time.</p>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does an Uber courier mean my order used Uber Eats Marketplace?",
+        "No. Uber Direct can deliver an order that started on a restaurant's own website, app, or phone. Check the order confirmation to identify the channel."
+      ],
+      [
+        "Who decides what I pay for delivery on a direct restaurant order?",
+        "Uber says the merchant can cover the Uber Direct delivery cost or pass it on to customers. Check that restaurant's own checkout and receipt for the amount and label."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber Eats U.S. pricing: customer Delivery Fee factors and marketplace plans",
+        "https://merchants.ubereats.com/us/en/pricing/"
+      ],
+      [
+        "Uber Help: What is Uber Direct?",
+        "https://help.uber.com/merchants-and-restaurants/article/what-is-uber-direct?nodeId=9729ad9d-6f2c-496c-87de-4f56927ed4d7"
+      ]
+    ]
   }
 ]
