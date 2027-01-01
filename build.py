@@ -804,6 +804,7 @@ def main():
         # Normalize reference definitions for the controlled Markdown renderer.
         markdown = re.sub(r'^(\[\d+\]:\s*https://\S+)\s+"[^"]+"\s*$', r'\1', markdown, flags=re.M)
         body = render_simple_markdown(markdown)
+        body = '<style>.fee-guide a[aria-label^="Official source"]{display:inline-block;min-width:24px;min-height:24px;text-align:center;margin:0 3px}</style><article class="fee-guide">' + body + '</article>'
         body = body.replace('<a href="instacart-fees-comparison.csv" download>', '<a class="download-button" href="instacart-fees-comparison.csv" download>', 1)
         published = json.loads((ROOT / "data" / "page_dates.json").read_text(encoding="utf-8"))["instacart-fees/index.html"]["date"]
         (folder / "index.html").write_text(page(
