@@ -1327,5 +1327,51 @@
       "Diagram: compare the Uber Eats Marketplace Delivery Fee with the restaurant direct-order delivery charge, keeping other fee lines separate.",
       "Diagram: when the receipt bundles charges, identify the order channel and request an itemized explanation instead of inferring the delivery fee from the total."
     ]
+  },
+  {
+    "slug": "uber-eats/ebt-delivery-fee",
+    "date": "2027-01-02",
+    "checked_at": "2027-01-02",
+    "title": "Uber Eats EBT Delivery Fee: What SNAP Can Pay at Checkout",
+    "description": "See which Uber Eats grocery charges SNAP can cover and use a two-column checkout and receipt check to separate delivery fees from eligible items.",
+    "answer": "<strong>SNAP benefits cannot pay the Uber Eats delivery fee.</strong> For eligible grocery items, you can use EBT, but Uber requires another payment method for delivery and service fees and other noneligible costs. Check the amount assigned to each payment method before you place the order. <a href=\"https://www.uber.com/us/en/legal/general-terms-of-use/?plain=true\">Uber U.S. Terms, SNAP/EBT section</a>.",
+    "sections": [
+      [
+        "Which charges go to which payment method?",
+        "<p>Uber's U.S. terms distinguish SNAP-eligible items from delivery fees, service fees, noneligible items and applicable nonexempt taxes. Its grocery guide also describes delivery and service fees as separate charges. The amount shown depends on the order; no universal delivery price is established here. <a href=\"https://www.uber.com/us/en/legal/general-terms-of-use/?plain=true\">Uber U.S. Terms, SNAP/EBT section</a>. <a href=\"https://www.uber.com/us/en/blog/grocery-delivery-cost/\">Uber U.S. grocery delivery guide</a>.</p>"
+      ],
+      [
+        "Build two payment columns before you submit",
+        "<p>Make a small ledger with an EBT column and an other-payment column. Put only the amount you choose to pay with EBT in the first column. Put the remaining item balance and each displayed delivery-related charge in the second. A fee waiver changes the charge itself; it does not turn that charge into an EBT-eligible purchase.</p><p>If the delivery line is zero, leave it at zero in the ledger. If it is positive, copy that amount into the other-payment column. Keep the service fee and any tip on separate lines so a change in one cannot look like a change in delivery. Use the final checkout amounts rather than an earlier basket estimate.</p>"
+      ],
+      [
+        "Read a mixed basket without guessing the split",
+        "<p>Use the item labels to separate eligible groceries from everything else. Then compare the amount assigned to EBT with the eligible item subtotal. If you choose to pay only part of that subtotal with EBT, the remainder belongs in the other-payment column along with noneligible items and charges. Do not infer the EBT amount from the grand total alone.</p><p>For a manual check, add the two columns and compare the result with the checkout total. Include any applicable nonexempt taxes and other displayed charges once, and subtract displayed discounts only once. If the numbers do not reconcile, review the item and fee lines before submitting. This is a checking method, not a claim about how Uber automatically allocates discounts.</p>"
+      ],
+      [
+        "Check the receipt against the same ledger",
+        "<ol><li>Before paying, record the delivery line, the service line, the tip and the amount you selected for EBT.</li><li>After the order, compare the receipt with those recorded lines. Keep the delivery line separate even if the total changed.</li><li>If the payment split is unclear, use the order details to identify the disputed line before contacting support. Avoid sharing your EBT card number in a screenshot.</li></ol>"
+      ]
+    ],
+    "faqs": [
+      [
+        "Can I use EBT for the delivery charge if I have no other payment method?",
+        "Uber's U.S. SNAP terms require another payment method for costs that EBT cannot cover. <a href=\"https://www.uber.com/us/en/legal/general-terms-of-use/?plain=true\">Uber U.S. Terms, SNAP/EBT section</a>."
+      ]
+    ],
+    "sources": [
+      [
+        "Uber U.S. Terms of Use, last modified November 4, 2026",
+        "https://www.uber.com/us/en/legal/general-terms-of-use/?plain=true"
+      ],
+      [
+        "Uber U.S. grocery delivery guide, September 10, 2026",
+        "https://www.uber.com/us/en/blog/grocery-delivery-cost/"
+      ]
+    ],
+    "illustration_format": "svg",
+    "illustrations": [
+      "Two-column checkout check: eligible groceries paid with EBT go in one column; delivery, service and other noneligible charges go in the other-payment column."
+    ]
   }
 ]
